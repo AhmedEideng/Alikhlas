@@ -1,4 +1,5 @@
 import { extraLandingPages } from "./landing-pages-extra";
+import { newLandingPages } from "./landing-pages-new";
 
 export interface SeoLandingSection {
   heading: string;
@@ -745,4 +746,8 @@ const coreLandingPages: SeoLandingPage[] = [
 ];
 
 /** كل صفحات الأدلة: الأساسية + الإضافية، بنفس القالب ونفس الحرّاس. */
-export const seoLandingPages: SeoLandingPage[] = [...coreLandingPages, ...extraLandingPages];
+export const seoLandingPages: SeoLandingPage[] = [
+  ...coreLandingPages,
+  ...extraLandingPages,
+  ...newLandingPages,
+];
