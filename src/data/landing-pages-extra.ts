@@ -3027,9 +3027,9 @@ export const extraLandingPages: SeoLandingPage[] = [
     relatedKeywords: ["مدة التوصيل", "رسوم الشحن", "الدفع عند الاستلام", "تأكيد الطلب"],
     sources: [
       {
-        title: "جهاز حماية المستهلك، حقوق المستهلك في مصر",
-        url: "https://www.cpa.gov.eg/",
-        publisher: "جهاز حماية المستهلك",
+        title: "هيئة الدواء المصرية: الجهة المنظمة للمستحضرات في مصر",
+        url: "https://edaegypt.gov.eg/",
+        publisher: "هيئة الدواء المصرية",
       },
       {
         title: "Distance selling and your rights",
@@ -3227,9 +3227,9 @@ export const extraLandingPages: SeoLandingPage[] = [
     relatedKeywords: ["هدية للزوج", "طريقة التقديم", "الاستلام بالنيابة", "اختيار مناسب"],
     sources: [
       {
-        title: "جهاز حماية المستهلك، حقوق المستهلك في مصر",
-        url: "https://www.cpa.gov.eg/",
-        publisher: "جهاز حماية المستهلك",
+        title: "هيئة الدواء المصرية: الجهة المنظمة للمستحضرات في مصر",
+        url: "https://edaegypt.gov.eg/",
+        publisher: "هيئة الدواء المصرية",
       },
       {
         title: "Medicines and supplements: asking before you take them",
