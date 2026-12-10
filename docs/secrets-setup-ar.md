@@ -31,7 +31,7 @@
 | `GOOGLE_SHEETS_WEBHOOK_URL`    | Runtime   | **كل طلب شراء بيرجع 500** (`Server configuration error`) — مفيش أوردر بيتسجل. القيمة = رابط Apps Script المنشور، لازم ينتهي بـ `/exec`.                                     |
 | `GOOGLE_SHEETS_WEBHOOK_SECRET` | Runtime   | في الإنتاج السيرفر بيرفض الطلب بـ 500 قبل ما يبعته أصلًا، لأن سكربت Google **Fail-Closed** بيرفض أي كتابة من غير السر. لازم يطابق `WEBHOOK_SECRET` في السكربت **حرف بحرف**. |
 | `SITE_URL`                     | Runtime   | `https://alikhlasmedical.store` — بيدخل في الـ canonical والـ OG وروابط الـ feeds وتقرير الـ CSP. من غيره بيرجع للقيمة الافتراضية المكتوبة في الكود.                        |
-| `VITE_WHATSAPP_NUMBER`         | **Build** | كل أزرار الواتساب بتتحول لرقم بديل/اختبار — يعني أكبر قناة بيع بتضيع. القيمة `201146044715` (بدون `+` وبدون مسافات).                                                        |
+| `VITE_WHATSAPP_NUMBER`         | **Build** | كل أزرار الواتساب بتتحول لرقم بديل/اختبار — يعني أكبر قناة بيع بتضيع. القيمة `201150754147` (بدون `+` وبدون مسافات).                                                        |
 
 > ⚠️ `VITE_WHATSAPP_NUMBER` موجود حاليًا في `.env.production` (ملف متعقَّد في Git، ومحتواه عام وآمن). لو ضفته في Vercel كمان، **قيمته في Vercel هي اللي تكسب** — سيبهم متساويين ومتخالفهمش.
 
@@ -139,7 +139,7 @@ npx vercel env add GOOGLE_SHEETS_WEBHOOK_URL production        # هيسألك ا
 npx vercel env add GOOGLE_SHEETS_WEBHOOK_SECRET production
 npx vercel env add GOOGLE_SHEETS_REVIEWS_TOKEN production
 npx vercel env add SITE_URL production                          # https://alikhlasmedical.store
-npx vercel env add VITE_WHATSAPP_NUMBER production               # 201146044715
+npx vercel env add VITE_WHATSAPP_NUMBER production               # 201150754147
 npx vercel env add VITE_GA_ID production                         # G-XXXXXXXXXX
 
 # سحب القيم للمحلي (مش بيعمل commit)
@@ -159,7 +159,7 @@ gh secret list --repo AhmedEideng/Alikhlas
 1. `curl -s https://alikhlasmedical.store/api/health` → `{"status":"ok"}`
 2. اعمل أوردر تجريبي من الموقع → الصف يظهر في شيت «الطلبات» في أقل من 10 ثواني.
 3. `curl -s "https://alikhlasmedical.store/api/reviews?product=m-37"` → `{"reviews":[...]}` أو `{"reviews":[]}`، **مش 500**.
-4. افتح الهوم على الموبايل → اضغط زرار واتساب → لازم يفتح على **+20 114 604 4715**.
+4. افتح الهوم على الموبايل → اضغط زرار واتساب → لازم يفتح على **+20 115 075 4147**.
 5. `curl -s -X POST https://alikhlasmedical.store/api/ga-pageview -H 'content-type: application/json' -d '{}'` → 204/400 (مش 500).
 6. GitHub → Actions → «Auto Publish Articles» → Run workflow → اللوج بيقول إن المفتاح موجود وبيكمّل.
 7. Vercel → Deployments → آخر بناء من غير تحذير `Missing ... environment variable` في اللوج.

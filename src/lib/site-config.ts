@@ -246,7 +246,7 @@ const PLACEHOLDER_WHATSAPP = "201000000000";
  * ولا تُستخدم إلا لو كان المتغيّر غائبًا أو غير صالح. أي رقم صالح من البيئة
  * يظل له الأولوية، فتغيير الرقم من لوحة النشر يظل ممكنًا.
  */
-export const FALLBACK_WHATSAPP_NUMBER = "201146044715";
+export const FALLBACK_WHATSAPP_NUMBER = "201150754147";
 
 /** رقم صالح = أرقام فقط، بطول رقم مصري دولي (12) أو أي دولي معقول. */
 export const isValidWhatsAppNumber = (digits: string) => /^\d{10,15}$/.test(digits);

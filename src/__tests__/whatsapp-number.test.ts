@@ -43,14 +43,14 @@ describe("WhatsApp number cannot silently fall back to a fake number", () => {
     // يكفل ألّا يكون الرقم البديل حتى لو غاب المتغيّر في بيئة النشر.
     expect(WHATSAPP_IS_PLACEHOLDER).toBe(false);
     expect(WHATSAPP_NUMBER).toBe(FALLBACK_WHATSAPP_NUMBER);
-    expect(WHATSAPP_DISPLAY).toBe("+20 114 604 4715");
+    expect(WHATSAPP_DISPLAY).toBe("+20 115 075 4147");
   });
 
   it("rejects invalid environment values and accepts real ones", () => {
     expect(isValidWhatsAppNumber("")).toBe(false);
     expect(isValidWhatsAppNumber("201")).toBe(false);
     expect(isValidWhatsAppNumber("20114604")).toBe(false);
-    expect(isValidWhatsAppNumber("201146044715")).toBe(true);
+    expect(isValidWhatsAppNumber("201150754147")).toBe(true);
     expect(isValidWhatsAppNumber("971501234567")).toBe(true);
   });
 

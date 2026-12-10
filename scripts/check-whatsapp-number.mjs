@@ -72,7 +72,7 @@ for (const number of numbers) {
 if (failed) {
   console.error(
     "\nالحل: احذف VITE_WHATSAPP_NUMBER من متغيّرات Vercel (الرقم موجود في .env.production)\n" +
-      "أو اضبطه بقيمة صحيحة مثل 201146044715 ثم أعد النشر.",
+      "أو اضبطه بقيمة صحيحة مثل 201150754147 ثم أعد النشر.",
   );
   process.exit(1);
 }
