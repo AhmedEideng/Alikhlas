@@ -266,12 +266,12 @@ try {
   assert.ok(articles.length >= 0, "Articles array must be valid");
   const cialisFour = products.find((p) => p.id === "m-64");
   assert.equal(cialisFour?.slug, "cialis-tadalafil-20mg-4-tabs");
-  assert.equal(cialisFour.price, 430);
+  assert.equal(cialisFour.price, 480);
   assert.equal(siteConfig.isMerchantFeedExcluded(cialisFour), true);
   assert.ok(products.some((p) => p.id === "m-37" && p.slug === "cialis-tadalafil-20mg-30-tabs"));
   const overtime = products.find((p) => p.id === "m-08");
   assert.equal(overtime?.slug, "over-time-erection-delay-cards");
-  assert.equal(overtime.price, 330);
+  assert.equal(overtime.price, 380);
   assert.equal(overtime.stock, 5000);
   assert.equal(siteConfig.isMerchantFeedExcluded(overtime), true);
   // 🔗 لكل منتج رابط واحد نهائي — لا مسارات بديلة ولا تحويلات لها.
