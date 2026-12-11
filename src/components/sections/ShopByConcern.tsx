@@ -112,7 +112,7 @@ export function ShopByConcern() {
                     <Link
                       to="/products/$slug"
                       params={{ slug: prod.slug }}
-                      className="block overflow-hidden rounded-xl bg-[#fff9ec] ring-1 ring-[#e8c473] transition-all duration-300 hover:-translate-y-0.5 hover:ring-[#e3ac21] hover:shadow-[0_12px_22px_-16px_rgba(6,78,43,0.6)]"
+                      className="block overflow-hidden rounded-xl bg-white ring-1 ring-[#e8c473] transition-all duration-300 hover:-translate-y-0.5 hover:ring-[#e3ac21] hover:shadow-[0_12px_22px_-16px_rgba(6,78,43,0.6)]"
                       aria-label={`عرض تفاصيل ${prod.name}`}
                       title={prod.name}
                     >

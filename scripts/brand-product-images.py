@@ -374,7 +374,8 @@ def regenerate_watermark_images(items):
 
 
 def build_article_banner(src_path, out_path, size, label="مقالات"):
-    """بانر تحريري بهوية دهبية (v2) لصور المقالات (16:9 أو 1200×630).
+    """(أسلوب قديم — حُفظ للرجوع التاريخي فقط ولا يُستخدم في التوليد.)
+    بانر تحريري بهوية دهبية (v2) لصور المقالات (16:9 أو 1200×630).
 
     الحواف دهبية زي بلاطة المنتج: خلفية ذهبية فاتحة، إطار دهبي غامق، شريط
     علوي باللوجو، وشريحة «مقالات» زمردية كلمسة تمييز واحدة. رسم المقال
@@ -456,6 +457,29 @@ def build_article_banner(src_path, out_path, size, label="مقالات"):
     return out_path
 
 
+def build_article_watermark(src_path, out_path, size):
+    """الأسلوب المعتمد لصور المقالات (قرار المالك — مثل المنتجات):
+    رسم المقال الأصلي كما هو بعرضه الكامل، وعليه اللوجو فقط كعلامة
+    مائية في الركن — بدون إطار ذهبي، وبدون شريحة «مقالات»، وبدون
+    اسم الموقع أو نطاقه. اسم الملف `-brand.webp` يبقى كما هو.
+    """
+    W2, H2 = size
+    base = Image.open(src_path).convert("RGB")
+    scale = max(W2 / base.width, H2 / base.height)
+    base = base.resize(
+        (max(W2, int(base.width * scale)), max(H2, int(base.height * scale))),
+        Image.LANCZOS,
+    )
+    left = (base.width - W2) // 2
+    top = (base.height - H2) // 2
+    canvas = base.crop((left, top, left + W2, top + H2)).convert("RGBA")
+    wm = make_watermark(size=max(64, int(W2 * 0.11)))
+    margin = max(12, int(W2 * 0.016))
+    canvas.alpha_composite(wm, (W2 - wm.width - margin, H2 - wm.height - margin))
+    canvas.convert("RGB").save(out_path, "WEBP", quality=86, method=6)
+    return out_path
+
+
 def article_banners(article_dir, out_dir, og_dir, slugs):
     made = []
     for slug in slugs:
@@ -464,11 +488,23 @@ def article_banners(article_dir, out_dir, og_dir, slugs):
             print(f"⚠️  missing article image: {src}", file=sys.stderr)
             continue
         hero = os.path.join(out_dir, f"article-{slug}-brand.webp")
-        build_article_banner(src, "/tmp/_hero.png", (1280, 720))
-        Image.open("/tmp/_hero.png").convert("RGB").save(hero, "WEBP", quality=82, method=6)
+        build_article_watermark(src, hero, (1280, 720))
         og = os.path.join(og_dir, f"{slug}.webp")
-        build_article_banner(src, "/tmp/_og.png", (1200, 630))
-        Image.open("/tmp/_og.png").convert("RGB").save(og, "WEBP", quality=82, method=6)
+        build_article_watermark(src, og, (1200, 630))
+        hero_img = Image.open(hero)
+        for dir_name, size in (("thumbs", 480), ("thumbs-180", 360), ("thumbs-120", 240)):
+            thumb_path = os.path.join(out_dir, dir_name, os.path.basename(hero))
+            os.makedirs(os.path.dirname(thumb_path), exist_ok=True)
+            scale = max(size / hero_img.width, size / hero_img.height)
+            resized = hero_img.resize(
+                (max(size, int(hero_img.width * scale)), max(size, int(hero_img.height * scale))),
+                Image.LANCZOS,
+            )
+            left = (resized.width - size) // 2
+            top = (resized.height - size) // 2
+            resized.crop((left, top, left + size, top + size)).save(
+                thumb_path, "WEBP", quality=75, method=6
+            )
         made.append((hero, og))
     return made
 
