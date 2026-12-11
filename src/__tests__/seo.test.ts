@@ -250,7 +250,7 @@ describe("high-opportunity product pages", () => {
 
     const hammerFaqs = getProductFAQs(byId("m-01"));
     expect(hammerFaqs.some((f) => f.question.includes("طريقة استعمال هامر أوف ثور"))).toBe(true);
-    expect(hammerFaqs.some((f) => f.answer.includes("500 جنيه"))).toBe(true);
+    expect(hammerFaqs.some((f) => f.answer.includes("550 جنيه"))).toBe(true);
 
     const doozFaqs = getProductFAQs(byId("m-07"));
     expect(doozFaqs.some((f) => f.question.includes("Dooz Gel"))).toBe(true);

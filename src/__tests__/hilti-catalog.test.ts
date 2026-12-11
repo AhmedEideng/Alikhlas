@@ -15,7 +15,7 @@ describe("owner-approved HILTI catalogue update", () => {
     expect(women).toMatchObject({
       slug: "hilti-dark-chocolate-women-50g",
       category: "women",
-      price: 180,
+      price: 230,
       stock: 300,
       image: "/images/hilti-dark-chocolate-women-50g-brand.webp",
     });
@@ -26,13 +26,13 @@ describe("owner-approved HILTI catalogue update", () => {
       "الإبيميديوم (عشبة العنزة)، مستخلص الجينسنغ، كاكاو طبيعي، نكهات طبيعية.",
     );
     expect(women.description).toContain("ليست كل اللحظات الجميلة بحاجة إلى مناسبة");
-    expect(women.description).not.toMatch(/180|أضيفي|سلتك|المصدر|المتجر/);
+    expect(women.description).not.toMatch(/230|أضيفي|سلتك|المصدر|المتجر/);
     expect(women).not.toHaveProperty("gtin");
   });
   it("changes the men's price without changing its URL or stock", () => {
     expect(getProductById("m-15")).toMatchObject({
       slug: "hilti-dark-chocolate-men",
-      price: 180,
+      price: 230,
       stock: 5000,
     });
   });
@@ -45,10 +45,10 @@ describe("owner-approved HILTI catalogue update", () => {
   it("keeps structured price and FAQs aligned without invented review or safety claims", () => {
     const p = getProductById("w-26")!;
     const schema = productSchema(p);
-    expect(schema.offers).toMatchObject({ price: 180, priceCurrency: "EGP" });
+    expect(schema.offers).toMatchObject({ price: 230, priceCurrency: "EGP" });
     expect(schema).not.toHaveProperty("aggregateRating");
     const faq = getProductFAQs(p);
-    expect(faq[0].answer).toContain("180 جنيه");
+    expect(faq[0].answer).toContain("230 جنيه");
     expect(faq[0].answer).toContain("50 جم");
     expect(faq.some((q) => q.question === "هل المنتجات أصلية؟")).toBe(false);
     expect(p.description).not.toMatch(/يعالج|مضمون|آمن تمام|آمنة تمام|72 ساعة|سيلدينافيل/);

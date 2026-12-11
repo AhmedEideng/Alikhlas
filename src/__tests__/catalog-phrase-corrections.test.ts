@@ -6,12 +6,13 @@ const byId = (id: string) => products.find((p) => p.id === id)!;
 describe("phrase-only catalog corrections", () => {
   it("preserves every non-copy catalog field, including names, prices, badges and bundles", () => {
     expect(products).toHaveLength(85);
-    // Power 36 وBig Penis بقيا متساويين (230 جنيهاً)، والتحقق بقى مربوطاً
-    // بالسعر الفعلي حتى لا يصبح الاختبار مصدر حقيقة موازياً.
+    // Power 36 وBig Penis بقيا متساويين (280 جنيهاً بعد زيادة المالك
+    // الشاملة +50)، والتحقق بقى مربوطاً بالسعر الفعلي حتى لا يصبح
+    // الاختبار مصدر حقيقة موازياً.
     for (const id of ["m-38", "m-46"]) {
-      expect(byId(id).price).toBe(230);
+      expect(byId(id).price).toBe(280);
       expect(byId(id).price).toBe(byId(id === "m-38" ? "m-46" : "m-38").price);
-      expect(getProductFAQs(byId(id)).some((faq) => faq.answer.includes("230 جنيه"))).toBe(true);
+      expect(getProductFAQs(byId(id)).some((faq) => faq.answer.includes("280 جنيه"))).toBe(true);
     }
     const copyFields = new Set(["description", "benefits", "ingredients", "usage"]);
     const fields = products.map((p) =>
@@ -61,13 +62,16 @@ describe("phrase-only catalog corrections", () => {
     // الصور داخلة في الحقول غير النصية، وهذا هو الفرق الوحيد.
     // بصمة الحقول غير النصية (الاسم، الشارات، التصنيفات، الأسعار، الروابط، الصور).
     // تتغيّر فقط عند تغيير مقصود في البيانات، وتُحدَّث معه في نفس الالتزام.
-    // آخر تحديث مقصود: سعر كريفا (m-60) من 280 إلى 380 ج.م بقرار المالك —
+    // آخر تحديث مقصود: زيادة شاملة بقرار المالك +50 ج.م على كل منتجات
+    // الرجال والنساء ما عدا كريفا (m-60) وسوتارا (m-31) والأجهزة كلها —
+    // تغيّرت حقول أسعار فقط، والأسماء والـslugs والشارات والتصنيفات كما هي.
+    // قبلها: سعر كريفا (m-60) من 280 إلى 380 ج.م بقرار المالك —
     // تغيّر حقل سعر واحد فقط، والاسم والـslug والشارة والتصنيف والصور كما هي.
     // قبلها: اسم m-30 صار «كريم إملا 7.5% الأصلي لتقليل الإحساس»
     // بدل «المخدر الموضعي» (قرار المالك: لا ذكر لتخدير موضعي في أي منتج).
     // السعر والـslug والشارة والتصنيف لم تتغيّر.
     expect(createHash("sha256").update(JSON.stringify(fields)).digest("hex")).toBe(
-      "0d39b83caf7c0b72d94b30073cfced317b68a83a3ee6aa1a1d74812ae3918237",
+      "0be9500542024095650f1f8467b7f36f78b2b43602edba29ef9bd2c106c6d9b1",
     );
   });
   it("corrects discrete ingredient and language errors without removing the original descriptions", () => {

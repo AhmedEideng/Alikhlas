@@ -15,7 +15,7 @@ import { getBundleProductType } from "@/lib/product-form";
 
 const CATEGORIES = ["men", "women", "devices"] as const;
 
-const tierOf = (price: number) => (price >= 400 ? "premium" : price >= 250 ? "mid" : "budget");
+const tierOf = (price: number) => (price >= 450 ? "premium" : price >= 300 ? "mid" : "budget");
 
 describe("category shelf order (round 34 owner rule)", () => {
   it.each(CATEGORIES)("%s opens with a varied mix, not the cheapest four", (category) => {
