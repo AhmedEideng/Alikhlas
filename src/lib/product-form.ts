@@ -59,8 +59,10 @@ export const getBundleProductType = (
   if (presentation) return presentation;
   if (/عسل|honey/.test(text)) return "honey";
   if (/شيكول|شوكول|chocolate/.test(text)) return "chocolate";
-  if (/بخاخ|spray/.test(text)) return "spray";
+  // القطرات تُفحص قبل البخاخ: اسم المنتج الحالي يحكم الشكل، وبعض
+  // الـslugs القديمة (مثل new-gold-women-spray) بقيت كما هي حفظًا للرابط.
   if (/قطر|قطرات|drops/.test(text)) return "drops";
+  if (/بخاخ|spray/.test(text)) return "spray";
   if (/علك|لبان|gum/.test(text)) return "gum";
   if (/مناديل|wipes/.test(text)) return "wipes";
   if (/أكياس|sachet/.test(text)) return "sachet";

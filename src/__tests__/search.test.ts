@@ -72,7 +72,14 @@ describe("searchAllPublicProducts (global /search?q=)", () => {
   describe("product searchAliases (dialect product-type words)", () => {
     it("'سبراي' finds the spray products (named بخاخ ...)", () => {
       const ids = new Set(searchAllPublicProducts("سبراي").map((p) => p.id));
-      for (const id of ["m-44", "m-55", "w-01"]) expect(ids.has(id)).toBe(true);
+      for (const id of ["m-44", "m-55"]) expect(ids.has(id)).toBe(true);
+      // نيو جولد (w-01) قطرات لا بخاخ — قرار المالك، فلا يظهر في «سبراي».
+      expect(ids.has("w-01")).toBe(false);
+    });
+
+    it("'قطرات' finds New Gold (w-01) after its form correction", () => {
+      const ids = new Set(searchAllPublicProducts("قطرات").map((p) => p.id));
+      expect(ids.has("w-01")).toBe(true);
     });
 
     it("'جيل' finds the gel products (named جل ...)", () => {

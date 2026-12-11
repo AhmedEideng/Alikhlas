@@ -27,7 +27,14 @@ function fields(product: Product) {
   return [
     { text: normalizeSearch(`${product.name} ${product.nameEn}`), weight: 100 },
     { text: normalizeSearch(aliases.join(" ")), weight: 60 },
-    { text: normalizeSearch(product.slug), weight: 40 },
+    // الـslug القديم لنيو جولد فيه «spray» حفظًا للرابط الثابت، بينما
+    // المنتج قطرات بقرار المالك — فلا يطابق بحث «سبراي» من الـslug وحده.
+    {
+      text: /قطرات/.test(product.name)
+        ? normalizeSearch(product.slug).replace(" spray", "")
+        : normalizeSearch(product.slug),
+      weight: 40,
+    },
     { text: normalizeSearch(`${product.description} ${product.ingredients ?? ""}`), weight: 5 },
   ];
 }

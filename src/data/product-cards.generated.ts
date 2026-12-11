@@ -241,7 +241,7 @@ export const productCards: ProductCardView[] = [
   {
     id: "m-20",
     slug: "golden-horse-royal-honey-plus",
-    name: "معجون العسل الملكي بلس بريميوم (Golden Horse Plus)",
+    name: "العسل الملكي بلس بريميوم (Golden Horse Plus)",
     nameEn: "Golden Horse Royal Honey Plus",
     category: "men",
     price: 200,
@@ -737,8 +737,8 @@ export const productCards: ProductCardView[] = [
   {
     id: "w-01",
     slug: "new-gold-women-spray",
-    name: "نيو جولد، بخاخ نسائي فاخر (New Gold)",
-    nameEn: "Connubial New Gold Spray for Women",
+    name: "نيو جولد، قطرات نسائية فاخرة (New Gold)",
+    nameEn: "Connubial New Gold Drops for Women",
     category: "women",
     price: 300,
     stock: 5000,

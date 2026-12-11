@@ -46,7 +46,7 @@ export const HOMEPAGE_CONCERN_CANDIDATES = {
  */
 export const HOMEPAGE_TAB_PICKS = {
   men: ["m-06", "m-19", "m-35", "m-64"],
-  women: ["w-02", "w-01", "w-05", "w-04"],
+  women: ["w-02", "w-14", "w-05", "w-04"],
   devices: ["d-07", "d-01", "d-02", "d-06"],
 } as const satisfies Record<ProductCategory, readonly string[]>;
 
@@ -221,7 +221,7 @@ const TIER_CYCLE: readonly ShelfTier[] = ["mid", "premium", "budget"];
 const SHELF_OPENERS: Record<ProductCategory, readonly string[]> = {
   // كبسولات 500 / جل 280 / كريم 200 / عسل 380 — أربعة أشكال وثلاث شرائح.
   men: ["m-01", "m-60", "m-07", "m-11"],
-  // بخاخ 280 / شوكولاتة 230 / عسل 280 / أقراص 280.
+  // قطرات / شوكولاتة / عسل / أقراص — أربعة أشكال (نيو جولد قطرات بقرار المالك).
   women: ["w-01", "w-04", "w-05", "w-17"],
   // مضخة كهربائية 2950 / يدوية 800 / رقمية 3950 / مجموعة 2350.
   devices: ["d-07", "d-05", "d-01", "d-02"],
