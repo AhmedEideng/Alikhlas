@@ -68,7 +68,7 @@ export const PRODUCT_META_PROFILES: Record<string, ProductMetaProfile> = {
   "m-60": { form: "topical", hook: "جل كريفا موضعي للرجال بحجم 50 جم" },
   "m-61": { form: "oral", hook: "شوكولاتة تركية بتركيبة عشبية" },
   "m-62": { form: "topical", hook: "جل 50 جم مع الألوفيرا والبابونج" },
-  "w-01": { form: "topical", hook: "قطرات مائية موضعية للاستخدام الخارجي" },
+  "w-01": { form: "oral", hook: "قطرات فموية لزيادة الرغبة والإثارة عند النساء، 5 إلى 7 نقط" },
   "w-02": { form: "oral", hook: "قطرات 30 مل مع الداميانا والماكا" },
   "w-03": { form: "oral", hook: "قطرات 15 مل بتركيبة عشبية" },
   "w-04": { form: "oral", hook: "شوكولاتة في 24 قطعة مغلفة فردياً" },
