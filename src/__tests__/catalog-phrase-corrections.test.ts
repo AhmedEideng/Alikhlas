@@ -6,13 +6,13 @@ const byId = (id: string) => products.find((p) => p.id === id)!;
 describe("phrase-only catalog corrections", () => {
   it("preserves every non-copy catalog field, including names, prices, badges and bundles", () => {
     expect(products).toHaveLength(85);
-    // Power 36 وBig Penis بقيا متساويين (280 جنيهاً بعد زيادة المالك
-    // الشاملة +50)، والتحقق بقى مربوطاً بالسعر الفعلي حتى لا يصبح
-    // الاختبار مصدر حقيقة موازياً.
+    // Power 36 وBig Penis بقيا متساويين (250 جنيهاً بعد صافي تعديلات
+    // المالك +50 ثم −30)، والتحقق بقى مربوطاً بالسعر الفعلي حتى لا
+    // يصبح الاختبار مصدر حقيقة موازياً.
     for (const id of ["m-38", "m-46"]) {
-      expect(byId(id).price).toBe(280);
+      expect(byId(id).price).toBe(250);
       expect(byId(id).price).toBe(byId(id === "m-38" ? "m-46" : "m-38").price);
-      expect(getProductFAQs(byId(id)).some((faq) => faq.answer.includes("280 جنيه"))).toBe(true);
+      expect(getProductFAQs(byId(id)).some((faq) => faq.answer.includes("250 جنيه"))).toBe(true);
     }
     const copyFields = new Set(["description", "benefits", "ingredients", "usage"]);
     const fields = products.map((p) =>
@@ -62,7 +62,10 @@ describe("phrase-only catalog corrections", () => {
     // الصور داخلة في الحقول غير النصية، وهذا هو الفرق الوحيد.
     // بصمة الحقول غير النصية (الاسم، الشارات، التصنيفات، الأسعار، الروابط، الصور).
     // تتغيّر فقط عند تغيير مقصود في البيانات، وتُحدَّث معه في نفس الالتزام.
-    // آخر تحديث مقصود: زيادة شاملة بقرار المالك +50 ج.م على كل منتجات
+    // آخر تحديث مقصود: خصم 30 ج.م بقرار المالك من نفس المنتجات الـ77
+    // (صافي +20 عن الأصلي)، والمستثناة والأجهزة كما هي بلا أي تغيير —
+    // تغيّرت حقول أسعار فقط، والأسماء والـslugs والشارات كما هي.
+    // قبلها: زيادة شاملة بقرار المالك +50 ج.م على كل منتجات
     // الرجال والنساء ما عدا كريفا (m-60) وسوتارا (m-31) والأجهزة كلها —
     // تغيّرت حقول أسعار فقط، والأسماء والـslugs والشارات والتصنيفات كما هي.
     // قبلها: سعر كريفا (m-60) من 280 إلى 380 ج.م بقرار المالك —
@@ -71,7 +74,7 @@ describe("phrase-only catalog corrections", () => {
     // بدل «المخدر الموضعي» (قرار المالك: لا ذكر لتخدير موضعي في أي منتج).
     // السعر والـslug والشارة والتصنيف لم تتغيّر.
     expect(createHash("sha256").update(JSON.stringify(fields)).digest("hex")).toBe(
-      "0be9500542024095650f1f8467b7f36f78b2b43602edba29ef9bd2c106c6d9b1",
+      "03425bb7bc388cff62d162365d1a2e0b84e9cda1ca0cb09545ca299b57cd28fb",
     );
   });
   it("corrects discrete ingredient and language errors without removing the original descriptions", () => {
