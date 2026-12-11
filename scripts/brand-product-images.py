@@ -3,16 +3,14 @@
 ============================================================
 Brand product images — يولّد «كرييتيف» أصلي لكل منتج
 ============================================================
-الفكرة:
-  صورة المنتج الحقيقية تبقى كما هي (العميل لازم يشوف العلبة اللي
-  هتوصله)، لكنها تُركَّب داخل تكوين خاص بالمتجر: خلفية بهوية
-  الإخلاص، بطاقة بيضاء، شريحة تصنيف، اسم المنتج بالعربي، فاصل
-  ذهبي، وعلامة مائية للعلامة التجارية.
+الفكرة (الأسلوب المعتمد حاليًا — قرار المالك):
+  صورة المنتج الأصلية تبقى كما هي تمامًا كما أرسلها المورّد، ولا
+  يُضاف عليها إلا لوجو المتجر كعلامة مائية خفيفة في الركن — بدون
+  إطار بيج أو ذهبي، وبدون شريحة تصنيف، وبدون اسم الموقع نصيًا.
+  اسم الملف يظل `-brand.webp` كما هو حتى لا يتغيّر أي رابط صورة.
 
-  النتيجة: ملف مختلف تمامًا عن ملفات المورّد/المنافس (نفس الصورة
-  الأصلية، لكن التركيب والتكوين والإطار والعلامة مائية خاصة بنا)،
-  ويصعب إعادة استخدامه. لا يُكتب اسم المنتج على الصورة (قرار المالك)
-  لأن الاسم موجود في الكارت وصفحة المنتج.
+  الأساليب القديمة (build/build_brand ببطاقة وإطار ذهبي) محفوظة في
+  الملف للرجوع التاريخي فقط ولا تُستخدم في التوليد الافتراضي.
 
 الاستخدام:
   python3 scripts/brand-product-images.py <catalog.json> <out_dir> [--style light|dark|both] [--ids m-05,m-12]
@@ -282,6 +280,99 @@ def build_brand(photo_path, name, category, out_path):
     return out_path
 
 
+def extract_from_brand(brand_path):
+    """يستخرج صورة المنتج من داخل إطار البلاطة الذهبية القديمة (v6).
+
+    يُستخدم فقط للمنتجات التي فُقد أصلها الخام: نافذة المنتج البيضاء في
+    التركيب القديم كانت [26,82]→[774,748]، فنقصّ داخلها قليلًا لتجنّب
+    الحواف المستديرة، ثم نقصّ الهوامش البيضاء ونعيد تركيب المنتج على
+    خلفية بيضاء 800×800 كما كانت صور المورّد الأصلية.
+    """
+    im = Image.open(brand_path).convert("RGB")
+    inner = im.crop((32, 88, 768, 742))
+    photo = trim_white(inner.convert("RGBA"))
+    canvas = Image.new("RGBA", (W, H), (255, 255, 255, 255))
+    ratio = min(760 / photo.width, 760 / photo.height)
+    photo = photo.resize(
+        (max(1, int(photo.width * ratio)), max(1, int(photo.height * ratio))),
+        Image.LANCZOS,
+    )
+    canvas.alpha_composite(
+        photo, ((W - photo.width) // 2, (H - photo.height) // 2)
+    )
+    return canvas.convert("RGB")
+
+
+def make_watermark(size=124, opacity=0.52):
+    """اللوجو كعلامة مائية: إزالة خلفيته البيضاء وخفض الشفافية.
+
+    اللوجو ملف RGB على خلفية بيضاء؛ الشفافية تُشتق من أغمق قناة لون
+    (الأبيض → شفاف تمامًا، والأخضر/الذهبي المشبّع → ظاهر)، ثم تُضرب
+    في معامل العلامة مائية فتبقى العلامة خفيفة لا تحجب المنتج.
+    """
+    logo = Image.open(LOGO).convert("RGB").resize((size, size), Image.LANCZOS)
+    r, g, b = logo.split()
+    darkest = ImageChops.darker(ImageChops.darker(r, g), b)
+    alpha = ImageChops.invert(darkest).point(lambda p: int(p * opacity))
+    logo = logo.convert("RGBA")
+    logo.putalpha(alpha)
+    return logo
+
+
+def build_watermark(photo_path, out_path):
+    """الأسلوب المعتمد الآن (قرار المالك): الصورة الأصلية كما هي،
+    وعليها اللوجو فقط كعلامة مائية في الركن — بدون إطار بيج أو ذهبي،
+    وبدون شريحة تصنيف، وبدون اسم الموقع نصيًا. اسم الملف يبقى
+    `-brand.webp` كما هو حتى لا يتغيّر أي رابط صورة في الموقع.
+    """
+    photo = Image.open(photo_path).convert("RGB")
+    if photo.size != (W, H):
+        canvas = Image.new("RGB", (W, H), (255, 255, 255))
+        ratio = min(W / photo.width, H / photo.height)
+        resized = photo.resize(
+            (max(1, int(photo.width * ratio)), max(1, int(photo.height * ratio))),
+            Image.LANCZOS,
+        )
+        canvas.paste(resized, ((W - resized.width) // 2, (H - resized.height) // 2))
+        photo = canvas
+    canvas = photo.convert("RGBA")
+    wm = make_watermark()
+    canvas.alpha_composite(wm, (W - wm.width - 20, H - wm.height - 20))
+    out = canvas.convert("RGB")
+    out.save(out_path, "WEBP", quality=86, method=6)
+    if os.path.getsize(out_path) > 115 * 1024:
+        out.save(out_path, "WEBP", quality=70, method=6)
+    return out_path
+
+
+def regenerate_watermark_images(items):
+    """يعيد توليد كل صور المنتجات بالأسلوب المعتمد في نفس مساراتها
+    الحالية (`/images/<slug>-brand.webp`) ويحدّث المصغّرات الثلاثة،
+    فلا يتغيّر أي رابط. المنتج بلا أصل خام يُستخرج منتجه من الإطار
+    القديم أولًا ويُحفظ أصلًا نظيفًا بجانب باقي الأصليات.
+    """
+    made = 0
+    for item in items:
+        brand_path = os.path.join(ROOT, "public", item["image"].lstrip("/"))
+        orig_path = brand_path.replace("-brand.webp", ".webp")
+        if not os.path.exists(brand_path):
+            print(f"⚠️  missing brand image for {item['id']}: {item['image']}", file=sys.stderr)
+            continue
+        if not os.path.exists(orig_path):
+            extracted = extract_from_brand(brand_path)
+            extracted.save(orig_path, "WEBP", quality=90, method=6)
+            print(f"↩  {item['id']}: extracted clean original from old frame")
+        build_watermark(orig_path, brand_path)
+        brand = Image.open(brand_path)
+        for dir_name, size in (("thumbs", 480), ("thumbs-180", 360), ("thumbs-120", 240)):
+            thumb_path = os.path.join(ROOT, "public", "images", dir_name, os.path.basename(brand_path))
+            os.makedirs(os.path.dirname(thumb_path), exist_ok=True)
+            brand.resize((size, size), Image.LANCZOS).save(thumb_path, "WEBP", quality=75, method=6)
+        made += 1
+    print(f"✓ {made} watermark image(s) regenerated in place")
+    return made
+
+
 def build_article_banner(src_path, out_path, size, label="مقالات"):
     """بانر تحريري بهوية دهبية (v2) لصور المقالات (16:9 أو 1200×630).
 
@@ -386,7 +477,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("catalog")
     ap.add_argument("out_dir")
-    ap.add_argument("--style", default="brand", choices=["brand", "light", "dark", "both", "legacy-both"])
+    ap.add_argument("--style", default="watermark", choices=["watermark", "brand", "light", "dark", "both", "legacy-both"])
     ap.add_argument("--ids", default="")
     args = ap.parse_args()
 
@@ -394,6 +485,10 @@ def main():
     if args.ids:
         wanted = {i.strip() for i in args.ids.split(",") if i.strip()}
         items = [i for i in items if i["id"] in wanted]
+    if args.style == "watermark":
+        # الأسلوب المعتمد: إعادة توليد في نفس المسارات الحالية + المصغّرات
+        regenerate_watermark_images(items)
+        return
     if args.style == "brand":
         styles = ["brand"]
     elif args.style == "both":
