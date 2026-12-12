@@ -50,7 +50,9 @@ describe("company positioning claims", () => {
     const home = readFileSync(resolve(ROOT, "index.html"), "utf-8");
     // العنوان بلا بادئة العلامة عن قصد: Google يعرض اسم الموقع فوقه أصلًا،
     // والبادئة كانت تدفع العنوان إلى 650px فيُقتطع قبل «الزوجية».
-    expect(home).toContain("<title>الإخلاص ميديكال | شركة مصرية متخصصة في منتجات الصحة والسعادة الزوجية</title>");
+    expect(home).toContain(
+      "<title>الإخلاص ميديكال | شركة مصرية متخصصة في منتجات الصحة والسعادة الزوجية</title>",
+    );
     // اسم العلامة يبقى حاضرًا في بيانات الموقع (og:site_name + JSON-LD)
     expect(home).toContain('content="الإخلاص ميديكال"');
     // وفي الهيرو يبقى الوعد نفسه بكلماته الأساسية (بدون اسم العلامة المكرر
