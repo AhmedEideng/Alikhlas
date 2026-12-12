@@ -278,7 +278,8 @@ function setLink(rel: string, href: string) {
 export function applySeo(meta: SeoMeta = {}) {
   const path = typeof window !== "undefined" ? window.location.pathname : "/";
   const url = `${SITE_URL}${path}`;
-  const title = meta.title ?? "الإخلاص ميديكال | شركة مصرية متخصصة في منتجات الصحة والسعادة الزوجية";
+  const title =
+    meta.title ?? "الإخلاص ميديكال | شركة مصرية متخصصة في منتجات الصحة والسعادة الزوجية";
   const description =
     meta.description ??
     "متجر الصحة الزوجية في مصر: مكوّن واستخدام وتحذير مكتوب لكل منتج، أسعار معلنة بالجنيه، دفع عند الاستلام، وشحن لكل المحافظات، واستشارة خاصة قبل الشراء.";
