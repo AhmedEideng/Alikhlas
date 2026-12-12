@@ -13,7 +13,7 @@ import { SectionErrorBoundary } from "@/components/SectionErrorBoundary";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "شركة مصرية متخصصة في منتجات الصحة والسعادة الزوجية" },
+      { title: "الإخلاص ميديكال | شركة مصرية متخصصة في منتجات الصحة والسعادة الزوجية" },
       {
         name: "description",
         content:
@@ -23,7 +23,7 @@ export const Route = createFileRoute("/")({
       // Open Graph
       {
         property: "og:title",
-        content: "شركة مصرية متخصصة في منتجات الصحة والسعادة الزوجية",
+        content: "الإخلاص ميديكال | شركة مصرية متخصصة في منتجات الصحة والسعادة الزوجية",
       },
       {
         property: "og:description",
