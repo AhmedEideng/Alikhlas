@@ -55,7 +55,7 @@ test("requested concern products are in the same order before and after React re
   const groups = [
     {
       label: "علاجات التأخير",
-      slugs: ["sotara-men-gel-50g", "procomil-delay-spray-indian", "emla-7-5-numbing-cream"],
+      slugs: ["stallion-delay-gel-men", "procomil-delay-spray-indian", "emla-7-5-numbing-cream"],
     },
     {
       label: "القوة والأداء",

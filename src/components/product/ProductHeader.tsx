@@ -95,7 +95,7 @@ export function ProductHeader({
                 }`}
               >
                 {inStock ? <Check className="size-3" /> : null}
-                {inStock ? "متوفر الآن" : "غير متوفر"}
+                {inStock ? "متوفر الآن" : "غير متاح"}
               </span>
             </div>
 
