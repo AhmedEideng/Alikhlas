@@ -475,6 +475,10 @@ if (existsSync(sitemapPath)) {
     );
   if (worst > 4) add("error", "related-concentrated", "related", `${worst} صفحة تعرض نفس القائمة`);
   for (const p of products) {
+    // 🔄 (2026-12-13) غير المتاح (stock = 0) مقصود أن يبقى خارج شبكة صفحات
+    // المنتجات (قرار المالك: يُزال من أسطح التسوق) — روابطه الداخلية من صفحات
+    // الأدلة وخريطة الموقع، وليس من صفحات المنتجات، فلا يُعد يتيمًا.
+    if (p.stock === 0) continue;
     if (!inboundCount.get(p.slug))
       add("error", "related-orphan", p.slug, "لا تشير إليه أي صفحة منتج");
   }
@@ -487,7 +491,9 @@ if (existsSync(feedPath)) {
   const items = [...feed.matchAll(/<item>([\s\S]*?)<\/item>/g)].map((m) => m[1]);
   let feedMissingBrand = 0;
   const feedSeen = new Set();
-  const eligible = products.filter((p) => !isMerchantFeedExcluded?.(p));
+  // 🔄 (2026-12-13) مؤهل الفيد = متوفر (stock > 0) وغير مستبعد — نفس تعريف
+  // generate-sitemap.mjs (غير المتاح لا يُعرض في Google Shopping).
+  const eligible = products.filter((p) => (p.stock ?? 0) > 0 && !isMerchantFeedExcluded?.(p));
   if (items.length !== eligible.length)
     add(
       "error",
