@@ -252,7 +252,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
     );
     setItems(kept);
     if (kept.length !== prev.length) {
-      toast.error("تمت إزالة منتجات غير متوفرة من سلتك.", { duration: 5000 });
+      toast.error("تمت إزالة منتجات غير متاحة من سلتك.", { duration: 5000 });
     }
   }, []);
 

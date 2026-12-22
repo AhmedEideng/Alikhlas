@@ -185,7 +185,7 @@ export function makeProductMetaDescription(p: ProductMetaInput, maxLength = 155)
   const stars = hasApprovedStars ? `⭐${p.rating}/5 من ${p.reviews} تقييماً، ` : "";
   const priceInline = p.price ? `، ${p.price} ج.م` : "";
   const ship =
-    p.stock === 0 ? "غير متوفر حالياً، شحن سري عند التوفر." : "شحن سري ودفع عند الاستلام.";
+    p.stock === 0 ? "غير متاح حاليًا، شحن سري عند التوفر." : "شحن سري ودفع عند الاستلام.";
   const rawBenefit = p.benefits?.[0]?.trim().replace(/\s+/g, " ");
 
   if (rawBenefit) {

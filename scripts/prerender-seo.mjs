@@ -1213,12 +1213,14 @@ ${homeArticlesBody}
       // products.filter() here used to put the prerendered links in a
       // different order from the hydrated cards and could include a product
       // in a different position after pinned/stock sorting.
+      // 🔄 (2026-12-13) نفس مُدخل الـloader بالحرف: غير المتاح (stock = 0)
+      // يختفي من شبكة القسم ومن روابط الزحف الثابتة ومن ItemList معًا.
       const catItems = r.path.includes("/products/men")
-        ? getProductsByCategory("men")
+        ? getPublicProductsByCategory("men")
         : r.path.includes("/products/women")
-          ? getProductsByCategory("women")
+          ? getPublicProductsByCategory("women")
           : r.path === "/products/devices"
-            ? getProductsByCategory("devices")
+            ? getPublicProductsByCategory("devices")
             : [];
 
       const categoryType = r.path.endsWith("/men")

@@ -238,7 +238,7 @@ try {
     );
     assert.match(
       description,
-      /شحن سري ودفع عند الاستلام|غير متوفر حالياً/,
+      /شحن سري ودفع عند الاستلام|غير متاح حاليًا/,
       `Product meta availability missing: ${product.slug}`,
     );
     assert.match(description, /شحن سري/, `Product meta shipping missing: ${product.slug}`);

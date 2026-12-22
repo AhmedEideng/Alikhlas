@@ -293,7 +293,7 @@ function WishlistPage() {
                   {!inStock && (
                     <div className="absolute inset-0 flex items-center justify-center bg-background/80 backdrop-blur-sm">
                       <span className="rounded-full bg-destructive px-4 py-1.5 text-xs font-black text-destructive-foreground shadow-lg">
-                        نفد المخزون
+                        غير متاح حاليًا
                       </span>
                     </div>
                   )}
@@ -335,7 +335,7 @@ function WishlistPage() {
                       type="button"
                       onClick={() => {
                         if (!inStock) {
-                          toast.error("المنتج غير متوفر حالياً");
+                          toast.error("المنتج غير متاح حاليًا");
                           return;
                         }
                         addToCart(product);
@@ -347,10 +347,10 @@ function WishlistPage() {
                           ? "bg-gradient-brand text-primary-foreground hover:brightness-110"
                           : "cursor-not-allowed bg-muted text-muted-foreground"
                       }`}
-                      aria-label={inStock ? `أضف ${product.name} للسلة` : "غير متوفر"}
+                      aria-label={inStock ? `أضف ${product.name} للسلة` : "غير متاح حاليًا"}
                     >
                       <ShoppingCart className="h-4 w-4" />
-                      {inStock ? "أضف للسلة" : "غير متوفر"}
+                      {inStock ? "أضف للسلة" : "غير متاح حاليًا"}
                     </button>
                   </div>
                 </div>
