@@ -73,9 +73,9 @@ export function ProductCard({
       />
 
       {outOfStock && (
-        <div className="absolute inset-0 z-10 flex items-center justify-center rounded-[1.5rem] bg-background/70 backdrop-blur-[2px]">
+        <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center rounded-[1.5rem] bg-background/70 backdrop-blur-[2px]">
           <span className="rounded-full bg-destructive px-4 py-1.5 text-xs font-bold text-destructive-foreground">
-            نفد المخزون
+            غير متاح حاليًا
           </span>
         </div>
       )}
@@ -218,7 +218,7 @@ export function ProductCard({
                   ? "cursor-not-allowed bg-muted text-muted-foreground"
                   : "bg-[linear-gradient(135deg,#0d7a43,#08522c)] text-white shadow-[0_8px_18px_-12px_rgba(6,78,43,0.9)] ring-1 ring-inset ring-[#e3ac21]/45 hover:shadow-[0_10px_22px_-12px_rgba(6,78,43,0.95)] hover:brightness-[1.07]"
               }`}
-              aria-label={outOfStock ? "نفد المخزون" : `أضف ${product.name} للسلة`}
+              aria-label={outOfStock ? "غير متاح حاليًا" : `أضف ${product.name} للسلة`}
             >
               <ShoppingCart className="size-4" />
               أضف

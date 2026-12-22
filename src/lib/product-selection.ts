@@ -25,7 +25,9 @@ export const isHomepageProductEligible = (product: Pick<ProductCardView, "id">):
  * وdata-integrity.test.mjs (التحقق).
  */
 export const HOMEPAGE_CONCERN_CANDIDATES = {
-  delay: ["m-31", "m-55", "m-30"],
+  // 🔄 (2026-12-13) بقرار المالك: م-31 (سوتارا) غير متاح — استُبدل بم-28
+  // (جل ستاليون للتأخير) في نفس عائلة الشكل ونفس نية التأخير.
+  delay: ["m-28", "m-55", "m-30"],
   strength: ["m-04", "m-63", "m-03"],
   devices: ["d-05", "d-07", "d-08", "d-01", "d-02", "d-06"],
   women: ["w-25", "w-10", "w-15"],
@@ -45,7 +47,9 @@ export const HOMEPAGE_CONCERN_CANDIDATES = {
  * (d-07) ليكون التكرار الوحيد المسموح — أكبر من غيره جودةً وسعرًا.
  */
 export const HOMEPAGE_TAB_PICKS = {
-  men: ["m-06", "m-19", "m-35", "m-64"],
+  // 🔄 (2026-12-13) بقرار المالك: م-06 (جل تريند) غير متاح — استُبدل بم-62
+  // (هالبينو جل) من نفس عائلة الشكل (جل) حتى تبقى التبويبات أربع عائلات.
+  men: ["m-62", "m-19", "m-35", "m-64"],
   women: ["w-02", "w-14", "w-05", "w-04"],
   devices: ["d-07", "d-01", "d-02", "d-06"],
 } as const satisfies Record<ProductCategory, readonly string[]>;

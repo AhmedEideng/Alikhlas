@@ -200,7 +200,7 @@ export function getArticlesForProduct(product: Product): string[] {
 // ─── Article → Product Mapping ───
 // Explicit topical matches, not medical endorsements. Health-only articles have no sales fallback.
 const ARTICLE_PRODUCTS: Record<string, string[]> = {
-  "premature-ejaculation": ["m-31", "m-55", "m-30", "m-60"],
+  "premature-ejaculation": ["m-28", "m-55", "m-30", "m-60"],
   "delay-sprays-safe-use": ["m-55", "m-44"],
   "why-delay-product-did-not-work-7-mistakes": ["m-55", "m-30", "m-60"],
   "royal-honey-benefits": ["m-18", "m-11", "m-12", "m-20"],

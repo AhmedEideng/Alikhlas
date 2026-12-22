@@ -112,10 +112,16 @@ export const Route = createFileRoute("/products/$slug")({
     // القسم: 52 صفحة من 89 تعرض نفس الـ4 (صفحة شوكولاتة توصي بجينسنغ)، و55
     // منتجًا بلا أي رابط داخل. المحرك يرتّب بالصلة (الشكل → السعر → عائلة
     // الاسم → ألقاب البحث) ويوازن التوزيع بين كل منتجات القسم.
-    const related = relatedProductsFor(product, getProductsByCategory(product.category), {
-      limit: 4,
-      crossSellsOf: getCrossSellsForProduct,
-    });
+    // 🔄 (2026-12-13) غير المتاح (stock = 0) لا يُعرض ضمن «المنتجات المشابهة»،
+    // بينما تبقى صفحته تعرض بدائل متاحة (المنتج نفسه يُبقي في البول لهذا الغرض).
+    const related = relatedProductsFor(
+      product,
+      getProductsByCategory(product.category).filter((p) => p.stock > 0 || p.id === product.id),
+      {
+        limit: 4,
+        crossSellsOf: getCrossSellsForProduct,
+      },
+    );
 
     return { product, related, crossSells };
   },
@@ -274,7 +280,7 @@ function ProductPage() {
 
   const handleAddToCart = () => {
     if (product.stock <= 0) {
-      toast.error("المنتج غير متوفر حالياً");
+      toast.error("المنتج غير متاح حاليًا");
       return;
     }
     trackCtaClick("add_to_cart", `/products/${product.slug}`, {
@@ -293,7 +299,7 @@ function ProductPage() {
 
   const handleWhatsAppOrder = () => {
     if (product.stock <= 0) {
-      toast.error("المنتج غير متوفر حالياً");
+      toast.error("المنتج غير متاح حاليًا");
       return;
     }
     trackCtaClick("quick_order_open", `/products/${product.slug}`, {
@@ -514,7 +520,7 @@ function ProductPage() {
                 <div className="flex items-center justify-between gap-3 border-b border-dashed border-primary/15 pb-3">
                   <h2 className="text-sm font-black text-foreground/85">تفاصيل الطلب</h2>
                   <span className="text-[11px] font-bold text-muted-foreground">
-                    {product.stock > 0 ? "جاهز للشحن اليوم" : "غير متوفر حالياً"}
+                    {product.stock > 0 ? "جاهز للشحن اليوم" : "غير متاح حاليًا"}
                   </span>
                 </div>
 
@@ -536,7 +542,7 @@ function ProductPage() {
                 )}
                 {product.stock <= 0 && (
                   <div className="mt-4 rounded-2xl bg-destructive/10 border border-destructive/20 px-4 py-3 text-sm text-destructive font-bold">
-                    هذا المنتج غير متوفر حالياً
+                    هذا المنتج غير متاح حاليًا
                   </div>
                 )}
               </div>

@@ -55,7 +55,10 @@ export const getProductById = (id: string) => products.find((p) => p.id === id);
  * noindex ولا استبعاد من feed/sitemap — استثناء واحد فقط: أدوية الوصفة
  */
 export const getPublicProductsByCategory = (cat: ProductCategory) => {
-  return getProductsByCategory(cat);
+  // 🔄 (2026-12-13) بقرار المالك: غير المتاح (stock = 0) يختفي من أسطح التسوق
+  // (صفحات الأقسام، /products/prices، وقوائم الـprerender الثابتة) بينما تبقى
+  // صفحته حية عبر getProductBySlug (مفحوصة بـ«سياسة التوفّر» في الاختبارات).
+  return getProductsByCategory(cat).filter((product) => product.stock > 0);
 };
 
 /**
@@ -80,11 +83,14 @@ const bundleCompanionCategory = (product: Product): ProductCategory =>
  * بأنواع مختلفة، وبلا خلط جل مع كريم ولا أقراص مع كبسولات، وبلا مناديل.
  */
 const DEVICE_COMPANIONS: Record<string, readonly string[]> = {
-  "d-01": ["m-31", "m-11"],
+  // 🔄 (2026-12-13) بقرار المالك: م-31 (سوتارا) و م-06 (جل تريند) لم يتاحا —
+  // استُبدلا بجِلّات متاحة من نفس العائلة والشريحة (م-60 كريفا، م-62 هالبينو،
+  // م-28 ستاليون) مع بقاء زوج كل جهاز «جل + عسل» بلا خلط أشكال.
+  "d-01": ["m-60", "m-11"],
   "d-02": ["m-01", "m-12"],
   "d-05": ["m-60", "m-01"],
-  "d-06": ["m-06", "m-12"],
-  "d-07": ["m-31", "m-42"],
+  "d-06": ["m-62", "m-12"],
+  "d-07": ["m-28", "m-42"],
   "d-08": ["m-32", "m-16"],
 };
 
@@ -114,7 +120,8 @@ function pickVariedBundleSuggestions(product: Product, preferredIds: string[] = 
       candidate.id !== "w-26" &&
       // Marcin's form correction must not reshuffle the approved bundle pool.
       candidate.id !== "w-21" &&
-      candidate.stock > 0 &&
+      // البول يحتفظ بمواضع غير المتاح (stock = 0) حفظًا لاستقرار نافذة
+      // الدوران؛ غير المتاح يُتخطى وقت الاختيار فقط (انظر الحلقة أسفل).
       !getOralSolidForm(candidate) &&
       !preferredIdsSet.has(candidate.id),
   );
@@ -127,6 +134,9 @@ function pickVariedBundleSuggestions(product: Product, preferredIds: string[] = 
   const chosen: Product[] = [];
   for (const candidate of [...preferred, ...rotated]) {
     if (chosen.length === 2) break;
+    // غير المتاح (stock = 0 — «غير متاح حاليًا») لا يُقترح في أي باقة أبدًا،
+    // ويُتخطى دون إزاحة نافذة الدوران حتى تبقى باقات المنتجات الأخرى كما هي.
+    if (candidate.stock <= 0) continue;
 
     const candidateType = getBundleProductType(candidate);
     const hasSameType = [product, ...chosen].some(

@@ -1319,7 +1319,7 @@ ${homeArticlesBody}
           ? `<p><strong>${esc(r.h1 || r.title)}، ${catItems.length} ${arabicCountNoun(catItems.length)}</strong></p><ul>${catItems
               .map(
                 (p) =>
-                  `<li><a href="${SITE_URL}/products/${p.slug}">${esc(p.name)}</a>، ${p.price} ج.م${p.stock <= 0 ? "، نفد المخزون" : ""}${p.rating && p.reviews ? `، ${p.rating} (${p.reviews} تقييم سابق)` : ""}</li>`,
+                  `<li><a href="${SITE_URL}/products/${p.slug}">${esc(p.name)}</a>، ${p.price} ج.م${p.stock <= 0 ? "، غير متاح حاليًا" : ""}${p.rating && p.reviews ? `، ${p.rating} (${p.reviews} تقييم سابق)` : ""}</li>`,
               )
               .join("")}</ul>`
           : "";
@@ -1436,10 +1436,16 @@ ${homeArticlesBody}
       // so 14 product pages showed different related products before hydration.
       // نفس المنتجات الأربعة. مصدر واحد = لا اختلاف بين HTML الثابت والمتصفح.
       const crossSells = getCrossSellsForProduct(product);
-      const relatedProducts = relatedProductsFor(product, getProductsByCategory(product.category), {
-        limit: 4,
-        crossSellsOf: getCrossSellsForProduct,
-      });
+      // 🔄 (2026-12-13) نفس فلتر الـloader بالحرف: غير المتاح لا يُعرض ضمن
+      // «المنتجات المشابهة»، والمنتج نفسه يبقى في البول لعرض بدائل على صفحته.
+      const relatedProducts = relatedProductsFor(
+        product,
+        getProductsByCategory(product.category).filter((p) => p.stock > 0 || p.id === product.id),
+        {
+          limit: 4,
+          crossSellsOf: getCrossSellsForProduct,
+        },
+      );
       const relatedBody =
         relatedProducts.length > 0
           ? `<h2>منتجات قد تعجبك أيضاً</h2><ul>${relatedProducts

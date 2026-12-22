@@ -78,8 +78,12 @@ describe("phrase-only catalog corrections", () => {
     // قبلها: اسم m-30 صار «كريم إملا 7.5% الأصلي لتقليل الإحساس»
     // بدل «المخدر الموضعي» (قرار المالك: لا ذكر لتخدير موضعي في أي منتج).
     // السعر والـslug والشارة والتصنيف لم تتغيّر.
+    // 🔄 (2026-12-13) بقرار المالك: م-06 (جل تريند) و م-31 (سوتارا) و م-48
+    // (تيتان الأحمر) صاروا «غير متاح حاليًا» — stock 5000 → 0، وشارة featured
+    // أُزيلت من م-06 وم-48. حقول غير نصية فقط (الأسعار والأسماء والـslugs
+    // والصور والشارات والباقات كما هي) — البصمة اتحدّثت عن قصد.
     expect(createHash("sha256").update(JSON.stringify(fields)).digest("hex")).toBe(
-      "caf637196520043ec23b9fd678950aeed4e7f140572061352245ae9d52056e4d",
+      "5c0171a071de4ef718592a054431da84d24598b24210bffa254d902ec5310ebc",
     );
   });
   it("corrects discrete ingredient and language errors without removing the original descriptions", () => {

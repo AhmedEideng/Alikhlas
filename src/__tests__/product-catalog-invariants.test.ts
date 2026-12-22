@@ -4,6 +4,8 @@ import { seoLandingPages } from "@/data/landing-pages";
 import { articles } from "@/data/articles";
 import { PRODUCT_META_PROFILES } from "@/data/product-meta";
 import { products, getCrossSellsForProduct, getProductsByCategory } from "@/data/products";
+import { getPublicProductsByCategory, getProductBySlug } from "@/data/products";
+import { HOMEPAGE_CONCERN_CANDIDATES, HOMEPAGE_TAB_PICKS } from "@/lib/product-selection";
 import { buildRelatedMap } from "@/lib/internal-links";
 import { productSchema } from "@/lib/seo";
 import { getArticlesForProduct, getProductsForArticle } from "@/lib/internal-links";
@@ -285,17 +287,84 @@ describe("شبكة المنتجات ذات الصلة", () => {
 });
 
 /**
+ * 🔄 (2026-12-13) بقرار المالك: م-06 (جل تريند) و م-31 (سوتارا) و م-48 (تيتان
+ * الأحمر) لم تعد متاحة. `stock = 0` صار حالة بيع صالحة = «غير متاح حاليًا»:
+ * الصفحة تبقى حية ومفهرسة (OutOfStock في السكيما، شراء مقفول)، والمنتج يختفي
+ * من أسطح التسوق (الأقسام/الأسعار/الباقات/المقالات/المشابهة). الخطأ الآن هو
+ * صفر غير مقصود أو ظهور غير المتاح في سطح تسوق.
  */
-describe("سياسة التوفّر الدائم", () => {
-  it("لا منتج بمخزون صفر (0 تعني خطأ بيانات لا حالة بيع)", () => {
-    const zero = products.filter((product) => product.stock === 0).map((product) => product.id);
-    expect(zero).toEqual([]);
+describe("سياسة التوفّر («غير متاح حاليًا»)", () => {
+  const UNAVAILABLE_IDS = ["m-06", "m-31", "m-48"];
+
+  it("stock = 0 مقصود على منتجات «غير متاح» محددة فقط", () => {
+    const zero = products
+      .filter((product) => product.stock === 0)
+      .map((product) => product.id)
+      .sort();
+    expect(zero).toEqual([...UNAVAILABLE_IDS].sort());
   });
 
-  it("سكيما المنتج تصرّح InStock لكل منتج", () => {
+  it("غير المتاح ليس مميزًا (featured)", () => {
+    for (const id of UNAVAILABLE_IDS) {
+      expect(products.find((p) => p.id === id)?.featured ?? false, id).toBe(false);
+    }
+  });
+
+  it("سكيما التوفّر تتبع المخزون (InStock / OutOfStock)", () => {
     for (const product of products) {
       const schema = productSchema(product);
-      expect(schema.offers?.availability, product.id).toBe("https://schema.org/InStock");
+      expect(schema.offers?.availability, product.id).toBe(
+        product.stock > 0 ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
+      );
+    }
+  });
+
+  it("غير المتاح مختفي من أسطح التسوق وصفحته تبقى حية", () => {
+    for (const cat of ["men", "women", "devices"] as const) {
+      for (const id of UNAVAILABLE_IDS) {
+        expect(
+          getPublicProductsByCategory(cat).map((p) => p.id),
+          `${cat}/${id}`,
+        ).not.toContain(id);
+      }
+    }
+    for (const id of UNAVAILABLE_IDS) {
+      const product = products.find((p) => p.id === id)!;
+      expect(getProductBySlug(product.slug)?.id, id).toBe(id);
+    }
+  });
+
+  it("لا باقة ولا مقالة ترشّح منتجًا غير متاح", () => {
+    const banned = new Set(UNAVAILABLE_IDS);
+    for (const product of products) {
+      const members = getCrossSellsForProduct(product).map((m) => m.id);
+      expect(
+        members.filter((id) => banned.has(id)),
+        product.id,
+      ).toEqual([]);
+    }
+    for (const article of articles) {
+      const ids = getProductsForArticle(article.slug);
+      expect(
+        ids.filter((id) => banned.has(id)),
+        article.slug,
+      ).toEqual([]);
+    }
+  });
+
+  it("لا معرف غير متاح في اختيارات الرئيسية", () => {
+    const banned = new Set(UNAVAILABLE_IDS);
+    for (const [key, list] of Object.entries(HOMEPAGE_CONCERN_CANDIDATES)) {
+      expect(
+        list.filter((id) => banned.has(id)),
+        key,
+      ).toEqual([]);
+    }
+    for (const [key, list] of Object.entries(HOMEPAGE_TAB_PICKS)) {
+      expect(
+        list.filter((id) => banned.has(id)),
+        key,
+      ).toEqual([]);
     }
   });
 });

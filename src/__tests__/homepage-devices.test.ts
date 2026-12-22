@@ -36,7 +36,9 @@ describe("homepage device selection and manual pump price", () => {
 
 describe("owner-selected homepage concern sections", () => {
   it.each([
-    ["delay", ["m-31", "m-55", "m-30"]],
+    // 🔄 (2026-12-13) بقرار المالك: م-31 (سوتارا) غير متاح — استُبدل بم-28
+    // (جل ستاليون للتأخير) في نفس عائلة الشكل ونفس نية التأخير.
+    ["delay", ["m-28", "m-55", "m-30"]],
     ["strength", ["m-04", "m-63", "m-03"]],
     ["women", ["w-25", "w-10", "w-15"]],
   ] as const)("keeps the exact requested %s products in order", (key, expected) => {

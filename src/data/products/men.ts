@@ -162,8 +162,7 @@ export const men: Product[] = [
       "يُوزّع الجل بكمية صغيرة على الجلد الخارجي السليم ويُترك 20-30 دقيقة قبل العلاقة، ثم تُغسل المنطقة قبل البدء. يُستخدم على جلد سليم فقط، وبعيدًا عن العينين والأغشية المخاطية والجروح.",
     emoji: "🧴",
     image: "/images/treand-delay-gel-50g-brand.webp",
-    stock: 5000,
-    featured: true,
+    stock: 0,
   },
   {
     id: "m-07",
@@ -755,7 +754,7 @@ export const men: Product[] = [
       "يُفرد الجل بكمية صغيرة على الجلد الخارجي السليم ويُترك 20-30 دقيقة قبل العلاقة، ثم تُغسل المنطقة قبل البدء. الكافور والمنثول يمنحان إحساسًا باردًا مؤقتًا، فيُستخدم بكمية محدودة أولًا وبعيدًا عن العينين والأغشية المخاطية والجروح.",
     emoji: "🐯",
     image: "/images/sotara-men-gel-50g-brand.webp",
-    stock: 5000,
+    stock: 0,
   },
   {
     id: "m-32",
@@ -1133,8 +1132,7 @@ export const men: Product[] = [
     badge: "جديد",
     emoji: "🖤",
     image: "/images/titan-men-gel-special-brand.webp",
-    stock: 5000,
-    featured: true,
+    stock: 0,
   },
   {
     id: "m-49",
