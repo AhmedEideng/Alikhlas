@@ -431,7 +431,10 @@ for (const category of ["men", "women", "devices"]) {
       .map((m) => m[1])
       .filter((slug) => !["men", "women", "devices", "guides"].includes(slug)),
   );
-  const expected = getProductsByCategory(category);
+  // 🔄 (2026-12-13) غير المتاح (stock = 0) مقصود أن يغيب عن صفحة القسم
+  // (قرار المالك: يُزال من أسطح التسوق) — روابطه الداخلية من صفحات الأدلة
+  // وخريطة الموقع، فتُفحص صفحات القسم على المتوفر فقط.
+  const expected = getProductsByCategory(category).filter((p) => p.stock > 0);
   const missing = expected.filter((p) => !listed.has(p.slug));
   if (missing.length)
     add("error", "category-page-missing-products", category, missing.map((p) => p.slug).join(", "));
