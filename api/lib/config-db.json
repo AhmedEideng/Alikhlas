@@ -2,7 +2,7 @@
   "GOVERNORATE_SHIPPING": [
     {
       "name": "القاهرة",
-      "shipping": 50,
+      "shipping": 10,
       "region": "القاهرة والجيزة"
     },
     {
@@ -12,7 +12,7 @@
     },
     {
       "name": "الجيزة",
-      "shipping": 50,
+      "shipping": 10,
       "region": "القاهرة والجيزة"
     },
     {

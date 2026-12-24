@@ -24,12 +24,12 @@ describe("homepage device selection and manual pump price", () => {
   });
   it("keeps the manual pump price consistent in data, copy, FAQ and meta", () => {
     const pump = products.find((p) => p.id === "d-05")!;
-    expect(pump.price).toBe(800);
+    expect(pump.price).toBe(850);
     // والمصدر الوحيد للحقيقة هو حقل price (اللي بيُعرض حيًّا في الصفحة).
     expect(pump.description).not.toMatch(/جنيه|ج\.م|EGP/);
-    expect(pump.description).not.toMatch(/750|٧٥٠/);
-    expect(getProductFAQs(pump).some((f) => f.answer.includes("800 جنيه"))).toBe(true);
-    expect(makeProductMetaDescription(pump)).toContain("800 ج.م");
+    expect(pump.description).not.toMatch(/800|٨٠٠/);
+    expect(getProductFAQs(pump).some((f) => f.answer.includes("850 جنيه"))).toBe(true);
+    expect(makeProductMetaDescription(pump)).toContain("850 ج.م");
     expect(pump.stock).toBe(5000);
   });
 });

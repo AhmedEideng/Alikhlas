@@ -15,7 +15,7 @@ import { getBundleProductType } from "@/lib/product-form";
 
 const CATEGORIES = ["men", "women", "devices"] as const;
 
-const tierOf = (price: number) => (price >= 420 ? "premium" : price >= 270 ? "mid" : "budget");
+const tierOf = (price: number) => (price >= 470 ? "premium" : price >= 320 ? "mid" : "budget");
 
 describe("category shelf order (round 34 owner rule)", () => {
   it.each(CATEGORIES)("%s opens with a varied mix, not the cheapest four", (category) => {
@@ -23,7 +23,7 @@ describe("category shelf order (round 34 owner rule)", () => {
     const opening = shelf.slice(0, 4);
     const families = new Set(opening.map((product) => getBundleProductType(product)));
     const tiers = new Set(opening.map((product) => tierOf(product.price)));
-    // الأجهزة كلها فوق 400 ج.م (شريحة واحدة)، فنقارن بعدد الشرائح المتاح فعلًا.
+    // الأجهزة كلها فوق 450 ج.م (شريحة واحدة)، فنقارن بعدد الشرائح المتاح فعلًا.
     const availableTiers = new Set(shelf.map((product) => tierOf(product.price))).size;
     expect(families.size).toBeGreaterThanOrEqual(3);
     expect(tiers.size).toBeGreaterThanOrEqual(Math.min(2, availableTiers));
