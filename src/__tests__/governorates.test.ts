@@ -66,12 +66,12 @@ describe("shipping delivery policy", () => {
 });
 
 describe("getShippingCost", () => {
-  it("القاهرة = 10 ج.م", () => {
-    expect(getShippingCost("القاهرة")).toBe(10);
+  it("القاهرة = 60 ج.م", () => {
+    expect(getShippingCost("القاهرة")).toBe(60);
   });
 
-  it("الجيزة = 10 ج.م", () => {
-    expect(getShippingCost("الجيزة")).toBe(10);
+  it("الجيزة = 60 ج.م", () => {
+    expect(getShippingCost("الجيزة")).toBe(60);
   });
 
   it("الإسكندرية = 70 ج.م", () => {
@@ -96,7 +96,7 @@ describe("getShippingCost", () => {
   });
 
   it("لا شحن مجاني تحت 2000", () => {
-    expect(getShippingCost("القاهرة", 1999)).toBe(10);
+    expect(getShippingCost("القاهرة", 1999)).toBe(60);
   });
 });
 

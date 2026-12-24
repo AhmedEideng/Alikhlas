@@ -291,7 +291,7 @@ describe("submit-order payload validation", () => {
   });
 
   it("uses all configured shipping bands and free shipping threshold", () => {
-    expect(getShippingCost("القاهرة", 0)).toBe(10);
+    expect(getShippingCost("القاهرة", 0)).toBe(60);
     expect(getShippingCost("أسيوط", 0)).toBe(90);
     expect(getShippingCost("أسوان", 0)).toBe(90);
     expect(getShippingCost("القاهرة", 2000)).toBe(0);

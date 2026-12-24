@@ -81,9 +81,9 @@ export interface PromoTier {
 
 /** جميع المحافظات مع تكلفة الشحن (المصدر الوحيد). */
 export const GOVERNORATE_SHIPPING: GovernorateShipping[] = [
-  { name: "القاهرة", shipping: 10, region: "القاهرة والجيزة" },
+  { name: "القاهرة", shipping: 60, region: "القاهرة والجيزة" },
   { name: "الإسكندرية", shipping: 70, region: "وجه بحري" },
-  { name: "الجيزة", shipping: 10, region: "القاهرة والجيزة" },
+  { name: "الجيزة", shipping: 60, region: "القاهرة والجيزة" },
   { name: "القليوبية", shipping: 70, region: "وجه بحري" },
   { name: "البحيرة", shipping: 70, region: "وجه بحري" },
   { name: "مطروح", shipping: 120, region: "وجه بحري" },
