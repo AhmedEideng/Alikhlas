@@ -802,15 +802,6 @@ try {
       `Redirect chain/loop: ${source} -> ${destination} (destination must not be another rule's source)`,
     );
   }
-  const sourceValidator = readFileSync(
-    resolve(ROOT, "scripts/validate-article-sources.mjs"),
-    "utf-8",
-  );
-  assert.match(
-    sourceValidator,
-    /No generated article marker found[\s\S]*process\.exit\(2\)/,
-    "Article source validation must fail instead of silently passing without a generated slug",
-  );
   const serverSource = readFileSync(resolve(ROOT, "server/index.js"), "utf-8");
   assert.match(
     serverSource,

@@ -5,8 +5,8 @@
  *   1. `publishedAt` و`updatedAt` بصيغة YYYY-MM-DD صالحة.
  *   2. لا تاريخ في المستقبل (المقارنة بيوم القاهرة، لا UTC).
  *   3. `publishedAt` لا يتجاوز `updatedAt`.
- *   4. مولّد المقالات يستخدم `resolveContentDate` (القاهرة) ولا يستخدم
- *      `toISOString().slice(0, 10)` الذي يُنتج تاريخ اليوم السابق ليلًا.
+ *   4. أي إضافة يدوية للمحتوى تُؤرَّخ بيوم الإنشاء في القاهرة عبر
+ *      `resolveContentDate` — لا تاريخ UTC مقطوع ولا تاريخ مكتوب اعتباطًا.
  *   5. `todayInCairo` يتبع توقيت القاهرة فعليًا (منتصف الليل المصري = يوم جديد).
  *   6. الـsitemap يأخذ تاريخ المقالات من بياناتها، والفهرس من أحدث مقال.
  */
@@ -51,20 +51,6 @@ describe("تاريخ المقالات = يوم الإنشاء", () => {
         `${article.slug}: publishedAt أحدث من updatedAt`,
       ).toBe(true);
     }
-  });
-});
-
-describe("مولّد المقالات يسجّل يوم الإنشاء في توقيت القاهرة", () => {
-  const generator = read("scripts/auto-generate-article.mjs");
-
-  it("يستخدم resolveContentDate لا تاريخ UTC المقطوع", () => {
-    expect(generator).toContain("resolveContentDate");
-    expect(generator).not.toMatch(/toISOString\(\)\s*\.\s*slice\(0,\s*10\)/);
-  });
-
-  it("تاريخ publishedAt/updatedAt يأتي من نفس المصدر", () => {
-    expect(generator).toMatch(/publishedAt:\s*todayStr/);
-    expect(generator).toMatch(/updatedAt:\s*todayStr/);
   });
 });
 

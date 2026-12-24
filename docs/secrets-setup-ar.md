@@ -82,11 +82,7 @@
 
 المكان: `AhmedEideng/Alikhlas` → Settings → Secrets and variables → Actions.
 
-| الاسم            | النوع      | مين بيستخدمه                                                                                                        | لو ناقص                                       |
-| ---------------- | ---------- | ------------------------------------------------------------------------------------------------------------------- | --------------------------------------------- |
-| `GEMINI_API_KEY` | **Secret** | `.github/workflows/auto-publish-articles.yml` (ومحليًا `npm run content:generate-article` + `npm run test:sources`) | الـ workflow الأسبوعي بيوقف من غير مقال جديد. |
-
-مفيش أسرار تانية مطلوبة: `ci.yml` بيحط `SITE_URL` inline جوّه الملف، و`GITHUB_TOKEN` بيتوفر تلقائيًا.
+مفيش أسرار مطلوبة على GitHub Actions خالص: `ci.yml` بيحط `SITE_URL` inline جوّه الملف، و`GITHUB_TOKEN` بيتوفر تلقائيًا.
 
 **اختياري — لو هتنشر من GitHub بـ Vercel CLI** بدل الـ Git Integration:
 
@@ -109,8 +105,6 @@ cp .env.example .env
 ```
 
 - `GOOGLE_SHEETS_*` و`SITE_URL` و`VITE_GA_ID` — للتجربة المحلية.
-- `GEMINI_API_KEY` — لتشغيل سكربت المقالات.
-- `ARTICLE_DATE=2026-11-16` — لتثبيت تاريخ مقال بتولّده يدويًا (اختياري).
 - `.gitignore` شغال على `.env` و`.env.local`. الملف الوحيد المتعقَّد هو `.env.production` وفيه **بس** `VITE_WHATSAPP_NUMBER` — أي سر بيتحط فيه = تسريب علني.
 
 ---
@@ -145,8 +139,7 @@ npx vercel env add VITE_GA_ID production                         # G-XXXXXXXXXX
 # سحب القيم للمحلي (مش بيعمل commit)
 npx vercel env pull .env.local
 
-# GitHub
-gh secret set GEMINI_API_KEY --repo AhmedEideng/Alikhlas
+# GitHub — لا أسرار مطلوبة (ci.yml بيكتفي بـ GITHUB_TOKEN)
 gh secret list --repo AhmedEideng/Alikhlas
 ```
 
@@ -161,8 +154,7 @@ gh secret list --repo AhmedEideng/Alikhlas
 3. `curl -s "https://alikhlasmedical.store/api/reviews?product=m-37"` → `{"reviews":[...]}` أو `{"reviews":[]}`، **مش 500**.
 4. افتح الهوم على الموبايل → اضغط زرار واتساب → لازم يفتح على **+20 115 075 4147**.
 5. `curl -s -X POST https://alikhlasmedical.store/api/ga-pageview -H 'content-type: application/json' -d '{}'` → 204/400 (مش 500).
-6. GitHub → Actions → «Auto Publish Articles» → Run workflow → اللوج بيقول إن المفتاح موجود وبيكمّل.
-7. Vercel → Deployments → آخر بناء من غير تحذير `Missing ... environment variable` في اللوج.
+6. Vercel → Deployments → آخر بناء من غير تحذير `Missing ... environment variable` في اللوج.
 
 ---
 
@@ -172,7 +164,6 @@ gh secret list --repo AhmedEideng/Alikhlas
 | ------------------------------ | --------------------------------------------------------------------------------------------------------------------------- |
 | `GOOGLE_SHEETS_WEBHOOK_SECRET` | (1) غيّره في Vercel + Redeploy، (2) غيّره في Script Properties + نشر نسخة جديدة. **بالترتيب ده** عشان مفيش نافذة رفض واسعة. |
 | `GOOGLE_SHEETS_REVIEWS_TOKEN`  | نفس الخطوتين. أثر التدوير = المراجعات تختفي دقايق بس (fail-soft).                                                           |
-| `GEMINI_API_KEY`               | من Google AI Studio → revoke القديم → أضف الجديد في GitHub Secret.                                                          |
 | `GA_API_SECRET`                | GA4 → Data Streams → Measurement Protocol → أنشئ سر جديد واحذف القديم.                                                      |
 | `GOOGLE_SHEETS_WEBHOOK_URL`    | أعد النشر في Apps Script كـ deployment جديد، ثم حدّث القيمة في Vercel.                                                      |
 
@@ -204,10 +195,7 @@ gh secret list --repo AhmedEideng/Alikhlas
 | 9   | `VITE_ERROR_SINK_URL`          | Vercel                 | Production (Build) | ⚪              | ☐   |
 | 10  | `WEBHOOK_SECRET`               | Apps Script Properties | —                  | 🔴              | ☐   |
 | 11  | `REVIEW_READ_TOKEN`            | Apps Script Properties | —                  | 🟡              | ☐   |
-| 12  | `GEMINI_API_KEY`               | GitHub Actions Secret  | —                  | 🟡              | ☐   |
-| 13  | `GEMINI_API_KEY`               | `.env` محلي            | —                  | ⚪              | ☐   |
-| 14  | `ARTICLE_DATE`                 | `.env` محلي            | —                  | ⚪              | ☐   |
-| 15  | `PORT`                         | VPS/Docker             | —                  | ⚪              | ☐   |
-| 16  | `TRUST_PROXY_HOPS`             | VPS/Docker             | —                  | 🟡 (خلف بروكسي) | ☐   |
+| 12  | `PORT`                         | VPS/Docker             | —                  | ⚪              | ☐   |
+| 13  | `TRUST_PROXY_HOPS`             | VPS/Docker             | —                  | 🟡 (خلف بروكسي) | ☐   |
 
 **الأقل المطلوب للموقع يشتغل صح = 1 + 2 + 3 + 4 + 10.** الباقي بيضيف ميزات.

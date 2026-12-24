@@ -113,15 +113,9 @@ describe("الإشراف الطبي، د. خالد شاهين", () => {
     }
   });
 
-  it("يصدر في البيانات المنظمة كموظف في المنظمة وفي مراجع المقالات", () => {
+  it("يصدر في البيانات المنظمة كموظف في المنظمة", () => {
     const org = readFileSync(resolve(process.cwd(), "index.html"), "utf-8");
     expect(org).toContain(MEDICAL_SUPERVISOR.name);
     expect(org).toContain("الإشراف الطبي");
-
-    const generator = readFileSync(
-      resolve(process.cwd(), "scripts/auto-generate-article.mjs"),
-      "utf-8",
-    );
-    expect(generator).toContain(MEDICAL_SUPERVISOR.name);
   });
 });

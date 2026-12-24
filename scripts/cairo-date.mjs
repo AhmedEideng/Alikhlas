@@ -9,12 +9,10 @@
  *     الساعة 1 بعد منتصف الليل بتوقيت مصر كان يُسجَّل بتاريخ اليوم السابق.
  *   • التوقيت ثابت على `Africa/Cairo` بالنظام (Intl) لا بإزاحة مكتوبة،
  *     فيتبع التوقيت الصيفي المصري تلقائيًا.
- *   • يمكن تثبيت التاريخ يدويًا عبر `ARTICLE_DATE=YYYY-MM-DD` لأي جهاز
- *     ساعته غير مضبوطة، لكن القيمة تُرفض لو لم تكن بصيغة YYYY-MM-DD.
+ *   • يُرفض أي تاريخ ليس بصيغة YYYY-MM-DD أو ليس يومًا حقيقيًا.
  *
- * يُستورد من: `scripts/auto-generate-article.mjs` (وقت إنشاء المقال)،
- * و`scripts/generate-sitemap.mjs` (سقف الـlastmod)، و`src/lib/cairo-date.ts`
- * (الاختبارات والواجهة).
+ * يُستورد من: `scripts/generate-sitemap.mjs` (سقف الـlastmod)،
+ * و`src/lib/cairo-date.ts` (الاختبارات والواجهة)، ولأي إضافة يدوية للمحتوى.
  */
 
 export const CAIRO_TIME_ZONE = "Africa/Cairo";

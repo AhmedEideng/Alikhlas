@@ -90,15 +90,8 @@ describe("عزل هوية العلامة", () => {
       } catch {
         continue;
       }
-      // سكربت توليد المقالات يَعرِف العلامات لأنه يحجبها — نستثني سطر
-      // قائمة الحجب وحدها، ويبقى فحص باقي الملف قائمًا (اختبار منفصل يتأكد
-      // أن قائمة الحجب نفسها ما زالت موجودة).
-      const scanned = file.endsWith("auto-generate-article.mjs")
-        ? text.replace(/^\s*const COMPETITOR_MARKERS[\s\S]*?;\s*$/m, "")
-        : text;
-
       for (const { name, re } of FORBIDDEN) {
-        if (re.test(scanned)) offenders.push(`${file.replace(ROOT + "/", "")} → «${name}»`);
+        if (re.test(text)) offenders.push(`${file.replace(ROOT + "/", "")} → «${name}»`);
       }
     }
     expect(offenders, offenders.join("\n")).toEqual([]);
@@ -116,12 +109,6 @@ describe("عزل هوية العلامة", () => {
       }
     }
     expect(offenders, offenders.join("\n")).toEqual([]);
-  });
-
-  it("مولّد المقالات الآلي يرفض ذكر أي علامة أخرى قبل كتابة أي ملف", () => {
-    const script = readFileSync(resolve(ROOT, "scripts/auto-generate-article.mjs"), "utf-8");
-    expect(script).toContain("COMPETITOR_MARKERS");
-    expect(script).toMatch(/NEVER mention another store/);
   });
 
   it("اسم العلامة وأرقام التواصل موحّدة في كل الواجهة", () => {
