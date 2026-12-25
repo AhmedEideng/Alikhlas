@@ -299,7 +299,7 @@ function ArticlePage() {
               <li key={section.id} className="flex items-start gap-2">
                 <span
                   aria-hidden
-                  className="mt-0.5 shrink-0 text-[11px] font-black tabular-nums text-[#e9b62c]"
+                  className="mt-0.5 shrink-0 text-[11px] font-black tabular-nums text-[#8f6508]"
                 >
                   {String(index + 1).padStart(2, "0")}
                 </span>

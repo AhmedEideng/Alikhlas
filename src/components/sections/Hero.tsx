@@ -50,7 +50,7 @@ export function Hero() {
       <div className="relative z-10 container mx-auto px-4 pt-7 pb-5 sm:pt-8 sm:pb-6 md:pt-8 lg:pb-8">
         <h1 className="text-center text-[1.55rem] font-extrabold leading-[1.24] tracking-[-0.02em] text-[#0b3320] sm:text-[2.2rem] sm:leading-[1.2] md:text-[2.6rem] lg:text-[2.85rem]">
           <span className="block">الصحة والسعادة الزوجية</span>
-          <span className="mt-2 block whitespace-nowrap bg-[linear-gradient(180deg,#b58f3d_0%,#96742c_58%,#7d5f22_100%)] bg-clip-text pb-1 font-normal text-transparent sm:mt-2.5">
+          <span className="mt-2 block whitespace-nowrap bg-[linear-gradient(180deg,#96742c_0%,#7d5f22_58%,#71561e_100%)] bg-clip-text pb-1 font-normal text-transparent sm:mt-2.5">
             بخصوصية كاملة
           </span>
         </h1>

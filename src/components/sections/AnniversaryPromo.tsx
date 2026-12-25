@@ -54,7 +54,7 @@ export function AnniversaryPromo() {
               <p className="text-[13.5px] font-extrabold leading-tight text-[#0b3320] md:text-sm">
                 {PROMO_TITLE}
               </p>
-              <p className="mt-0.5 text-[10.5px] font-bold leading-tight text-[#6b7a6f]">
+              <p className="mt-0.5 text-[10.5px] font-bold leading-tight text-muted-foreground">
                 {PROMO_TAGLINE}
               </p>
             </div>

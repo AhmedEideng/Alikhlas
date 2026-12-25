@@ -97,9 +97,9 @@ function PricesPage() {
         <div className="rounded-2xl border border-[#e8c473]/70 bg-[linear-gradient(135deg,#fffaef,#ffffff)] p-4">
           <p className="text-xs font-bold text-[#8f6508]">نطاق الأسعار</p>
           <p className="mt-1 text-xl font-black tabular-nums text-[#0b3b26]">
-            من {priceRange.minLabel}
-            <span className="mx-1 text-sm font-bold text-[#8f6508]">إلى</span>
-            {priceRange.maxLabel}
+            من <span className="whitespace-nowrap">{priceRange.minLabel}</span>
+            <span className="mx-1 text-sm font-bold text-[#8f6508]">إلى</span>{" "}
+            <span className="whitespace-nowrap">{priceRange.maxLabel}</span>
           </p>
         </div>
         <div className="col-span-2 rounded-2xl border border-[#e8c473]/70 bg-[linear-gradient(135deg,#fffaef,#ffffff)] p-4 sm:col-span-1">

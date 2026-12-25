@@ -117,7 +117,7 @@ export function ProductCard({
         {/* صف الهوية: شارة الاستخدام + المفضلة — خارج الصورة عشان شريط الهوية
             المطبوع جواها (اللوجو + شريحة التصنيف) يفضل واضح. */}
         <div className="mb-2 flex items-center justify-between gap-2">
-          <span className="inline-flex min-w-0 items-center gap-1.5 rounded-full bg-[#fff7e4] px-2.5 py-1 text-[10px] font-black text-[#8f6508] ring-1 ring-[#f0d59a]">
+          <span className="inline-flex min-w-0 items-center gap-1.5 rounded-full bg-[#fff7e4] px-2 py-1 text-[10px] font-black text-[#8f6508] ring-1 ring-[#f0d59a]">
             <span
               aria-hidden="true"
               className={`size-1.5 shrink-0 rounded-full ${useBadge.className.split(" ")[0] ?? "bg-primary"}`}

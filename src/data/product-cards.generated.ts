@@ -20,7 +20,7 @@ export const productCards: ProductCardView[] = [
     image: "/images/hammer-of-thor-men-capsules-brand.webp",
     badge: "رائج",
     featured: true,
-    badgeLabel: "انتصاب وتضخيم",
+    badgeLabel: "تضخيم",
     badgeClass: "bg-[#0b6b3a] text-white",
   },
   {

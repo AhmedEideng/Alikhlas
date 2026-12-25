@@ -49,7 +49,7 @@ export function getUseBadge(product: BadgeSource): UseBadge {
   }
 
   if (product.id === "m-01")
-    return { label: "انتصاب وتضخيم", className: "bg-[#0b6b3a] text-white" };
+    return { label: "تضخيم", className: "bg-[#0b6b3a] text-white" };
 
   /**
    * شارة كل عسل/معجون رجالي تصبح «انتصاب» بدل السقوط على «طاقة وحيوية».
