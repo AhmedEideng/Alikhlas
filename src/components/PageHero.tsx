@@ -31,10 +31,7 @@ export function PageHero({
       className="relative mb-5 overflow-hidden rounded-[1.5rem] bg-emerald-royal-118 text-white md:mb-6 md:rounded-[1.75rem]"
     >
       {/* خط ذهبي أعلى الباند */}
-      <span
-        aria-hidden="true"
-        className="absolute inset-x-0 top-0 h-px hairline-gold-search"
-      />
+      <span aria-hidden="true" className="absolute inset-x-0 top-0 h-px hairline-gold-search" />
       {/* نقشة نقاط ذهبية + هالة */}
       <span
         aria-hidden="true"
