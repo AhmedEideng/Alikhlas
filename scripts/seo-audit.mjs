@@ -13,6 +13,7 @@
 import { readdirSync, readFileSync, statSync, writeFileSync, existsSync } from "node:fs";
 import { resolve, dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
+import { canonicalPathFor } from "./canonical-overrides.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const DIST = resolve(ROOT, "dist");
@@ -147,7 +148,9 @@ for (const file of files) {
     if (page.canonical.includes("?")) add("error", "canonical-has-query", route, page.canonical);
     if (page.canonical.endsWith("/") && route !== "/")
       add("warn", "canonical-trailing-slash", route, page.canonical);
-    const expected = route === "/" ? `${SITE_URL}/` : `${SITE_URL}${route}`;
+    // توحيد النية المُعلن (canonical-overrides.mjs) هو المتوقَّع، وأي انحراف آخر يبقى عطلًا.
+    const target = canonicalPathFor(route);
+    const expected = target === "/" ? `${SITE_URL}/` : `${SITE_URL}${target}`;
     if (page.canonical !== expected && page.canonical !== expected.replace(/\/$/, ""))
       add("error", "canonical-not-self", route, `متوقع ${expected} · وجد ${page.canonical}`);
     if (!canonicals.has(page.canonical)) canonicals.set(page.canonical, []);
@@ -264,7 +267,7 @@ for (const file of files) {
   // 13) sitemap مقابل الصفحة
   const inSitemap = sitemapRoutes.has(route);
   page.inSitemap = inSitemap;
-  if (!page.noindex && !inSitemap && route !== "/404")
+  if (!page.noindex && !inSitemap && route !== "/404" && canonicalPathFor(route) === route)
     add("error", "missing-from-sitemap", route, "صفحة قابلة للفهرسة خارج sitemap");
   if (page.noindex && inSitemap)
     add("error", "noindex-in-sitemap", route, "noindex لكنها في sitemap");
@@ -319,8 +322,15 @@ for (const [, routes] of descriptions) {
     add("error", "description-not-unique", routes.slice(1).join(", "), `مكرر مع ${routes[0]}`);
 }
 for (const [canonical, routes] of canonicals) {
-  if (routes.length > 1)
-    add("error", "canonical-not-unique", routes.slice(1).join(", "), `نفس canonical: ${canonical}`);
+  // الصفحات الموجَّهة عمدًا إلى مرجع لا تُحسب تكرارًا مع مرجعها.
+  const selfOwned = routes.filter((r) => canonicalPathFor(r) === r);
+  if (selfOwned.length > 1)
+    add(
+      "error",
+      "canonical-not-unique",
+      selfOwned.slice(1).join(", "),
+      `نفس canonical: ${canonical}`,
+    );
 }
 
 const knownRoutes = new Set(pages.map((p) => p.route));
