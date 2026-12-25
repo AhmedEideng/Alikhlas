@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Hero } from "@/components/sections/Hero";
-import { AnniversaryPromo } from "@/components/sections/AnniversaryPromo";
+import { NewYearPromo } from "@/components/sections/NewYearPromo";
 import { FeaturedProducts } from "@/components/sections/FeaturedProducts";
 import { WhyUs } from "@/components/sections/WhyUs";
 import { ShopByConcern } from "@/components/sections/ShopByConcern";
@@ -44,8 +44,8 @@ function Index() {
       </SectionErrorBoundary>
 
       {/* 2. التوفير التلقائي — توفير متدرّج واضح */}
-      <SectionErrorBoundary name="AnniversaryPromo">
-        <AnniversaryPromo />
+      <SectionErrorBoundary name="NewYearPromo">
+        <NewYearPromo />
       </SectionErrorBoundary>
 
       <div className="home-below-fold">

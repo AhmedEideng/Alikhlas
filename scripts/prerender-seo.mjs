@@ -617,7 +617,7 @@ async function prerender() {
       "/src/data/editorial-trust-signals.ts",
     );
     const { BUNDLE_DISCOUNT_RATE } = await vite.ssrLoadModule("/src/lib/bundle-discount.ts");
-    // شريط «توفير تلقائي» يُبنى من نفس أرقام site-config، فلا تظهر نسبة في الـHTML
+    // شريط «عرض رأس السنة 2027» يُبنى من نفس أرقام site-config، فلا تظهر نسبة في الـHTML
     // المسبق وأخرى في الصفحة بعد الترطيب.
     const { PROMO_TITLE, PROMO_TIERS, PROMO_PERMANENCE_NOTE } =
       await vite.ssrLoadModule("/src/lib/promo.ts");

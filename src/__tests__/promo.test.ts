@@ -173,12 +173,13 @@ describe("PROMO_TIERS consistency", () => {
 });
 
 /**
- * (R26) حارس ضد الإلحاح المصطنع: شريط «سلّم التوفير» يجب أن يبقى
- * بانتهاء عرض لا ينتهي — وهو إيحاء مضلل (قانون حماية المستهلك 181/2018).
+ * (R26) حارس ضد الإلحاح المصطنع: شريط «عرض رأس السنة» (سابقًا سلّم
+ * التوفير) يجب أن يبقى بانتهاء عرض لا ينتهي — وهو إيحاء مضلل
+ * (قانون حماية المستهلك 181/2018). التوسيم الموسمي لا يفتح باب الإلحاح.
  */
-describe("AnniversaryPromo، بلا عدّاد زمني", () => {
+describe("NewYearPromo، بلا عدّاد زمني", () => {
   const SOURCE = readFileSync(
-    resolve(process.cwd(), "src/components/sections/AnniversaryPromo.tsx"),
+    resolve(process.cwd(), "src/components/sections/NewYearPromo.tsx"),
     "utf-8",
   );
 
