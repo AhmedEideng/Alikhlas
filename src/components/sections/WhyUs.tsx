@@ -36,7 +36,7 @@ export function WhyUs() {
       <div className="container mx-auto px-4">
         {/* (2026-11-16) شريط واحد رفيع بفواصل ذهبية بدل ٤ كروت بيضاء متطابقة:
             الثقة تُقرأ كسطر واحد، وهي أقرب لهوية «شركة» لا «قالب متجر». */}
-        <div className="overflow-hidden rounded-2xl border border-gold-soft bg-[linear-gradient(105deg,#fffdf8,#fffaef_55%,#fff7e2)]">
+        <div className="overflow-hidden rounded-2xl border border-gold-soft bg-ivory-warm-fade">
           <ul className="grid grid-cols-1 divide-y divide-gold-soft/70 sm:grid-cols-2 sm:divide-y-0 md:grid-cols-4 md:divide-x md:divide-x-reverse">
             {features.map((f) => (
               <li
@@ -48,7 +48,7 @@ export function WhyUs() {
                   <div className="text-[12.5px] font-black leading-tight text-emerald-ink">
                     {f.title}
                   </div>
-                  <div className="mt-0.5 text-[11px] leading-snug text-[#6d6250]">{f.desc}</div>
+                  <div className="mt-0.5 text-[11px] leading-snug text-stone-warm">{f.desc}</div>
                 </div>
               </li>
             ))}

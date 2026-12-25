@@ -34,7 +34,7 @@ export function Hero() {
   return (
     <section
       dir="rtl"
-      className="relative isolate overflow-hidden bg-[#f7f1e3] bg-[url('/images/hero-ivory-900.webp')] bg-cover bg-center text-[#0b3320] lg:bg-[url('/images/hero-ivory-1800.webp')]"
+      className="relative isolate overflow-hidden bg-[#f7f1e3] bg-[url('/images/hero-ivory-900.webp')] bg-cover bg-center text-pine-800 lg:bg-[url('/images/hero-ivory-1800.webp')]"
     >
       {/* توهّج دافئ من أعلى الوسط يمنع النسيج من الظهور كخلفية مسطّحة */}
       <span
@@ -48,7 +48,7 @@ export function Hero() {
       />
 
       <div className="relative z-10 container mx-auto px-4 pt-7 pb-5 sm:pt-8 sm:pb-6 md:pt-8 lg:pb-8">
-        <h1 className="text-center text-[1.55rem] font-extrabold leading-[1.24] tracking-[-0.02em] text-[#0b3320] sm:text-[2.2rem] sm:leading-[1.2] md:text-[2.6rem] lg:text-[2.85rem]">
+        <h1 className="text-center text-[1.55rem] font-extrabold leading-[1.24] tracking-[-0.02em] text-pine-800 sm:text-[2.2rem] sm:leading-[1.2] md:text-[2.6rem] lg:text-[2.85rem]">
           <span className="block">الصحة والسعادة الزوجية</span>
           <span className="mt-2 block whitespace-nowrap bg-[linear-gradient(180deg,#96742c_0%,#7d5f22_58%,#71561e_100%)] bg-clip-text pb-1 font-normal text-transparent sm:mt-2.5">
             بخصوصية كاملة
@@ -66,7 +66,7 @@ export function Hero() {
                   to="/products/$slug"
                   params={{ slug: product.slug }}
                   aria-label={`عرض تفاصيل ${product.name}`}
-                  className="group flex w-[84px] flex-col items-center rounded-[2px] sm:w-[128px] lg:w-[168px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0b3320] focus-visible:ring-offset-2 focus-visible:ring-offset-[#f7f1e3]"
+                  className="group flex w-[84px] flex-col items-center rounded-[2px] sm:w-[128px] lg:w-[168px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pine-800 focus-visible:ring-offset-2 focus-visible:ring-offset-[#f7f1e3]"
                 >
                   {cutout ? (
                     <img
@@ -104,7 +104,7 @@ export function Hero() {
         <div className="mx-auto mt-6 flex w-full max-w-[22rem] flex-col items-stretch gap-2.5 sm:mt-7 sm:w-auto sm:max-w-none sm:flex-row sm:items-center sm:justify-center sm:gap-4">
           <Link
             to="/products/men"
-            className="inline-flex items-center justify-center gap-2 rounded-[2px] bg-[linear-gradient(180deg,#12543a_0%,#0b3b26_100%)] px-7 py-3 text-[13.5px] font-extrabold text-[#f7f1e3] shadow-[0_18px_34px_-22px_rgba(11,59,38,0.85)] transition-[filter,transform] duration-200 hover:brightness-[1.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0b3320] focus-visible:ring-offset-2 focus-visible:ring-offset-[#f7f1e3] sm:py-3.5 sm:text-[14.5px]"
+            className="inline-flex items-center justify-center gap-2 rounded-[2px] bg-[linear-gradient(180deg,#12543a_0%,#0b3b26_100%)] px-7 py-3 text-[13.5px] font-extrabold text-[#f7f1e3] shadow-[0_18px_34px_-22px_rgba(11,59,38,0.85)] transition-[filter,transform] duration-200 hover:brightness-[1.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pine-800 focus-visible:ring-offset-2 focus-visible:ring-offset-[#f7f1e3] sm:py-3.5 sm:text-[14.5px]"
           >
             اختار من الأقسام
             <ArrowLeft aria-hidden="true" className="size-4" />
@@ -113,7 +113,7 @@ export function Hero() {
             href={waLink("مرحبًا، عايز أستشير قبل الشراء.")}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 rounded-[2px] border border-[#0b3320]/30 bg-white/55 px-6 py-3 text-[13.5px] font-bold text-[#0b3320] transition-colors duration-200 hover:border-[#0b3320]/60 hover:bg-white/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0b3320] focus-visible:ring-offset-2 focus-visible:ring-offset-[#f7f1e3] sm:py-3.5 sm:text-[14.5px]"
+            className="inline-flex items-center justify-center gap-2 rounded-[2px] border border-pine-800/30 bg-white/55 px-6 py-3 text-[13.5px] font-bold text-pine-800 transition-colors duration-200 hover:border-pine-800/60 hover:bg-white/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pine-800 focus-visible:ring-offset-2 focus-visible:ring-offset-[#f7f1e3] sm:py-3.5 sm:text-[14.5px]"
           >
             استشارة على واتساب
           </a>

@@ -19,9 +19,9 @@ import { PROMO_TITLE, PROMO_TAGLINE, PROMO_TIERS, PROMO_PERMANENCE_NOTE } from "
  */
 /** لون كل درجة: كلما زاد الخصم زاد دفء الخلفية وحدّة الإطار (تدرّج بصري لا زينة). */
 const STEP_SKIN = [
-  "border-[#e6d6ab] bg-white/90",
-  "border-[#dfc689] bg-[#fffaf0]",
-  "border-[#d3b268] bg-[#fdf3d8]",
+  "border-gold-pale-deep bg-white/90",
+  "border-gold-bronze bg-ivory-pearl",
+  "border-bronze-gold bg-ivory-chip",
 ];
 
 /** 1000 ← 1,000: فاصلة الآلاف تجعل الفرق بين 1000 و10000 مقروءًا من نظرة. */
@@ -34,10 +34,11 @@ export function AnniversaryPromo() {
     <section
       id="savings-ladder"
       aria-label={PROMO_TITLE}
-      className="relative isolate w-full overflow-hidden border-y border-[#e2cf9b]"
+      className="relative isolate w-full overflow-hidden border-y border-gold-frame"
       style={{
-        backgroundImage: "linear-gradient(180deg, #fffdf7 0%, #fbf4e2 62%, #f7efd9 100%)",
-        backgroundColor: "#fffdf7",
+        backgroundImage:
+          "linear-gradient(180deg, var(--ivory-soft) 0%, var(--parchment-1) 62%, var(--parchment-2) 100%)",
+        backgroundColor: "var(--ivory-soft)",
       }}
     >
       <div className="container relative mx-auto px-4 py-3 md:py-3.5">
@@ -46,12 +47,12 @@ export function AnniversaryPromo() {
           <div className="flex items-center justify-center gap-2.5 md:justify-start">
             <span
               aria-hidden="true"
-              className="flex size-8 shrink-0 items-center justify-center rounded-full border border-[#d9bd7c] bg-white/80 text-gold-ink"
+              className="flex size-8 shrink-0 items-center justify-center rounded-full border border-gold-chip-border bg-white/80 text-gold-ink"
             >
               <BadgePercent className="size-4" />
             </span>
             <div className="min-w-0 text-center md:text-start">
-              <p className="text-[13.5px] font-extrabold leading-tight text-[#0b3320] md:text-sm">
+              <p className="text-[13.5px] font-extrabold leading-tight text-pine-800 md:text-sm">
                 {PROMO_TITLE}
               </p>
               <p className="mt-0.5 text-[10.5px] font-bold leading-tight text-muted-foreground">
@@ -65,14 +66,14 @@ export function AnniversaryPromo() {
             {/* الخط الذهبي الذي يربط الدرجات كتدرّج واحد */}
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute inset-x-3 top-1/2 hidden h-px -translate-y-1/2 bg-[linear-gradient(90deg,transparent,#d9bd7c_18%,#d9bd7c_82%,transparent)] md:block"
+              className="pointer-events-none absolute inset-x-3 top-1/2 hidden h-px -translate-y-1/2 hairline-champagne md:block"
             />
             {steps.map((tier, index) => (
               <li
                 key={tier.threshold}
                 className={`relative flex flex-col items-center justify-center rounded-[3px] border px-2 py-1.5 text-center md:min-w-[7.5rem] md:px-4 md:py-2 ${STEP_SKIN[index]}`}
               >
-                <span className="text-[16px] font-extrabold leading-none tabular-nums text-[#0b3320] md:text-[18px]">
+                <span className="text-[16px] font-extrabold leading-none tabular-nums text-pine-800 md:text-[18px]">
                   {tier.label}
                 </span>
                 <span className="mt-1 text-[10px] font-bold leading-none tabular-nums text-gold-ink md:text-[10.5px]">
@@ -83,8 +84,8 @@ export function AnniversaryPromo() {
           </ol>
 
           {/* 3. الاطمئنان */}
-          <p className="flex items-start justify-center gap-1.5 text-center text-[10px] font-bold leading-4 text-[#5c6b60] md:items-center md:justify-start md:text-start">
-            <Check aria-hidden="true" className="mt-px size-3 shrink-0 text-[#0f7a4a] md:mt-0" />
+          <p className="flex items-start justify-center gap-1.5 text-center text-[10px] font-bold leading-4 text-sage-soft md:items-center md:justify-start md:text-start">
+            <Check aria-hidden="true" className="mt-px size-3 shrink-0 text-wa-mid md:mt-0" />
             <span className="max-w-[19rem]">{PROMO_PERMANENCE_NOTE}</span>
           </p>
         </div>

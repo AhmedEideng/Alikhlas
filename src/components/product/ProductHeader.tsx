@@ -36,13 +36,10 @@ export function ProductHeader({
   return (
     <header
       data-product-header
-      className="relative mb-5 overflow-hidden rounded-[1.6rem] bg-[linear-gradient(115deg,#032a17_0%,#064e2b_52%,#0b6b3a_100%)] text-white shadow-[0_28px_70px_-42px_rgba(3,42,23,0.95)] ring-1 ring-gold/25 md:mb-6 md:rounded-[2rem]"
+      className="relative mb-5 overflow-hidden rounded-[1.6rem] bg-emerald-royal-115 text-white shadow-[0_28px_70px_-42px_rgba(3,42,23,0.95)] ring-1 ring-gold/25 md:mb-6 md:rounded-[2rem]"
     >
       {/* نصّال ذهبي علوي — التوقيع البصري للهوية */}
-      <span
-        aria-hidden="true"
-        className="absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent,#e3ac21_18%,#ffd977_50%,#e3ac21_82%,transparent)]"
-      />
+      <span aria-hidden="true" className="absolute inset-x-0 top-0 h-px hairline-gold-product" />
       {/* نقشة نقاط ذهبية خفيفة (بلا صور) */}
       <span
         aria-hidden="true"
@@ -132,7 +129,7 @@ export function ProductHeader({
 
           {/* لوحة السعر — ذهبية على زمردي، أول ما تقع عليه العين */}
           <div className="w-full shrink-0 rounded-2xl border border-gold/45 bg-pine-950/55 px-4 py-3 text-center backdrop-blur-sm md:w-auto md:min-w-[13rem] md:px-6 md:py-4">
-            <span className="block text-[10px] font-black tracking-[0.28em] text-[#e9c46a]/85">
+            <span className="block text-[10px] font-black tracking-[0.28em] text-gold-en/85">
               السعر
             </span>
             <span className="mt-0.5 block text-3xl font-black tabular-nums tracking-tight text-gold-bright md:text-4xl">
@@ -170,12 +167,9 @@ export function CatalogBand({
   return (
     <section
       data-page-hero
-      className="relative mb-5 overflow-hidden rounded-[1.6rem] bg-[linear-gradient(115deg,#032a17_0%,#064e2b_52%,#0b6b3a_100%)] text-white shadow-[0_26px_64px_-40px_rgba(3,42,23,0.9)] ring-1 ring-gold/25 md:mb-6 md:rounded-[2rem]"
+      className="relative mb-5 overflow-hidden rounded-[1.6rem] bg-emerald-royal-115 text-white shadow-[0_26px_64px_-40px_rgba(3,42,23,0.9)] ring-1 ring-gold/25 md:mb-6 md:rounded-[2rem]"
     >
-      <span
-        aria-hidden="true"
-        className="absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent,#e3ac21_18%,#ffd977_50%,#e3ac21_82%,transparent)]"
-      />
+      <span aria-hidden="true" className="absolute inset-x-0 top-0 h-px hairline-gold-product" />
       <span
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 opacity-[0.3] [background-image:radial-gradient(rgba(212,160,23,0.35)_1px,transparent_1px)] [background-size:20px_20px]"
@@ -196,7 +190,7 @@ export function CatalogBand({
           </h1>
           <span
             aria-hidden="true"
-            className="mt-3 block h-[2px] w-14 rounded-full bg-[linear-gradient(90deg,rgba(212,160,23,0),#ffd977,rgba(212,160,23,0))]"
+            className="mt-3 block h-[2px] w-14 rounded-full hairline-gold-glow"
           />
           {description ? (
             <p className="mx-auto mt-3 max-w-2xl text-xs leading-7 text-white/70 sm:text-sm sm:leading-8">

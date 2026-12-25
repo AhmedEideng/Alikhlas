@@ -54,7 +54,7 @@ export function ArticlesGrid() {
                   </div>
                 </div>
               ) : (
-                <div className="flex items-center justify-center gap-2 border-b border-gold-soft/70 bg-[linear-gradient(105deg,#fffaef,#fffdf8)] px-4 py-2.5">
+                <div className="flex items-center justify-center gap-2 border-b border-gold-soft/70 bg-ivory-duo-105 px-4 py-2.5">
                   <span className="text-[10.5px] font-black tracking-wide text-gold-ink">
                     {article.category}
                   </span>

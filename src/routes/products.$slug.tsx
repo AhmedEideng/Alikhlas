@@ -461,14 +461,14 @@ function ProductPage() {
         </div>
 
         <div className="space-y-5">
-          <div className="rounded-[2rem] border border-gold-soft bg-[linear-gradient(135deg,#fffaef,#ffffff_60%)] p-5 md:p-6">
+          <div className="rounded-[2rem] border border-gold-soft bg-cream-fade-60 p-5 md:p-6">
             <h2 className="mb-2 flex items-center gap-2 text-[13px] font-black text-emerald-ink">
               <span aria-hidden className="h-3.5 w-[3px] rounded-full bg-gold" />
               عن المنتج
             </h2>
             <p
               dir="auto"
-              className="whitespace-pre-line text-right text-[13.5px] leading-7 text-[#4a5a51] md:text-sm md:leading-8"
+              className="whitespace-pre-line text-right text-[13.5px] leading-7 text-sage-ink md:text-sm md:leading-8"
             >
               {product.description}
             </p>
@@ -611,7 +611,7 @@ function ProductPage() {
                       </Button>
                     </div>
 
-                    <p className="mt-3 rounded-2xl border border-[#eee3c6] bg-[#fdf9ee] px-4 py-3 text-center text-xs font-bold leading-6 text-[#6d6250]">
+                    <p className="mt-3 rounded-2xl border border-note-border bg-ivory-note px-4 py-3 text-center text-xs font-bold leading-6 text-stone-warm">
                       لطلب أكثر من منتج، استخدم إضافة للسلة ثم أتم الطلب مرة واحدة.
                     </p>
                   </div>
@@ -737,7 +737,7 @@ function ProductPage() {
           >
             <div className="mb-4 flex items-start justify-between gap-3">
               <div>
-                <div className="inline-flex rounded-full bg-[#25D366]/10 px-3 py-1 text-[11px] font-black text-[#128C3A]">
+                <div className="inline-flex rounded-full bg-wa-brand/10 px-3 py-1 text-[11px] font-black text-success-bright">
                   طلب سريع عبر واتساب
                 </div>
                 <h2 className="mt-3 text-xl font-black">اكتب بيانات التواصل</h2>
@@ -786,7 +786,7 @@ function ProductPage() {
                   onChange={(event) =>
                     setQuickCustomer((current) => ({ ...current, governorate: event.target.value }))
                   }
-                  className="w-full rounded-xl border bg-background px-3 py-2.5 text-sm outline-none transition-all focus:border-primary focus:ring-4 focus:ring-primary/5"
+                  className="h-12 w-full rounded-xl border bg-background px-3 text-sm outline-none transition-all focus:border-primary focus:ring-4 focus:ring-primary/5"
                   required
                 >
                   <option value="" disabled>
@@ -813,7 +813,7 @@ function ProductPage() {
             </div>
 
             <Button
-              className="mt-5 w-full gap-2 px-6 py-3.5 text-sm font-black text-white shadow-lg transition-smooth hover:bg-[#096b3c] disabled:cursor-wait disabled:opacity-70 bg-[#0b7a45]"
+              className="mt-5 w-full gap-2 px-6 py-3.5 text-sm font-black text-white shadow-lg transition-smooth hover:bg-wa-green-deep disabled:cursor-wait disabled:opacity-70 bg-wa-green"
               variant="bare"
               size="none"
               type="submit"
@@ -851,7 +851,7 @@ function ProductPage() {
                   product_id: product.id,
                 });
               }}
-              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-[#25D366]/40 bg-[#25D366]/10 text-[#128C3A] active:scale-[0.97]"
+              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-wa-brand/40 bg-wa-brand/10 text-success-bright active:scale-[0.97]"
             >
               <Share2 className="h-5 w-5" />
             </a>
@@ -906,7 +906,7 @@ function QuickInput({
         maxLength={maxLength}
         autoComplete={autoComplete}
         onChange={(event) => onChange(event.target.value)}
-        className="w-full rounded-xl border bg-background px-3 py-2.5 text-sm outline-none transition-all focus:border-primary focus:ring-4 focus:ring-primary/5"
+        className="h-12 w-full rounded-xl border bg-background px-3 text-sm outline-none transition-all focus:border-primary focus:ring-4 focus:ring-primary/5"
         required={required}
       />
     </label>
@@ -924,7 +924,7 @@ function MiniFeature({ title, value }: { title: string; value: string }) {
 
 function InfoBox({ title, content }: { title: string; content: string }) {
   return (
-    <div className="rounded-2xl border border-primary/10 bg-[linear-gradient(180deg,#fffdf8,#ffffff)] p-4 shadow-sm">
+    <div className="rounded-2xl border border-primary/10 bg-ivory-fade p-4 shadow-sm">
       <h2 className="mb-2 text-sm font-black text-emerald-ink">{title}</h2>
       <p className="text-xs leading-relaxed text-muted-foreground">{content}</p>
     </div>

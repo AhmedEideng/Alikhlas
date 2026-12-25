@@ -65,7 +65,7 @@ export function CrossSellBundle({
   };
 
   return (
-    <div className="mt-8 mb-10 overflow-hidden rounded-[2rem] border border-gold-soft bg-[linear-gradient(180deg,#fffaef,#ffffff)] shadow-lg">
+    <div className="mt-8 mb-10 overflow-hidden rounded-[2rem] border border-gold-soft bg-cream-fade-180 shadow-lg">
       <div className="bg-primary/5 px-5 py-4 border-b border-primary/10 flex items-center gap-3">
         <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary/10 text-primary">
           <PackagePlus className="h-5 w-5" />

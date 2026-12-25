@@ -90,13 +90,13 @@ function PricesPage() {
       </nav>
 
       <section className="mb-7 grid grid-cols-2 gap-3 sm:grid-cols-3">
-        <div className="rounded-2xl border border-gold-soft/70 bg-[linear-gradient(135deg,#fffaef,#ffffff)] p-4">
+        <div className="rounded-2xl border border-gold-soft/70 bg-cream-fade p-4">
           <p className="text-xs font-bold text-gold-ink">عدد المنتجات في الجدول</p>
           <p className="mt-1 text-2xl font-black tabular-nums text-emerald-ink">
             {priceRange.count}
           </p>
         </div>
-        <div className="rounded-2xl border border-gold-soft/70 bg-[linear-gradient(135deg,#fffaef,#ffffff)] p-4">
+        <div className="rounded-2xl border border-gold-soft/70 bg-cream-fade p-4">
           <p className="text-xs font-bold text-gold-ink">نطاق الأسعار</p>
           <p className="mt-1 text-xl font-black tabular-nums text-emerald-ink">
             من <span className="whitespace-nowrap">{priceRange.minLabel}</span>
@@ -104,7 +104,7 @@ function PricesPage() {
             <span className="whitespace-nowrap">{priceRange.maxLabel}</span>
           </p>
         </div>
-        <div className="col-span-2 rounded-2xl border border-gold-soft/70 bg-[linear-gradient(135deg,#fffaef,#ffffff)] p-4 sm:col-span-1">
+        <div className="col-span-2 rounded-2xl border border-gold-soft/70 bg-cream-fade p-4 sm:col-span-1">
           <p className="text-xs font-bold text-gold-ink">الشحن المجاني</p>
           <p className="mt-1 text-2xl font-black tabular-nums text-emerald-ink">
             من {formatPrice(FREE_SHIPPING_THRESHOLD)}
@@ -130,11 +130,11 @@ function PricesPage() {
             </Link>
           </div>
 
-          <div className="overflow-hidden rounded-2xl border border-[#f7ebc4] bg-white">
+          <div className="overflow-hidden rounded-2xl border border-gold-sand bg-white">
             <table className="w-full border-collapse text-start text-sm">
               <caption className="sr-only">أسعار {group.label} مرتبة من الأرخص إلى الأعلى</caption>
               <thead>
-                <tr className="bg-[#fff9ee] text-[12px] text-[#7a6a4c]">
+                <tr className="bg-ivory-warm text-[12px] text-bronze-ink">
                   <th scope="col" className="px-3 py-2.5 text-start font-black">
                     المنتج
                   </th>
@@ -153,7 +153,7 @@ function PricesPage() {
                 {group.rows.map((row, index) => (
                   <tr
                     key={row.id}
-                    className={`border-t border-[#f2ead2] ${index % 2 === 1 ? "bg-ivory-50" : ""}`}
+                    className={`border-t border-parchment-row ${index % 2 === 1 ? "bg-ivory-50" : ""}`}
                   >
                     <td className="px-3 py-2.5">
                       <Link

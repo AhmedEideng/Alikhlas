@@ -179,7 +179,7 @@ export function TrustPageView({ page, whatsAppCta, wide = false }: TrustPageView
             href={waLink(whatsAppCta)}
             target="_blank"
             rel="noopener noreferrer"
-            className="gap-3 shadow-lg hover:bg-[#0a6b3c]"
+            className="gap-3 shadow-lg hover:bg-brand-deep"
           >
             <MessageCircle className="h-6 w-6" />
             ابدأ محادثة على واتساب

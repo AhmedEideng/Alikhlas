@@ -49,7 +49,7 @@ function ArticleCard({ a, priority = false }: { a: ArticleMeta; priority?: boole
           />
         </div>
       ) : (
-        <div className="flex items-center justify-between border-b border-gold-soft/70 bg-[linear-gradient(105deg,#fffaef,#fffdf8)] px-5 py-3">
+        <div className="flex items-center justify-between border-b border-gold-soft/70 bg-ivory-duo-105 px-5 py-3">
           <span className="text-[11px] font-black tracking-wide text-gold-ink">{a.category}</span>
           <BookOpen className="h-4 w-4 text-emerald-deep/70" aria-hidden />
         </div>
@@ -61,10 +61,7 @@ function ArticleCard({ a, priority = false }: { a: ArticleMeta; priority?: boole
         <h2 className="mb-2 text-[17px] font-black leading-snug text-emerald-ink transition-colors group-hover:text-gold-ink">
           {a.title}
         </h2>
-        <span
-          aria-hidden
-          className="mb-2.5 block h-[3px] w-9 rounded-full bg-[linear-gradient(90deg,#e3ac21,#0b6b3a)]"
-        />
+        <span aria-hidden className="mb-2.5 block h-[3px] w-9 rounded-full bg-cta-duo" />
         <p className="mb-3 line-clamp-3 text-[13px] leading-6 text-muted-foreground">{a.excerpt}</p>
         <div className="mt-auto flex items-center justify-between border-t border-dashed border-primary/10 pt-2.5 text-[11.5px] text-muted-foreground">
           <span className="inline-flex items-center gap-1.5">
@@ -92,7 +89,7 @@ function EducationIndex() {
       {/* (2026-11-16) مقدمة المكتبة من مصدرها الواحد `@/data/education-hub`
           — نفس النص الذي يراه الزاحف في HTML الثابت، بدل بطاقة «قيد الإعداد»
           التي كانت تناقض المقالات المنشورة تحتها. */}
-      <article className="mx-auto mb-8 max-w-3xl rounded-[1.75rem] border border-gold-soft/70 bg-[linear-gradient(135deg,#fffaef,#ffffff_60%,#f7f2e2)] px-6 py-7 md:px-9 md:py-9">
+      <article className="mx-auto mb-8 max-w-3xl rounded-[1.75rem] border border-gold-soft/70 bg-cream-soft-60 px-6 py-7 md:px-9 md:py-9">
         {intro.map((section) => (
           <section key={section.heading}>
             <h2 className="mb-3 mt-6 text-xl font-black text-emerald-ink first:mt-0 md:text-2xl">
@@ -118,7 +115,7 @@ function EducationIndex() {
       </article>
 
       {articles.length === 0 ? (
-        <div className="mx-auto max-w-2xl rounded-[2rem] border border-gold-soft bg-[linear-gradient(135deg,#fffaef,#ffffff_55%,#f7f2e2)] p-8 text-center shadow-[0_18px_40px_-34px_rgba(11,59,38,0.55)] md:p-12">
+        <div className="mx-auto max-w-2xl rounded-[2rem] border border-gold-soft bg-cream-soft-55 p-8 text-center shadow-[0_18px_40px_-34px_rgba(11,59,38,0.55)] md:p-12">
           <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl border border-gold-soft bg-white text-primary">
             <BookOpen className="h-8 w-8" />
           </div>

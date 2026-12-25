@@ -185,7 +185,7 @@ function WishlistPage() {
 
       {/* ── Empty state ───────────────────────────────────────── */}
       {count === 0 && (
-        <div className="rounded-[2rem] border-2 border-dashed border-[#eecd8a] bg-[linear-gradient(135deg,#fffaef,#ffffff_55%,#f7f2e2)] px-6 py-10 text-center">
+        <div className="rounded-[2rem] border-2 border-dashed border-gold-line bg-cream-soft-55 px-6 py-10 text-center">
           <div className="mx-auto mb-6 inline-flex h-24 w-24 items-center justify-center rounded-full border border-gold-soft bg-white text-gold-glow shadow-inner">
             <Heart className="h-12 w-12" />
           </div>
@@ -451,7 +451,7 @@ function RemoveFromWishlistButton({ id, name }: { id: string; name: string }) {
           icon: <Heart className="h-4 w-4 text-gold-glow" />,
         });
       }}
-      className="group/remove absolute right-4 top-4 z-10 inline-flex h-10 w-10 items-center justify-center rounded-full bg-[linear-gradient(135deg,#f0c23a,#e9b62c)] text-pine-950 shadow-lg shadow-gold/35 ring-2 ring-white/70 transition-all duration-200 hover:scale-110 hover:brightness-105 active:scale-90"
+      className="group/remove absolute right-4 top-4 z-10 inline-flex h-10 w-10 items-center justify-center rounded-full bg-cta-gold text-pine-950 shadow-lg shadow-gold/35 ring-2 ring-white/70 transition-all duration-200 hover:scale-110 hover:brightness-105 active:scale-90"
       aria-label={`إزالة ${name} من المفضلة`}
       title="إزالة من المفضلة"
     >

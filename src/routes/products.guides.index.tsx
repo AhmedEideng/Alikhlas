@@ -82,7 +82,7 @@ function GuidesHub() {
         <span className="font-bold text-foreground">دليل الاختيار</span>
       </nav>
 
-      <section className="mb-8 rounded-[1.5rem] border border-gold-soft/70 bg-[linear-gradient(135deg,#fffaef,#ffffff_60%,#f7f2e2)] px-5 py-6 md:px-8">
+      <section className="mb-8 rounded-[1.5rem] border border-gold-soft/70 bg-cream-soft-60 px-5 py-6 md:px-8">
         <h2 className="mb-3 text-xl font-black text-emerald-ink md:text-2xl">
           لماذا نكتب أدلة قبل أن نبيع؟
         </h2>

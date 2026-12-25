@@ -328,7 +328,7 @@ function CartPage() {
   return (
     <div className="container mx-auto px-4 py-6 md:py-8 overflow-x-hidden max-w-full">
       <div className="mb-6 md:mb-8">
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#eecd8a] bg-ivory-100 px-3 py-1 text-[11px] font-black text-gold-ink">
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-gold-line bg-ivory-100 px-3 py-1 text-[11px] font-black text-gold-ink">
           <ShoppingBag className="h-3.5 w-3.5" aria-hidden />
           خطوة واحدة وتخلص
         </span>
@@ -416,7 +416,7 @@ function CartPage() {
           })}
 
           {/* 📦 بطاقة ضمان الخصوصية والتغليف الآمن بصفحة السلة — تبديد مخاوف الاستلام */}
-          <div className="mt-4 rounded-2xl border border-primary/15 bg-[linear-gradient(135deg,#f2f9f4,#ffffff)] p-4 text-right shadow-sm sm:p-5">
+          <div className="mt-4 rounded-2xl border border-primary/15 bg-mint-fade p-4 text-right shadow-sm sm:p-5">
             <div className="flex items-start gap-4">
               <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-gold-soft bg-white text-primary">
                 <Lock className="h-5 w-5" aria-hidden />
@@ -425,7 +425,7 @@ function CartPage() {
                 <h3 className="mb-1 flex items-center gap-1.5 text-sm font-black text-emerald-ink sm:text-base">
                   شحن منظم وتسليم بيدك
                 </h3>
-                <p className="text-xs leading-6 text-[#4a5a51]">
+                <p className="text-xs leading-6 text-sage-ink">
                   تُشحن الطلبات في <strong>كيس شحن مقفول</strong> يحمل بيانات التسليم، ويظهر اسم
                   المرسل بصيغة عامة (شركة الإخلاص). ولك أن تفحص الشحنة قبل الدفع، وأن يستلمها غيرك
                   نيابة عنك إذا رتّبت ذلك في محادثة التأكيد.
@@ -435,7 +435,7 @@ function CartPage() {
           </div>
         </div>
 
-        <aside className="flex h-fit w-full max-w-full flex-col space-y-5 rounded-3xl border border-ivory-200 bg-[linear-gradient(180deg,#fffdf8,#ffffff)] p-4 shadow-[0_18px_40px_-34px_rgba(11,59,38,0.55)] sm:p-6 lg:sticky lg:top-24 lg:w-1/3">
+        <aside className="flex h-fit w-full max-w-full flex-col space-y-5 rounded-3xl border border-ivory-200 bg-ivory-fade p-4 shadow-[0_18px_40px_-34px_rgba(11,59,38,0.55)] sm:p-6 lg:sticky lg:top-24 lg:w-1/3">
           {/* Order Summary (Moved to top as requested for better UX) */}
           <div className="order-1 space-y-2 border-b pb-5 mb-1">
             <h2 className="mb-4 flex items-center gap-2 text-lg font-black sm:text-xl">
@@ -456,14 +456,14 @@ function CartPage() {
 
             {customer.governorate && !freeShippingApplied && amountToFreeShipping > 0 && (
               <div className="mb-4 rounded-xl border border-primary/20 bg-primary/[0.06] p-3 text-center">
-                <p className="text-xs font-bold text-[#064e2b] sm:text-sm">
+                <p className="text-xs font-bold text-emerald-deeper sm:text-sm">
                   أضف{" "}
                   <span className="text-base text-primary">
                     {formatPrice(amountToFreeShipping)}
                   </span>{" "}
                   فقط لتحصل على شحن مجاني
                 </p>
-                <p className="mt-1 text-[10px] text-[#4a5a51]/85 sm:text-xs">
+                <p className="mt-1 text-[10px] text-sage-ink/85 sm:text-xs">
                   الشحن المجاني يُطبَّق تلقائياً من {formatPrice(FREE_SHIPPING_THRESHOLD)} فأكثر
                 </p>
               </div>
@@ -520,7 +520,7 @@ function CartPage() {
           {/* Form & Method Section */}
           <div className="order-2 space-y-5" onChangeCapture={funnel.start}>
             <h2 className="text-lg font-black sm:text-xl">بيانات التوصيل</h2>
-            <div className="grid grid-cols-2 gap-1.5 rounded-2xl border border-primary/10 bg-[#f6f9f7] p-1.5">
+            <div className="grid grid-cols-2 gap-1.5 rounded-2xl border border-primary/10 bg-mint-ghost p-1.5">
               <button
                 onClick={() => setMethod("whatsapp")}
                 className={`flex items-center justify-center gap-2 rounded-xl py-3 text-xs font-black transition-all duration-300 ${method === "whatsapp" ? "bg-white text-primary shadow-sm ring-1 ring-primary/20" : "text-muted-foreground hover:bg-white/60"}`}
@@ -534,7 +534,7 @@ function CartPage() {
                 <Package className="h-4 w-4" /> طلب مباشر
               </button>
             </div>
-            <div className="rounded-xl border border-[#eee3c6] bg-[#fdf9ee] p-3 text-[11px] font-bold text-[#6d6250]">
+            <div className="rounded-xl border border-note-border bg-ivory-note p-3 text-[11px] font-bold text-stone-warm">
               {method === "whatsapp"
                 ? "سيُفتح واتساب برسالة جاهزة. أرسلها فقط لتأكيد الطلب."
                 : "سيُرسل طلبك مباشرة. سنتواصل معك لتأكيد التفاصيل."}
@@ -608,7 +608,7 @@ function CartPage() {
             <Button
               variant="bare"
               size="none"
-              className={`w-full mt-6 px-4 py-3.5 font-black text-white shadow-[0_16px_34px_-20px_rgba(11,59,38,0.75)] transition-all duration-300 active:scale-[0.98] sm:px-6 sm:py-4 disabled:opacity-60 disabled:cursor-wait gap-2 text-sm sm:text-base ${method === "whatsapp" ? "bg-[linear-gradient(135deg,#0d7a43,#064e2b)] hover:brightness-105" : "bg-gradient-brand"}`}
+              className={`w-full mt-6 px-4 py-3.5 font-black text-white shadow-[0_16px_34px_-20px_rgba(11,59,38,0.75)] transition-all duration-300 active:scale-[0.98] sm:px-6 sm:py-4 disabled:opacity-60 disabled:cursor-wait gap-2 text-sm sm:text-base ${method === "whatsapp" ? "bg-wa-grad hover:brightness-105" : "bg-gradient-brand"}`}
               onClick={checkout}
               disabled={submitting || overOrderLimit}
             >
@@ -660,7 +660,7 @@ function Inp({
         placeholder={placeholder}
         maxLength={maxLength}
         onChange={(e) => onChange(e.target.value)}
-        className="box-border w-full rounded-xl border border-ivory-200 bg-white px-3 py-2.5 text-sm outline-none transition-all focus:border-gold focus:ring-4 focus:ring-gold/10"
+        className="box-border h-12 w-full rounded-xl border border-ivory-200 bg-white px-3 text-sm outline-none transition-all focus:border-gold focus:ring-4 focus:ring-gold/10"
       />
     </label>
   );

@@ -31,7 +31,7 @@ export function FeaturedProducts() {
   return (
     <section
       id="featured-products"
-      className="scroll-mt-24 bg-[linear-gradient(180deg,#fbfdfb,#ffffff)] py-7 md:py-9 lg:scroll-mt-32"
+      className="scroll-mt-24 bg-frost-fade py-7 md:py-9 lg:scroll-mt-32"
     >
       <div className="container mx-auto px-4">
         <SectionHeading eyebrow="اخترنا لك" title="أكثر ما يُطلب هذا الشهر" />

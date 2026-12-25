@@ -64,13 +64,13 @@ export function ProductCard({
 
   return (
     <article
-      className="product-card-deferred group relative flex h-full flex-col overflow-hidden rounded-[1.5rem] bg-card shadow-[0_1px_2px_rgba(6,78,43,0.05),0_12px_30px_-26px_rgba(6,78,43,0.5)] ring-1 ring-[#e8cd8a] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_30px_52px_-32px_rgba(6,78,43,0.5)] hover:ring-gold/70"
+      className="product-card-deferred group relative flex h-full flex-col overflow-hidden rounded-[1.5rem] bg-card shadow-[0_1px_2px_rgba(6,78,43,0.05),0_12px_30px_-26px_rgba(6,78,43,0.5)] ring-1 ring-gold-chip transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_30px_52px_-32px_rgba(6,78,43,0.5)] hover:ring-gold/70"
       data-product-card={product.id}
     >
       {/* خط ذهبي رفيع يظهر عند التحويم — توقيع الهوية على البطاقة */}
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-8 top-0 z-20 h-px bg-[linear-gradient(90deg,transparent,#e3ac21,transparent)] opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+        className="pointer-events-none absolute inset-x-8 top-0 z-20 h-px hairline-gold-solid opacity-0 transition-opacity duration-300 group-hover:opacity-100"
       />
 
       {outOfStock && (
@@ -90,7 +90,7 @@ export function ProductCard({
       >
         <div className="relative transition-transform duration-500 ease-out group-hover:scale-[1.03]">
           {product.stock <= 5 && product.stock > 0 && (
-            <span className="absolute bottom-2.5 left-2.5 z-20 rounded-full bg-white/95 px-2.5 py-1 text-[9px] font-black text-gold-ink ring-1 ring-[#f0d59a] backdrop-blur">
+            <span className="absolute bottom-2.5 left-2.5 z-20 rounded-full bg-white/95 px-2.5 py-1 text-[9px] font-black text-gold-ink ring-1 ring-gold-ring backdrop-blur">
               باقي {product.stock}
             </span>
           )}
@@ -118,7 +118,7 @@ export function ProductCard({
         {/* صف الهوية: شارة الاستخدام + المفضلة — خارج الصورة عشان شريط الهوية
             المطبوع جواها (اللوجو + شريحة التصنيف) يفضل واضح. */}
         <div className="mb-2 flex items-center justify-between gap-2">
-          <span className="inline-flex min-w-0 items-center gap-1.5 rounded-full bg-ivory-100 px-2 py-1 text-[10px] font-black text-gold-ink ring-1 ring-[#f0d59a]">
+          <span className="inline-flex min-w-0 items-center gap-1.5 rounded-full bg-ivory-100 px-2 py-1 text-[10px] font-black text-gold-ink ring-1 ring-gold-ring">
             <span
               aria-hidden="true"
               className={`size-1.5 shrink-0 rounded-full ${useBadge.className.split(" ")[0] ?? "bg-primary"}`}
@@ -156,8 +156,8 @@ export function ProductCard({
             }}
             className={`group/heart inline-flex size-8 shrink-0 items-center justify-center rounded-full transition-all duration-300 ease-out hover:scale-110 active:scale-90 ${
               wishlisted
-                ? "bg-[linear-gradient(135deg,#f0c23a,#e9b62c)] text-pine-950 shadow-sm shadow-gold/30 ring-1 ring-gold-pale"
-                : "bg-white text-foreground/30 ring-1 ring-[#e8cd8a] hover:text-gold-glow hover:ring-gold/60"
+                ? "bg-cta-gold text-pine-950 shadow-sm shadow-gold/30 ring-1 ring-gold-pale"
+                : "bg-white text-foreground/30 ring-1 ring-gold-chip hover:text-gold-glow hover:ring-gold/60"
             }`}
             aria-label={wishlisted ? "إزالة من المفضلة" : "إضافة للمفضلة"}
             aria-pressed={wishlisted}
@@ -172,7 +172,7 @@ export function ProductCard({
         <Link
           to="/products/$slug"
           params={{ slug: product.slug }}
-          className="line-clamp-2 min-h-[2.6em] text-center text-[13px] font-extrabold leading-[1.45] text-[#0e2a1d] transition-colors duration-300 group-hover:text-emerald-deep sm:text-sm"
+          className="line-clamp-2 min-h-[2.6em] text-center text-[13px] font-extrabold leading-[1.45] text-ink-text transition-colors duration-300 group-hover:text-emerald-deep sm:text-sm"
           onClick={trackSelect}
         >
           {product.name}
@@ -180,7 +180,7 @@ export function ProductCard({
 
         {product.rating && product.reviews ? (
           <div className="mt-1.5 flex items-center gap-1 text-[11px]">
-            <div className="flex items-center rounded-full bg-ivory-100 px-2 py-0.5 font-black text-gold-ink ring-1 ring-[#f0d59a]">
+            <div className="flex items-center rounded-full bg-ivory-100 px-2 py-0.5 font-black text-gold-ink ring-1 ring-gold-ring">
               <Star className="mr-1 h-3 w-3 fill-gold text-gold-deep" /> {product.rating}
             </div>
             <span className="font-medium text-muted-foreground">
@@ -191,10 +191,7 @@ export function ProductCard({
 
         <div className="mt-auto pt-3">
           {/* فاصل ذهبي متدرّج — بديل الخط المتقطّع اللي كان يوحي بفاتورة */}
-          <span
-            aria-hidden="true"
-            className="mb-2.5 block h-px w-full bg-[linear-gradient(90deg,transparent,#e8c473_12%,#e3ac21_50%,#e8c473_88%,transparent)]"
-          />
+          <span aria-hidden="true" className="mb-2.5 block h-px w-full hairline-gold-ring" />
           {/* (2026-11-19) على الموبايل السعر والزر كانوا في صف واحد أضيق من
               محتواهم، فزر «أضف» كان يُقص من حافة البطاقة. بقى الصف عموديًا
               تحت sm (زر بعرض كامل) وأفقي من sm وما فوق. */}

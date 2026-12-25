@@ -68,7 +68,7 @@ export function EnCategoryPage({ page, items }: { page: EnCategoryCopy; items: P
       </p>
 
       <h2 className="mb-1 text-2xl font-extrabold text-emerald-ink">{page.listLabel}</h2>
-      <p className="mb-4 text-[13px] text-[#3c4a44]">
+      <p className="mb-4 text-[13px] text-sage-deep">
         {items.length} products · prices in Egyptian pounds · open a product page for ingredients,
         usage and warnings.
       </p>

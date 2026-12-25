@@ -31,6 +31,49 @@
   --color-emerald-deep: var(--emerald-deep);
   --color-emerald-ink: var(--emerald-ink);
   --color-ivory-cream: var(--ivory-cream);
+  --color-pine-800: var(--pine-800);
+  --color-emerald-darkest: var(--emerald-darkest);
+  --color-emerald-deeper: var(--emerald-deeper);
+  --color-brand-deep: var(--brand-deep);
+  --color-ink-text: var(--ink-text);
+  --color-ivory-300: var(--ivory-300);
+  --color-ivory-note: var(--ivory-note);
+  --color-ivory-soft: var(--ivory-soft);
+  --color-ivory-warm: var(--ivory-warm);
+  --color-gold-ring: var(--gold-ring);
+  --color-gold-line: var(--gold-line);
+  --color-gold-chip: var(--gold-chip);
+  --color-gold-chip-border: var(--gold-chip-border);
+  --color-gold-sand: var(--gold-sand);
+  --color-bronze-ink: var(--bronze-ink);
+  --color-stone-warm: var(--stone-warm);
+  --color-sage-ink: var(--sage-ink);
+  --color-sage-deep: var(--sage-deep);
+  --color-sage-muted: var(--sage-muted);
+  --color-slate-green: var(--slate-green);
+  --color-wa-green: var(--wa-green);
+  --color-wa-green-deep: var(--wa-green-deep);
+  --color-wa-brand: var(--wa-brand);
+  --color-success-bright: var(--success-bright);
+  --color-mint-50: var(--mint-50);
+  --color-mint-ghost: var(--mint-ghost);
+  --color-gold-sand-deep: var(--gold-sand-deep);
+  --color-gold-pale-deep: var(--gold-pale-deep);
+  --color-gold-bronze: var(--gold-bronze);
+  --color-bronze-gold: var(--bronze-gold);
+  --color-bronze-muted: var(--bronze-muted);
+  --color-ivory-pearl: var(--ivory-pearl);
+  --color-gold-frame: var(--gold-frame);
+  --color-gold-dim: var(--gold-dim);
+  --color-gold-blur: var(--gold-blur);
+  --color-gold-en: var(--gold-en);
+  --color-parchment-1: var(--parchment-1);
+  --color-parchment-2: var(--parchment-2);
+  --color-parchment-row: var(--parchment-row);
+  --color-sage-soft: var(--sage-soft);
+  --color-wa-mid: var(--wa-mid);
+  --color-ivory-chip: var(--ivory-chip);
+  --color-note-border: var(--note-border);
   --color-ivory-50: var(--ivory-50);
   --color-ivory-100: var(--ivory-100);
   --color-ivory-200: var(--ivory-200);
@@ -96,6 +139,49 @@
   --emerald-deep: #0b6b3a;
   --emerald-ink: #0b3b26;
   --ivory-cream: #fffaef;
+  --pine-800: #0b3320;
+  --emerald-darkest: #032a17;
+  --emerald-deeper: #064e2b;
+  --brand-deep: #0a6b3c;
+  --ink-text: #0e2a1d;
+  --ivory-300: #f7f2e2;
+  --ivory-note: #fdf9ee;
+  --ivory-soft: #fffdf7;
+  --ivory-warm: #fff9ee;
+  --gold-ring: #f0d59a;
+  --gold-line: #eecd8a;
+  --gold-chip: #e8cd8a;
+  --gold-chip-border: #d9bd7c;
+  --gold-sand: #f7ebc4;
+  --bronze-ink: #7a6a4c;
+  --stone-warm: #6d6250;
+  --sage-ink: #4a5a51;
+  --sage-deep: #3c4a44;
+  --sage-muted: #5a665f;
+  --slate-green: #33413a;
+  --wa-green: #0b7a45;
+  --wa-green-deep: #096b3c;
+  --wa-brand: #25d366;
+  --success-bright: #128c3a;
+  --mint-50: #eefaf3;
+  --mint-ghost: #f6f9f7;
+  --gold-sand-deep: #f0e2bd;
+  --gold-pale-deep: #e6d6ab;
+  --gold-bronze: #dfc689;
+  --bronze-gold: #d3b268;
+  --bronze-muted: #b9a675;
+  --ivory-pearl: #fffaf0;
+  --gold-frame: #e2cf9b;
+  --gold-dim: #e6cf8f;
+  --gold-blur: #e8c86a;
+  --gold-en: #e9c46a;
+  --parchment-1: #fbf4e2;
+  --parchment-2: #f7efd9;
+  --parchment-row: #f2ead2;
+  --sage-soft: #5c6b60;
+  --wa-mid: #0f7a4a;
+  --ivory-chip: #fdf3d8;
+  --note-border: #eee3c6;
   --ivory-50: #fffdf8;
   --ivory-100: #fff7e2;
   --ivory-200: #efe4c0;
@@ -223,6 +309,138 @@
   }
   .bg-cta-deep {
     background-image: linear-gradient(135deg, #0d7a43, #08522c);
+  }
+  .bg-cream-fade {
+    background-image: linear-gradient(135deg, var(--ivory-cream), #ffffff);
+  }
+  .bg-cream-fade-105 {
+    background-image: linear-gradient(105deg, var(--ivory-cream), #ffffff);
+  }
+  .bg-cream-fade-60 {
+    background-image: linear-gradient(135deg, var(--ivory-cream), #ffffff 60%);
+  }
+  .bg-cream-soft-55 {
+    background-image: linear-gradient(135deg, var(--ivory-cream), #ffffff 55%, var(--ivory-300));
+  }
+  .bg-cream-soft-60 {
+    background-image: linear-gradient(135deg, var(--ivory-cream), #ffffff 60%, var(--ivory-300));
+  }
+  .bg-ivory-fade {
+    background-image: linear-gradient(180deg, var(--ivory-50), #ffffff);
+  }
+  .bg-mint-fade {
+    background-image: linear-gradient(135deg, #f2f9f4, #ffffff);
+  }
+  .bg-wa-grad {
+    background-image: linear-gradient(135deg, #0d7a43, var(--emerald-deeper));
+  }
+  .bg-emerald-royal-118 {
+    background-image: linear-gradient(
+      118deg,
+      var(--emerald-darkest) 0%,
+      var(--emerald-deeper) 58%,
+      var(--emerald-deep) 100%
+    );
+  }
+  .bg-emerald-royal-135 {
+    background-image: linear-gradient(
+      135deg,
+      var(--emerald-darkest),
+      var(--emerald-deeper) 60%,
+      var(--emerald-deep)
+    );
+  }
+  .bg-ivory-duo-105 {
+    background-image: linear-gradient(105deg, var(--ivory-cream), var(--ivory-50));
+  }
+  .bg-ivory-warm-fade {
+    background-image: linear-gradient(
+      105deg,
+      var(--ivory-50),
+      var(--ivory-cream) 55%,
+      var(--ivory-100)
+    );
+  }
+  .bg-frost-fade {
+    background-image: linear-gradient(180deg, #fbfdfb, #ffffff);
+  }
+  .hairline-gold-product {
+    background-image: linear-gradient(
+      90deg,
+      transparent,
+      var(--gold) 18%,
+      var(--gold-bright) 50%,
+      var(--gold) 82%,
+      transparent
+    );
+  }
+  .hairline-gold-search {
+    background-image: linear-gradient(
+      90deg,
+      transparent,
+      var(--gold) 20%,
+      var(--gold-bright) 50%,
+      var(--gold) 80%,
+      transparent
+    );
+  }
+  .bg-cream-fade-160 {
+    background-image: linear-gradient(160deg, #ffffff, var(--ivory-cream) 62%, var(--ivory-300));
+  }
+  .bg-cream-fade-180 {
+    background-image: linear-gradient(180deg, var(--ivory-cream), #ffffff);
+  }
+  .bg-cream-fade-120 {
+    background-image: linear-gradient(120deg, var(--ivory-cream), #ffffff 65%);
+  }
+  .bg-cream-mid {
+    background-image: linear-gradient(
+      135deg,
+      var(--ivory-cream) 0%,
+      #ffffff 48%,
+      var(--ivory-300) 100%
+    );
+  }
+  .bg-frost-mint-160 {
+    background-image: linear-gradient(160deg, #f4faf6 0%, #ffffff 58%, #fff9ec 100%);
+  }
+  .bg-emerald-royal-115 {
+    background-image: linear-gradient(
+      115deg,
+      var(--emerald-darkest) 0%,
+      var(--emerald-deeper) 52%,
+      var(--emerald-deep) 100%
+    );
+  }
+  .hairline-gold-solid {
+    background-image: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+  .hairline-gold-ring {
+    background-image: linear-gradient(
+      90deg,
+      transparent,
+      var(--gold-soft) 12%,
+      var(--gold) 50%,
+      var(--gold-soft) 88%,
+      transparent
+    );
+  }
+  .hairline-champagne {
+    background-image: linear-gradient(
+      90deg,
+      transparent,
+      var(--gold-chip-border) 18%,
+      var(--gold-chip-border) 82%,
+      transparent
+    );
+  }
+  .hairline-gold-glow {
+    background-image: linear-gradient(
+      90deg,
+      rgba(212, 160, 23, 0),
+      var(--gold-bright),
+      rgba(212, 160, 23, 0)
+    );
   }
   .hairline-gold-nav {
     background-image: linear-gradient(

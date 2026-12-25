@@ -28,12 +28,12 @@ export function PageHero({
   return (
     <section
       data-page-hero
-      className="relative mb-5 overflow-hidden rounded-[1.5rem] bg-[linear-gradient(118deg,#032a17_0%,#064e2b_58%,#0b6b3a_100%)] text-white md:mb-6 md:rounded-[1.75rem]"
+      className="relative mb-5 overflow-hidden rounded-[1.5rem] bg-emerald-royal-118 text-white md:mb-6 md:rounded-[1.75rem]"
     >
       {/* خط ذهبي أعلى الباند */}
       <span
         aria-hidden="true"
-        className="absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent,#e3ac21_20%,#ffd977_50%,#e3ac21_80%,transparent)]"
+        className="absolute inset-x-0 top-0 h-px hairline-gold-search"
       />
       {/* نقشة نقاط ذهبية + هالة */}
       <span
@@ -52,11 +52,11 @@ export function PageHero({
       >
         {eyebrow && (
           <span
-            className={`inline-flex items-center gap-1.5 rounded-full border border-[#e3ac21]/45 bg-[#e3ac21]/12 px-3 py-1 text-[10.5px] font-black tracking-wide text-[#ffd977] sm:text-[11px] ${
+            className={`inline-flex items-center gap-1.5 rounded-full border border-gold/45 bg-gold/12 px-3 py-1 text-[10.5px] font-black tracking-wide text-gold-bright sm:text-[11px] ${
               centered ? "mx-auto" : ""
             }`}
           >
-            <span aria-hidden="true" className="size-1.5 rounded-full bg-[#ffd977]" />
+            <span aria-hidden="true" className="size-1.5 rounded-full bg-gold-bright" />
             {eyebrow}
           </span>
         )}

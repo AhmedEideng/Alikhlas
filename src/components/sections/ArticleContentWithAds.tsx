@@ -76,13 +76,13 @@ export function ArticleContentWithAds({
               ) : null}
 
               {block.type === "p" ? (
-                <p className="mb-4 text-[15px] leading-8 text-[#33413a] md:text-[16.5px] md:leading-9">
+                <p className="mb-4 text-[15px] leading-8 text-slate-green md:text-[16.5px] md:leading-9">
                   {block.text}
                 </p>
               ) : null}
 
               {block.type === "quote" ? (
-                <blockquote className="my-6 rounded-2xl border border-gold-soft bg-[linear-gradient(105deg,#fffaef,#ffffff)] px-5 py-4 text-[15px] font-bold leading-8 text-emerald-ink md:text-base">
+                <blockquote className="my-6 rounded-2xl border border-gold-soft bg-cream-fade-105 px-5 py-4 text-[15px] font-bold leading-8 text-emerald-ink md:text-base">
                   <span aria-hidden className="mb-1 block h-[3px] w-10 rounded-full bg-gold" />
                   {block.text}
                 </blockquote>
@@ -93,7 +93,7 @@ export function ArticleContentWithAds({
                   {block.items.map((item) => (
                     <li
                       key={item}
-                      className="flex items-start gap-2.5 text-[14.5px] leading-7 text-[#33413a] md:text-[15.5px] md:leading-8"
+                      className="flex items-start gap-2.5 text-[14.5px] leading-7 text-slate-green md:text-[15.5px] md:leading-8"
                     >
                       <span
                         aria-hidden
@@ -107,7 +107,7 @@ export function ArticleContentWithAds({
 
               {/* Product Injection */}
               {ad && (
-                <div className="group relative my-8 overflow-hidden rounded-3xl border border-gold-soft bg-[linear-gradient(120deg,#fffaef,#ffffff_65%)] p-4 shadow-[0_18px_40px_-34px_rgba(11,59,38,0.55)] sm:p-6">
+                <div className="group relative my-8 overflow-hidden rounded-3xl border border-gold-soft bg-cream-fade-120 p-4 shadow-[0_18px_40px_-34px_rgba(11,59,38,0.55)] sm:p-6">
                   <div className="absolute right-0 top-0 z-10 rounded-bl-xl bg-emerald-deep px-3 py-1 text-[10px] font-bold text-white">
                     منتج مرتبط بالموضوع
                   </div>

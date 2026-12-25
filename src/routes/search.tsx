@@ -75,11 +75,8 @@ function SearchResultsPage() {
     <div className="container mx-auto px-4 py-6 md:py-8">
       {/* (2026-11-16) رأس مضغوط بالهوية: كان عنوانًا أبيض + شريط ملخص مكرر
           يعيد نفس العنوان مرة ثانية — الشريط اتشال والملخص اندمج في الرأس. */}
-      <section className="relative mb-6 overflow-hidden rounded-[1.5rem] bg-[linear-gradient(118deg,#032a17_0%,#064e2b_58%,#0b6b3a_100%)] px-5 py-5 text-white">
-        <span
-          aria-hidden="true"
-          className="absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent,#e3ac21_20%,#ffd977_50%,#e3ac21_80%,transparent)]"
-        />
+      <section className="relative mb-6 overflow-hidden rounded-[1.5rem] bg-emerald-royal-118 px-5 py-5 text-white">
+        <span aria-hidden="true" className="absolute inset-x-0 top-0 h-px hairline-gold-search" />
         <span
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 opacity-[0.28] [background-image:radial-gradient(rgba(212,160,23,0.35)_1px,transparent_1px)] [background-size:22px_22px]"

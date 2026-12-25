@@ -30,7 +30,7 @@ export function ProductCardImage({
   if (!image || failed) {
     return (
       <div
-        className="flex aspect-square w-full items-center justify-center bg-[linear-gradient(160deg,#f4faf6_0%,#ffffff_58%,#fff9ec_100%)] text-7xl transition-all duration-700"
+        className="flex aspect-square w-full items-center justify-center bg-frost-mint-160 text-7xl transition-all duration-700"
         aria-label={alt}
       >
         {emoji}
@@ -44,7 +44,7 @@ export function ProductCardImage({
 
   // نفس هوية المتجر، فتبدو كل صورة منتج داخل «إطار» واحد متناسق.
   return (
-    <div className="relative aspect-square w-full overflow-hidden bg-[linear-gradient(160deg,#f4faf6_0%,#ffffff_58%,#fff9ec_100%)]">
+    <div className="relative aspect-square w-full overflow-hidden bg-frost-mint-160">
       <img
         ref={imgRef}
         src={srcUrl}

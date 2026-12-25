@@ -73,7 +73,7 @@ export function Footer() {
               <ArrowUpRight className="h-4 w-4" />
             </span>
             <div>
-              <div className="text-[11px] font-bold text-[#e6cf8f]/80">{PROMO_TAGLINE}</div>
+              <div className="text-[11px] font-bold text-gold-dim/80">{PROMO_TAGLINE}</div>
               <div className="text-sm font-black">
                 {PROMO_TITLE}: خصم حتى {PROMO_TIERS[0] ? PROMO_TIERS[0].label : ""}
               </div>

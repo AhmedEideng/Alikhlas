@@ -74,7 +74,7 @@ export function ShopByConcern() {
   ];
 
   return (
-    <section className="bg-[#eefaf3] py-6 md:py-8">
+    <section className="bg-mint-50 py-6 md:py-8">
       <div className="container mx-auto px-4">
         <SectionHeading eyebrow="حدّد احتياجك" title="احتياجك هو نقطة البداية" />
 
@@ -93,13 +93,13 @@ export function ShopByConcern() {
                   <h3 className="flex items-center gap-2 text-[16.5px] font-black leading-tight text-emerald-ink sm:text-[17.5px]">
                     <span
                       aria-hidden="true"
-                      className="inline-flex size-8 shrink-0 items-center justify-center rounded-xl bg-ivory-100 ring-1 ring-[#f0d59a]"
+                      className="inline-flex size-8 shrink-0 items-center justify-center rounded-xl bg-ivory-100 ring-1 ring-gold-ring"
                     >
-                      <concern.icon className="h-[17px] w-[17px] text-[#0c7a42]" strokeWidth={2} />
+                      <concern.icon className="h-[17px] w-[17px] text-primary" strokeWidth={2} />
                     </span>
                     {concern.label}
                   </h3>
-                  <p className="mt-1.5 min-h-[44px] text-[12.5px] leading-[1.75] text-[#5a665f] sm:text-[13px]">
+                  <p className="mt-1.5 min-h-[44px] text-[12.5px] leading-[1.75] text-sage-muted sm:text-[13px]">
                     {concern.desc}
                   </p>
                 </div>
@@ -138,10 +138,10 @@ export function ShopByConcern() {
                 ))}
               </ul>
 
-              <div className="mt-auto flex items-center justify-between border-t border-[#f0e2bd] pt-2.5">
+              <div className="mt-auto flex items-center justify-between border-t border-gold-sand-deep pt-2.5">
                 <Link
                   to={concern.link}
-                  className="inline-flex items-center gap-1.5 text-[12.5px] font-black text-[#0c7a42] transition-colors hover:text-gold-ink"
+                  className="inline-flex items-center gap-1.5 text-[12.5px] font-black text-primary transition-colors hover:text-gold-ink"
                 >
                   كل منتجات {concern.label}
                   <ArrowLeft

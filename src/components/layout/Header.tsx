@@ -298,14 +298,14 @@ export function Header() {
             aria-modal="true"
             aria-label="القائمة الرئيسية"
           >
-            <div className="relative shrink-0 overflow-hidden bg-[linear-gradient(135deg,#032a17,#064e2b_60%,#0b6b3a)] px-4 py-3 text-white shadow-lg">
+            <div className="relative shrink-0 overflow-hidden bg-emerald-royal-135 px-4 py-3 text-white shadow-lg">
               <span
                 aria-hidden="true"
                 className="absolute inset-x-0 bottom-0 h-px hairline-gold-drawer"
               />
               <div
                 aria-hidden
-                className="pointer-events-none absolute -right-10 -top-12 h-28 w-28 rounded-full bg-[#e8c86a]/25 blur-2xl"
+                className="pointer-events-none absolute -right-10 -top-12 h-28 w-28 rounded-full bg-gold-blur/25 blur-2xl"
               />
               <div
                 aria-hidden

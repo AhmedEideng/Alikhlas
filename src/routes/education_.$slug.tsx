@@ -288,7 +288,7 @@ function ArticlePage() {
       {sections.length >= 3 ? (
         <nav
           aria-label="محتويات المقال"
-          className="mb-8 rounded-3xl border border-gold-soft bg-[linear-gradient(105deg,#fffaef,#ffffff)] p-5 md:p-6"
+          className="mb-8 rounded-3xl border border-gold-soft bg-cream-fade-105 p-5 md:p-6"
         >
           <h2 className="mb-3 flex items-center gap-2 text-[13px] font-black text-gold-ink">
             <List className="h-4 w-4" aria-hidden />
@@ -362,9 +362,9 @@ function ArticlePage() {
         </ul>
       </section>
 
-      <div className="mt-8 flex items-start justify-center gap-2.5 rounded-2xl border border-gold-soft bg-[#fdf9ee] p-6 text-center">
+      <div className="mt-8 flex items-start justify-center gap-2.5 rounded-2xl border border-gold-soft bg-ivory-note p-6 text-center">
         <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-gold-glow" aria-hidden />
-        <p className="text-sm leading-6 text-[#6d6250]">
+        <p className="text-sm leading-6 text-stone-warm">
           اقرأها كمعلومة تُعينك على طرح السؤال الصحيح على طبيبك، لا كبديل عن زيارته.
         </p>
       </div>

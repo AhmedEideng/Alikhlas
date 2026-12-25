@@ -26,7 +26,7 @@ export function EnEditorial({
       id={id}
       dir="ltr"
       lang="en"
-      className="mt-10 rounded-[2rem] border border-gold-soft/70 bg-[linear-gradient(160deg,#ffffff,#fffaef_62%,#f7f2e2)] p-6 text-left shadow-[0_18px_40px_-34px_rgba(11,59,38,0.45)] md:p-9"
+      className="mt-10 rounded-[2rem] border border-gold-soft/70 bg-cream-fade-160 p-6 text-left shadow-[0_18px_40px_-34px_rgba(11,59,38,0.45)] md:p-9"
     >
       <h2 className="text-start text-2xl font-black leading-tight text-emerald-ink md:text-[1.7rem]">
         {title}
@@ -53,7 +53,7 @@ export function EnEditorial({
             {section.paragraphs.map((paragraph) => (
               <p
                 key={paragraph.slice(0, 40)}
-                className="mb-3 text-start text-[13.5px] leading-7 text-[#3c4a44] last:mb-0"
+                className="mb-3 text-start text-[13.5px] leading-7 text-sage-deep last:mb-0"
               >
                 {paragraph}
               </p>
@@ -64,7 +64,7 @@ export function EnEditorial({
                 {section.bullets.map((bullet) => (
                   <li
                     key={bullet}
-                    className="flex items-start gap-2 text-start text-[13px] leading-6 text-[#3c4a44]"
+                    className="flex items-start gap-2 text-start text-[13px] leading-6 text-sage-deep"
                   >
                     <Check className="mt-1 h-3.5 w-3.5 shrink-0 text-emerald-deep" aria-hidden />
                     <span>{bullet}</span>

@@ -15,14 +15,14 @@ export function DailyAdvice() {
   return (
     <section className="py-6 md:py-8">
       <div className="container mx-auto px-4">
-        <div className="relative overflow-hidden rounded-[2.5rem] border border-gold-soft bg-[linear-gradient(135deg,#fffaef_0%,#ffffff_48%,#f7f2e2_100%)] p-7 shadow-[0_20px_50px_-40px_rgba(11,59,38,0.6)] md:p-10">
+        <div className="relative overflow-hidden rounded-[2.5rem] border border-gold-soft bg-cream-mid p-7 shadow-[0_20px_50px_-40px_rgba(11,59,38,0.6)] md:p-10">
           {/* ✨ خيط ذهبي رقيق أعلى البطاقة */}
           <div
             aria-hidden
             className="pointer-events-none absolute inset-x-0 top-0 h-px"
             style={{
               backgroundImage:
-                "linear-gradient(90deg, transparent, #e3ac21 25%, #e9b62c 60%, transparent)",
+                "linear-gradient(90deg, transparent, var(--gold) 25%, var(--gold-glow) 60%, transparent)",
               opacity: 0.8,
             }}
           />
@@ -39,7 +39,7 @@ export function DailyAdvice() {
 
           <div className="relative z-10 flex flex-col items-center gap-6 text-center">
             <div className="flex flex-col items-center">
-              <div className="inline-flex items-center gap-2 rounded-full border border-[#eecd8a] bg-white px-4 py-1.5 text-[11px] font-black tracking-wide text-gold-ink">
+              <div className="inline-flex items-center gap-2 rounded-full border border-gold-line bg-white px-4 py-1.5 text-[11px] font-black tracking-wide text-gold-ink">
                 <Stethoscope className="h-4 w-4 text-gold-glow" aria-hidden />
                 {dailyTip.eyebrow}
               </div>
@@ -47,7 +47,7 @@ export function DailyAdvice() {
               <h2 className="mt-3 text-2xl font-black leading-snug text-emerald-ink md:text-[1.75rem]">
                 {dailyTip.headline}
               </h2>
-              <p className="mt-2 text-sm font-medium leading-7 text-[#4a5a51] md:text-base">
+              <p className="mt-2 text-sm font-medium leading-7 text-sage-ink md:text-base">
                 {dailyTip.text}
               </p>
 
@@ -61,7 +61,7 @@ export function DailyAdvice() {
                 </Link>
                 <Link
                   to="/products/women"
-                  className="inline-flex items-center gap-2 rounded-full border border-primary/25 bg-white px-5 py-3 text-sm font-black text-[#064e2b] transition-colors hover:border-gold/60 hover:text-gold-ink"
+                  className="inline-flex items-center gap-2 rounded-full border border-primary/25 bg-white px-5 py-3 text-sm font-black text-emerald-deeper transition-colors hover:border-gold/60 hover:text-gold-ink"
                 >
                   منتجات النساء <ArrowLeft className="h-4 w-4" />
                 </Link>
