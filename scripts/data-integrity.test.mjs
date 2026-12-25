@@ -3,6 +3,7 @@ import { createHash } from "node:crypto";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { resolve } from "node:path";
 import { createServer } from "vite";
+import { canonicalPathFor } from "./canonical-overrides.mjs";
 
 const ROOT = process.cwd();
 
@@ -951,6 +952,10 @@ try {
   }
   for (const page of seoLandingPages) {
     if (page.noindex) continue;
+    // الصفحات الموجَّهة canonical إلى مرجع آخر (توحيد النية) لا تُدرج في sitemap.
+    if (canonicalPathFor(`/products/guides/${page.slug}`) !== `/products/guides/${page.slug}`) {
+      continue;
+    }
     assert.ok(
       sitemap.includes(`<loc>${siteOrigin}/products/guides/${page.slug}</loc>`),
       `Sitemap missing landing page: ${page.slug}`,

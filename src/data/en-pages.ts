@@ -36,7 +36,7 @@ export interface EnCategoryPage {
 export const enHome = {
   path: "/en",
   arPath: "/",
-  title: "Al Ikhlas Medical | Original Marital Health Products in Egypt",
+  title: "Al Ikhlas Medical | Marital Health Products in Egypt",
   description:
     "Specialized in original marital wellness products for men and women in Egypt: carefully selected originals, discreet shipping, and cash on delivery.",
   h1: "Al Ikhlas Medical | Original Marital Health Products in Egypt",
@@ -103,7 +103,7 @@ export const enCategories: EnCategoryPage[] = [
   {
     path: "/en/products/men",
     arPath: "/products/men",
-    title: "Men's Marital Health Products in Egypt | Al Ikhlas Medical",
+    title: "Men's Marital Health Products | Al Ikhlas Medical",
     description:
       "Original men's marital health products in Egypt: supplements, honey, gels and sprays for energy and performance. Discreet shipping, cash on delivery.",
     eyebrow: "Men's Health",
@@ -179,7 +179,7 @@ export const enCategories: EnCategoryPage[] = [
   {
     path: "/en/products/women",
     arPath: "/products/women",
-    title: "Women's Marital Health Products in Egypt | Al Ikhlas Medical",
+    title: "Women's Marital Health Products | Al Ikhlas Medical",
     description:
       "Original women's marital health products in Egypt: drops, honey, gels and selected products for comfort and vitality. Discreet shipping, cash on delivery.",
     eyebrow: "Women's Health",

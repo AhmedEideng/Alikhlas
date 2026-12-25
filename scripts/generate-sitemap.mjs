@@ -4,6 +4,7 @@ import { resolve, dirname } from "node:path";
 import { execSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { todayInCairo } from "./cairo-date.mjs";
+import { canonicalPathFor } from "./canonical-overrides.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(__dirname, "..");
@@ -544,17 +545,23 @@ async function generateSitemap() {
         image: p.image,
         imageTitle: p.name,
       })),
-      ...articles.map((a) => ({
-        path: `/education/${a.slug}`,
-        priority: "0.7",
-        changefreq: "monthly",
-        // لا نستخدم تاريخ commit للملف كله: تعديل مقال واحد لا يعني تعديل بقية المقالات.
-        lastmod: a.updatedAt || a.publishedAt || null,
-        image: a.image,
-        imageTitle: a.imageAlt ?? a.title,
-      })),
+      ...articles
+        .filter((a) => canonicalPathFor(`/education/${a.slug}`) === `/education/${a.slug}`)
+        .map((a) => ({
+          path: `/education/${a.slug}`,
+          priority: "0.7",
+          changefreq: "monthly",
+          // لا نستخدم تاريخ commit للملف كله: تعديل مقال واحد لا يعني تعديل بقية المقالات.
+          lastmod: a.updatedAt || a.publishedAt || null,
+          image: a.image,
+          imageTitle: a.imageAlt ?? a.title,
+        })),
       ...seoLandingPages
         .filter((page) => !page.noindex)
+        .filter(
+          (page) =>
+            canonicalPathFor(`/products/guides/${page.slug}`) === `/products/guides/${page.slug}`,
+        )
         .map((page) => ({
           path: `/products/guides/${page.slug}`,
           priority: "0.75",

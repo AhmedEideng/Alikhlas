@@ -28,6 +28,7 @@ import {
   readdirSync,
 } from "node:fs";
 import { resolve, dirname } from "node:path";
+import { canonicalPathFor } from "./canonical-overrides.mjs";
 import { fileURLToPath } from "node:url";
 import { createServer } from "vite";
 
@@ -195,6 +196,9 @@ const NAV_CORE = [
   ["/medical-review-board", "شفافية المحتوى"],
   ["/contact", "تواصل معنا"],
   ["/terms", "الشروط والأحكام"],
+  ["/shipping", "الشحن والتوصيل"],
+  ["/returns", "الاسترجاع والاستبدال"],
+  ["/privacy", "سياسة الخصوصية"],
   ["/en", "English"],
 ];
 
@@ -1500,6 +1504,8 @@ ${homeArticlesBody}
               )}</ul><p>الإجمالي العادي: ${bundleTotal} ج.م، سعر الباقة: ${bundleTotal - bundleDiscount} ج.م</p></section>`
           : "";
 
+      // مصدر مدد التوصيل الوحيد: site-config (نفس النص الذي تعرضه صفحة الشحن).
+      const { SHIPPING_DELIVERY_TEXT } = await vite.ssrLoadModule("/src/lib/site-config.ts");
       const body = `
         <nav aria-label="Breadcrumb">
           <a href="${SITE_URL}/">الرئيسية</a> › <a href="${categoryUrl}">${esc(categoryName)}</a>
@@ -1512,6 +1518,8 @@ ${homeArticlesBody}
         ${product.ingredients ? `<h2>المكونات / التركيبة</h2><p>${esc(product.ingredients)}</p>` : ""}
         ${product.usage ? `<h2>طريقة الاستخدام</h2><p>${esc(product.usage)}</p>` : ""}
         <p>السعر: ${product.price} ج.م</p>
+        <p>الدفع عند الاستلام في المحافظات المتاح فيها، ويُؤكَّد توفره قبل خروج الشحنة.</p>
+        <p>مدة التوصيل: ${SHIPPING_DELIVERY_TEXT}.</p>
         ${hasLegacyRating ? `<h2>آراء وتقييمات العملاء</h2><p>التقييم العام: ${productRating} من 5 (${productReviews} تقييم سابق).</p>` : ""}
         ${legacyReviewsHtml}
         <h3>${esc(PC.reviewTitle)}</h3>
@@ -1737,7 +1745,7 @@ ${homeArticlesBody}
           image: ogArticleImagePath(article.slug)
             ? `${SITE_URL}${ogArticleImagePath(article.slug)}`
             : img,
-          canonical,
+          canonical: `${SITE_URL}${canonicalPathFor(`/education/${article.slug}`)}`,
           type: "article",
           jsonLd: [articleJsonLd, breadcrumb],
           bodyContent: body,
@@ -1949,7 +1957,7 @@ ${homeArticlesBody}
           title: fitSerpTitle(page.metaTitle || page.title),
           description: page.metaDescription,
           image: `${SITE_URL}/og-default.jpg`,
-          canonical,
+          canonical: `${SITE_URL}${canonicalPathFor(`/products/guides/${page.slug}`)}`,
           type: "article",
           noindex: Boolean(page.noindex),
           jsonLd: [webPageJsonLd, guideArticleJsonLd, breadcrumb, faqJsonLd, itemList],
