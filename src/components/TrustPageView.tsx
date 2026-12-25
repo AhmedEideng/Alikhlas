@@ -28,6 +28,7 @@ import {
   type TrustPage,
 } from "@/lib/policy-format";
 import { waLink } from "@/lib/whatsapp";
+import { Button } from "@/components/ui/Button";
 
 /**
  * عارض موحّد للصفحات التحريرية: السياسات الخمس + «من نحن» + «شفافية المحتوى».
@@ -171,15 +172,18 @@ export function TrustPageView({ page, whatsAppCta, wide = false }: TrustPageView
 
       {whatsAppCta ? (
         <div className="mx-auto mt-8 max-w-3xl">
-          <a
+          <Button
+            variant="primary"
+            size="lg"
+            shape="card"
             href={waLink(whatsAppCta)}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center justify-center gap-3 rounded-2xl bg-primary px-6 py-4 text-lg font-bold text-white shadow-lg transition hover:bg-[#0a6b3c]"
+            className="gap-3 shadow-lg hover:bg-[#0a6b3c]"
           >
             <MessageCircle className="h-6 w-6" />
             ابدأ محادثة على واتساب
-          </a>
+          </Button>
         </div>
       ) : null}
     </div>

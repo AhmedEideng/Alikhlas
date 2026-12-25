@@ -2,8 +2,6 @@
 @source "../src";
 @import "tw-animate-css";
 
-@custom-variant dark (&:is(.dark *));
-
 @theme inline {
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
@@ -22,6 +20,18 @@
   --color-primary-glow: var(--primary-glow);
   --color-gold: var(--gold);
   --color-gold-soft: var(--gold-soft);
+  --color-gold-ink: var(--gold-ink);
+  --color-gold-bright: var(--gold-bright);
+  --color-gold-hi: var(--gold-hi);
+  --color-gold-glow: var(--gold-glow);
+  --color-gold-pale: var(--gold-pale);
+  --color-gold-deep: var(--gold-deep);
+  --color-pine-950: var(--pine-950);
+  --color-pine-900: var(--pine-900);
+  --color-emerald-deep: var(--emerald-deep);
+  --color-ivory-50: var(--ivory-50);
+  --color-ivory-100: var(--ivory-100);
+  --color-ivory-200: var(--ivory-200);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
   --color-muted: var(--muted);
@@ -75,6 +85,16 @@
   --gold-soft: #e8c473;
   --gold-bright: #ffd977;
   --gold-ink: #8f6508;
+  --gold-hi: #f0c23a;
+  --gold-glow: #e9b62c;
+  --gold-pale: #f6e6b8;
+  --gold-deep: #d4a017;
+  --pine-950: #04220f;
+  --pine-900: #062b1a;
+  --emerald-deep: #0b6b3a;
+  --ivory-50: #fffdf8;
+  --ivory-100: #fff7e2;
+  --ivory-200: #efe4c0;
 
   --secondary: #e4f8ec;
   --secondary: oklch(0.965 0.035 158);
@@ -134,25 +154,6 @@
   --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.dark {
-  --background: #04120b;
-  --background: oklch(0.14 0.03 155);
-  --foreground: #f4faf6;
-  --foreground: oklch(0.98 0.005 155);
-  --card: #081e13;
-  --card: oklch(0.18 0.04 155);
-  --primary: #d4a017;
-  --primary: oklch(0.74 0.15 82);
-  --primary-foreground: #04120b;
-  --primary-foreground: oklch(0.14 0.03 155);
-  --border: rgba(255, 255, 255, 0.08);
-  --border: oklch(1 0 0 / 0.08);
-  --gold: #e6b83a;
-  --gold-soft: #a8842c;
-  --destructive: #ff0000;
-  --destructive: oklch(0.65 0.3 27);
-}
-
 @layer base {
   *,
   *::before,
@@ -208,6 +209,42 @@
   .home-band-mint {
     background-image: var(--gradient-soft);
   }
+
+  /* ── زر CTA الذهبي الموحد + الخط الذهبي الرقيق (تدرجات يحملها CSS لا Tailwind) ── */
+  .bg-cta-gold {
+    background-image: linear-gradient(135deg, var(--gold-hi), var(--gold-glow));
+  }
+  .bg-cta-duo {
+    background-image: linear-gradient(90deg, var(--gold), var(--emerald-deep));
+  }
+  .hairline-gold-nav {
+    background-image: linear-gradient(
+      90deg,
+      transparent,
+      var(--gold) 22%,
+      var(--gold-glow) 52%,
+      transparent
+    );
+  }
+  .hairline-gold-drawer {
+    background-image: linear-gradient(
+      90deg,
+      transparent,
+      var(--gold) 30%,
+      var(--gold-glow) 55%,
+      transparent
+    );
+  }
+  .hairline-gold-footer {
+    background-image: linear-gradient(
+      90deg,
+      transparent,
+      var(--gold-ink) 20%,
+      var(--gold) 50%,
+      var(--gold-ink) 80%,
+      transparent
+    );
+  }
   .home-band-cream {
     background-image: linear-gradient(180deg, #fffdf6 0%, #ffffff 100%);
   }
@@ -261,16 +298,6 @@
     --shadow-md: 0 16px 32px -12px rgba(6, 80, 44, 0.16);
     --shadow-lg: 0 30px 60px -16px rgba(6, 80, 44, 0.26);
     --shadow-glow: 0 0 44px rgba(233, 182, 44, 0.38);
-  }
-
-  .dark {
-    --background: #04120b;
-    --foreground: #f4faf6;
-    --card: #081e13;
-    --primary: #d4a017;
-    --primary-foreground: #04120b;
-    --border: rgba(255, 255, 255, 0.08);
-    --destructive: #ff0000;
   }
 
   .skeleton {

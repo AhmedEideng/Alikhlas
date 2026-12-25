@@ -24,6 +24,7 @@ import logoSquare from "@/assets/logo-square.webp";
 import { useCart } from "@/hooks/use-cart";
 import { useWishlist } from "@/hooks/use-wishlist";
 import { waLink } from "@/lib/whatsapp";
+import { Button } from "@/components/ui/Button";
 
 const SearchBar = lazy(() =>
   import("@/components/SearchBar").then((module) => ({ default: module.SearchBar })),
@@ -70,7 +71,7 @@ function iconToneClass(tone: NavTone = "secondary") {
     case "primary":
       return "bg-primary/10 text-primary group-hover:bg-primary group-hover:text-primary-foreground";
     case "promo":
-      return "bg-[#fff7e2] text-[#8f6508] group-hover:bg-[#e9b62c] group-hover:text-white";
+      return "bg-ivory-100 text-gold-ink group-hover:bg-gold-glow group-hover:text-white";
     case "secondary":
     default:
       return "bg-primary/[0.07] text-primary group-hover:bg-primary group-hover:text-primary-foreground";
@@ -80,7 +81,7 @@ function iconToneClass(tone: NavTone = "secondary") {
 function linkToneClass(tone: NavTone = "secondary") {
   switch (tone) {
     case "promo":
-      return "hover:border-[#e3ac21] hover:bg-[#fff7e2] hover:text-[#8f6508]";
+      return "hover:border-gold hover:bg-ivory-100 hover:text-gold-ink";
     case "primary":
       return "hover:border-primary hover:bg-primary/5 hover:text-primary";
     case "secondary":
@@ -167,14 +168,14 @@ export function Header() {
   return (
     <>
       <header
-        className={`fixed inset-x-0 top-0 z-40 w-full border-b border-[#efe4c0] bg-[#fffdf8]/95 backdrop-blur-md transition-transform duration-300 ease-in-out ${isVisible ? "translate-y-0" : "-translate-y-full"} ${
+        className={`fixed inset-x-0 top-0 z-40 w-full border-b border-ivory-200 bg-ivory-50/95 backdrop-blur-md transition-transform duration-300 ease-in-out ${isVisible ? "translate-y-0" : "-translate-y-full"} ${
           isVisible ? "shadow-[0_10px_30px_-26px_rgba(11,59,38,0.6)]" : ""
         }`}
       >
         {/* خيط ذهبي رقيق — نفس توقيع الرأس والفوتر */}
         <span
           aria-hidden="true"
-          className="absolute inset-x-0 bottom-0 h-px bg-[linear-gradient(90deg,transparent,#e3ac21_22%,#e9b62c_52%,transparent)] opacity-70"
+          className="absolute inset-x-0 bottom-0 h-px hairline-gold-nav opacity-70"
         />
         {/* الشريط الرئيسي: القائمة يمين · اللوجو في المنتصف · الأيقونات يسار */}
         <div className="container mx-auto grid h-14 grid-cols-[1fr_auto_1fr] items-center gap-2 px-4 md:h-16">
@@ -222,7 +223,7 @@ export function Header() {
 
             <Link
               to="/wishlist"
-              className="relative hidden h-10 w-10 items-center justify-center text-[#e9b62c] transition-smooth hover:text-[#8f6508] sm:inline-flex"
+              className="relative hidden h-10 w-10 items-center justify-center text-gold-glow transition-smooth hover:text-gold-ink sm:inline-flex"
               aria-label={wishlistCount > 0 ? `المفضلة، ${wishlistCount} منتجات` : "المفضلة"}
               title="المفضلة"
             >
@@ -230,7 +231,7 @@ export function Header() {
               {wishlistCount > 0 && (
                 <span
                   aria-hidden="true"
-                  className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-[linear-gradient(135deg,#f0c23a,#e9b62c)] px-1 text-[10px] font-black text-[#04220f]"
+                  className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-cta-gold px-1 text-[10px] font-black text-pine-950"
                 >
                   {wishlistCount}
                 </span>
@@ -256,7 +257,7 @@ export function Header() {
         </div>
 
         {/* صف التنقّل — الشاشات الكبيرة فقط، في المنتصف */}
-        <div className="hidden border-t border-[#efe6cf]/80 bg-[#fffdf8]/60 lg:block">
+        <div className="hidden border-t border-[#efe6cf]/80 bg-ivory-50/60 lg:block">
           <div className="container mx-auto flex h-11 items-center px-4">
             <nav
               className="mx-auto flex items-center justify-center gap-0.5"
@@ -269,7 +270,7 @@ export function Header() {
                   className="rounded-full px-3 py-2 text-[13px] font-bold text-foreground/75 transition-colors hover:bg-primary/[0.06] hover:text-primary"
                   activeProps={{
                     className:
-                      "rounded-full border border-[#e8c473] bg-[#fff7e2] px-3 py-2 font-black text-[#8f6508]",
+                      "rounded-full border border-gold-soft bg-ivory-100 px-3 py-2 font-black text-gold-ink",
                   }}
                 >
                   {l.label}
@@ -292,7 +293,7 @@ export function Header() {
             onClick={closeMenu}
           />
           <div
-            className="fixed inset-y-0 right-0 flex w-80 max-w-[88vw] animate-in flex-col overflow-y-auto overscroll-contain border-s border-[#efe4c0] bg-[#fffdf8] shadow-2xl duration-300 slide-in-from-right lg:hidden"
+            className="fixed inset-y-0 right-0 flex w-80 max-w-[88vw] animate-in flex-col overflow-y-auto overscroll-contain border-s border-ivory-200 bg-ivory-50 shadow-2xl duration-300 slide-in-from-right lg:hidden"
             role="dialog"
             aria-modal="true"
             aria-label="القائمة الرئيسية"
@@ -300,7 +301,7 @@ export function Header() {
             <div className="relative shrink-0 overflow-hidden bg-[linear-gradient(135deg,#032a17,#064e2b_60%,#0b6b3a)] px-4 py-3 text-white shadow-lg">
               <span
                 aria-hidden="true"
-                className="absolute inset-x-0 bottom-0 h-px bg-[linear-gradient(90deg,transparent,#e3ac21_30%,#ffd977_55%,transparent)]"
+                className="absolute inset-x-0 bottom-0 h-px hairline-gold-drawer"
               />
               <div
                 aria-hidden
@@ -324,8 +325,8 @@ export function Header() {
                   />
                 </span>
                 <div className="min-w-0 flex-1">
-                  <span className="flex items-center gap-1.5 text-[9px] font-black tracking-[0.14em] text-[#ffd977]/90">
-                    <span aria-hidden="true" className="h-px w-3 bg-[#e3ac21]" />
+                  <span className="flex items-center gap-1.5 text-[9px] font-black tracking-[0.14em] text-gold-bright/90">
+                    <span aria-hidden="true" className="h-px w-3 bg-gold" />
                     الصحة الزوجية بخصوصية كاملة
                   </span>
                   <div className="mt-1.5 whitespace-nowrap text-base font-black leading-tight">
@@ -386,15 +387,17 @@ export function Header() {
                 <DrawerNavLink key={item.to ?? item.href} item={item} onNavigate={closeMenu} />
               ))}
 
-              <a
+              <Button
+                variant="gold"
+                size="none"
                 href={waLink("مرحباً، أريد استشارة مجانية من الإخلاص ميديكال")}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-[linear-gradient(135deg,#f0c23a,#e9b62c)] py-3 text-sm font-black text-[#04220f] shadow-sm transition-transform hover:scale-[1.01]"
+                className="gap-2 py-3 text-sm font-black shadow-sm hover:scale-[1.01]"
               >
                 <MessageCircle className="h-4 w-4" />
                 استشارة مجانية عبر واتساب
-              </a>
+              </Button>
               <p className="mt-1.5 text-center text-[11px] font-bold text-muted-foreground">
                 رد خلال دقائق
               </p>
@@ -464,7 +467,7 @@ function DrawerNavLink({ item, onNavigate }: { item: NavItem; onNavigate: () => 
       to={item.to}
       onClick={onNavigate}
       className={baseClass}
-      activeProps={{ className: "border-[#e8c473] bg-[#fff7e2] text-[#8f6508]" }}
+      activeProps={{ className: "border-gold-soft bg-ivory-100 text-gold-ink" }}
     >
       {content}
     </Link>
