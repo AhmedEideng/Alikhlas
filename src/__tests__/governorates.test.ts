@@ -11,8 +11,8 @@ import {
   qualifiesForFreeShipping,
   EGYPT_GOVERNORATES,
   GOVERNORATE_SHIPPING,
-  submitToGoogleSheets,
 } from "@/lib/governorates";
+import { submitToGoogleSheets } from "@/lib/order-submit";
 import { SHIPPING_DELIVERY_TEXT, getShippingDeliveryWindow } from "@/lib/site-config";
 
 describe("GOVERNORATE_SHIPPING data", () => {

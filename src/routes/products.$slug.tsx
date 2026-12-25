@@ -72,12 +72,8 @@ interface LinkedArticle {
 }
 
 import { isValidEgyptianPhone, sanitizeInput, normalizeEgyptianPhone } from "@/lib/utils";
-import {
-  EGYPT_GOVERNORATES,
-  getShippingCost,
-  submitToGoogleSheets,
-  beaconOrderToSheets,
-} from "@/lib/governorates";
+import { EGYPT_GOVERNORATES, getShippingCost } from "@/lib/governorates";
+import { submitToGoogleSheets, beaconOrderToSheets } from "@/lib/order-submit";
 import {
   trackCtaClick,
   trackOrderFailed,

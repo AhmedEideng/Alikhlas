@@ -1,4 +1,4 @@
-import type { SeoLandingPage } from "./landing-pages";
+import type { SeoLandingPage } from "./landing-page-types";
 
 /**
  * الجيل الثاني من صفحات الهبوط (نوفمبر 2026).

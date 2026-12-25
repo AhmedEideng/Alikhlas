@@ -95,10 +95,6 @@ export function articleAdPositions(
   ];
 }
 
-/** عدد الفقرات المرئية (تُحسب قبل الحقن بنفس الطريقة في الطرفين). */
-export const countArticleParagraphs = (content: string): number =>
-  parseArticleBlocks(content).filter((block) => block.type === "p").length;
-
 /** عناوين الأقسام الرئيسية (h2) بأرقام ثابتة تُستخدم في فهرس المقال وروابطه. */
 export function articleSections(content: string): { id: string; text: string }[] {
   return parseArticleBlocks(content)

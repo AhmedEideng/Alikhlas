@@ -4,7 +4,7 @@ import { products, searchAllPublicProducts } from "@/data/products";
 import { suggestProductSearch } from "@/lib/product-search";
 import { trackSiteSearch, trackViewItemList, trackSelectItem } from "@/lib/analytics";
 import { useCheckoutFunnel } from "@/hooks/use-checkout-funnel";
-import { submitToGoogleSheets } from "@/lib/governorates";
+import { submitToGoogleSheets } from "@/lib/order-submit";
 
 type Event = { event: string; [key: string]: unknown };
 const w = window as unknown as { dataLayer: Event[]; gtag?: unknown };

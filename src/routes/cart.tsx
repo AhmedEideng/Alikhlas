@@ -22,13 +22,12 @@ import { waLink, buildOrderMessage } from "@/lib/whatsapp";
 import { isValidEgyptianPhone, sanitizeInput, normalizeEgyptianPhone } from "@/lib/utils";
 import {
   EGYPT_GOVERNORATES,
-  submitToGoogleSheets,
-  beaconOrderToSheets,
   getShippingCost,
   getShippingLabel,
   FREE_SHIPPING_THRESHOLD,
   qualifiesForFreeShipping,
 } from "@/lib/governorates";
+import { submitToGoogleSheets, beaconOrderToSheets } from "@/lib/order-submit";
 import {
   trackCtaClick,
   trackOrderFailed,
