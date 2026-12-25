@@ -213,7 +213,7 @@ export function ProductCard({
                 add(product);
                 toast.success("تمت الإضافة للسلة", {
                   duration: 1500,
-                  icon: <ShoppingCart />,
+                  icon: <ShoppingCart className="h-4 w-4 text-primary" />,
                   className: "rounded-2xl font-bold",
                 });
               }}
