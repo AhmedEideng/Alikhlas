@@ -193,7 +193,8 @@ function doPost(e) {
     // التفعيل: اضبطي WEBHOOK_SECRET في Script Properties +
     // GOOGLE_SHEETS_WEBHOOK_SECRET في Vercel بنفس القيمة
     // (Vercel بيبعت السر جوه الـ payload تلقائيًا).
-    if (!WEBHOOK_SECRET || data.secret !== WEBHOOK_SECRET) {
+    // 🔒 (F-03) مقارنة بوقت ثابت: لا يتسرّب طول/موضع أول حرف مختلف عبر التوقيت.
+    if (!WEBHOOK_SECRET || !constantTimeEquals(String(data.secret || ""), WEBHOOK_SECRET)) {
       return json({ success: false, error: "Forbidden" });
     }
 
@@ -366,17 +367,26 @@ function handleReviewPost(data) {
       : "لا";
 
     var sheet = getOrCreateReviewsSheet();
-    appendRowByHeaders(sheet, REVIEWS_COLUMNS, {
-      date: new Date(), // (2026-09-15) كائن Date حقيقي مش نص منطّق — cleanup موثوق للأبد
-      productId: productId,
-      productName: productName,
-      rating: ratingNum,
-      reviewerName: reviewerName,
-      reviewerPhone: reviewerPhone,
-      reviewText: reviewText,
-      status: REVIEW_STATUS_PENDING,
-      verified: verified,
-    });
+    // 🔒 (F-01) المراجعة نص حر يكتبه أي زائر: نعقّم الاسم والنص قبل الكتابة
+    // كي لا تُفسَّر صيغة مثل =IMPORTXML(...) عند فتح الشيت (نفس حماية الطلبات).
+    appendRowByHeaders(
+      sheet,
+      REVIEWS_COLUMNS,
+      neutralizeRowValues(
+        {
+          date: new Date(), // (2026-09-15) كائن Date حقيقي مش نص منطّق — cleanup موثوق للأبد
+          productId: productId,
+          productName: productName,
+          rating: ratingNum,
+          reviewerName: reviewerName,
+          reviewerPhone: reviewerPhone,
+          reviewText: reviewText,
+          status: REVIEW_STATUS_PENDING,
+          verified: verified,
+        },
+        ["reviewerName", "reviewText", "productName"],
+      ),
+    );
 
     sendReviewNotification(
       productId,
@@ -648,6 +658,20 @@ function readSheetHeaders(sheet, columnCount) {
 function neutralizeFormula(value) {
   if (typeof value !== "string") return value;
   return /^[=+\-@\t\r]/.test(value) ? "'" + value : value;
+}
+
+/**
+ * 🔒 (F-03) مقارنة سلسلتين بزمن يعتمد على الطول فقط، لا على موضع أول اختلاف.
+ * الطول يُفحص أولًا (الطول ليس سرًا هنا)، ثم كل المحارف تُقارن دائمًا.
+ */
+function constantTimeEquals(a, b) {
+  if (typeof a !== "string" || typeof b !== "string") return false;
+  if (a.length !== b.length) return false;
+  var diff = 0;
+  for (var i = 0; i < a.length; i++) {
+    diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  }
+  return diff === 0;
 }
 
 /**
