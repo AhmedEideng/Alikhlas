@@ -48,8 +48,7 @@ export function getUseBadge(product: BadgeSource): UseBadge {
     return { label: "رغبة وإثارة", className: "bg-[#e9b62c] text-[#04220f]" };
   }
 
-  if (product.id === "m-01")
-    return { label: "تضخيم", className: "bg-[#0b6b3a] text-white" };
+  if (product.id === "m-01") return { label: "تضخيم", className: "bg-[#0b6b3a] text-white" };
 
   /**
    * شارة كل عسل/معجون رجالي تصبح «انتصاب» بدل السقوط على «طاقة وحيوية».
