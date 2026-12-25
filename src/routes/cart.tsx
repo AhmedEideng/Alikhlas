@@ -40,6 +40,7 @@ import { toast } from "sonner";
 import { getNextTier, PROMO_TAGLINE, isPromotionEnabled } from "@/lib/promo";
 import { BUNDLE_DISCOUNT_PERCENT } from "@/lib/site-config";
 import { assetUrl } from "@/lib/cache";
+import { Button } from "@/components/ui/Button";
 
 export const Route = createFileRoute("/cart")({
   head: () => ({
@@ -327,7 +328,7 @@ function CartPage() {
   return (
     <div className="container mx-auto px-4 py-6 md:py-8 overflow-x-hidden max-w-full">
       <div className="mb-6 md:mb-8">
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#eecd8a] bg-[#fff7e2] px-3 py-1 text-[11px] font-black text-[#8f6508]">
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#eecd8a] bg-ivory-100 px-3 py-1 text-[11px] font-black text-gold-ink">
           <ShoppingBag className="h-3.5 w-3.5" aria-hidden />
           خطوة واحدة وتخلص
         </span>
@@ -381,7 +382,7 @@ function CartPage() {
                     </div>
                   </div>
                   <div className="flex items-center justify-between sm:justify-end gap-3 sm:gap-2.5 shrink-0">
-                    <div className="flex items-center rounded-full border border-primary/15 bg-[#fffdf8]">
+                    <div className="flex items-center rounded-full border border-primary/15 bg-ivory-50">
                       <button
                         onClick={() => setQty(it.id, it.qty - 1)}
                         aria-label={`تقليل كمية ${it.name}`}
@@ -417,11 +418,11 @@ function CartPage() {
           {/* 📦 بطاقة ضمان الخصوصية والتغليف الآمن بصفحة السلة — تبديد مخاوف الاستلام */}
           <div className="mt-4 rounded-2xl border border-primary/15 bg-[linear-gradient(135deg,#f2f9f4,#ffffff)] p-4 text-right shadow-sm sm:p-5">
             <div className="flex items-start gap-4">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-[#e8c473] bg-white text-primary">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-gold-soft bg-white text-primary">
                 <Lock className="h-5 w-5" aria-hidden />
               </div>
               <div className="min-w-0">
-                <h3 className="mb-1 flex items-center gap-1.5 text-sm font-black text-[#0b3b26] sm:text-base">
+                <h3 className="mb-1 flex items-center gap-1.5 text-sm font-black text-emerald-ink sm:text-base">
                   شحن منظم وتسليم بيدك
                 </h3>
                 <p className="text-xs leading-6 text-[#4a5a51]">
@@ -434,7 +435,7 @@ function CartPage() {
           </div>
         </div>
 
-        <aside className="flex h-fit w-full max-w-full flex-col space-y-5 rounded-3xl border border-[#efe4c0] bg-[linear-gradient(180deg,#fffdf8,#ffffff)] p-4 shadow-[0_18px_40px_-34px_rgba(11,59,38,0.55)] sm:p-6 lg:sticky lg:top-24 lg:w-1/3">
+        <aside className="flex h-fit w-full max-w-full flex-col space-y-5 rounded-3xl border border-ivory-200 bg-[linear-gradient(180deg,#fffdf8,#ffffff)] p-4 shadow-[0_18px_40px_-34px_rgba(11,59,38,0.55)] sm:p-6 lg:sticky lg:top-24 lg:w-1/3">
           {/* Order Summary (Moved to top as requested for better UX) */}
           <div className="order-1 space-y-2 border-b pb-5 mb-1">
             <h2 className="mb-4 flex items-center gap-2 text-lg font-black sm:text-xl">
@@ -565,7 +566,7 @@ function CartPage() {
                   <select
                     value={customer.governorate}
                     onChange={(e) => setCustomer({ ...customer, governorate: e.target.value })}
-                    className="box-border w-full cursor-pointer appearance-none rounded-xl border border-[#efe4c0] bg-white px-3 py-2.5 text-sm outline-none transition-all focus:border-[#e3ac21] focus:ring-4 focus:ring-[#e3ac21]/10"
+                    className="box-border w-full cursor-pointer appearance-none rounded-xl border border-ivory-200 bg-white px-3 py-2.5 text-sm outline-none transition-all focus:border-gold focus:ring-4 focus:ring-gold/10"
                     required
                   >
                     <option value="" disabled>
@@ -599,15 +600,17 @@ function CartPage() {
                   onChange={(e) => setCustomer({ ...customer, notes: e.target.value })}
                   maxLength={300}
                   rows={2}
-                  className="box-border w-full resize-none rounded-xl border border-[#efe4c0] bg-white px-3 py-2 text-sm outline-none transition-all focus:border-[#e3ac21] focus:ring-4 focus:ring-[#e3ac21]/10"
+                  className="box-border w-full resize-none rounded-xl border border-ivory-200 bg-white px-3 py-2 text-sm outline-none transition-all focus:border-gold focus:ring-4 focus:ring-gold/10"
                 />
               </label>
             </div>
 
-            <button
+            <Button
+              variant="bare"
+              size="none"
+              className={`w-full mt-6 px-4 py-3.5 font-black text-white shadow-[0_16px_34px_-20px_rgba(11,59,38,0.75)] transition-all duration-300 active:scale-[0.98] sm:px-6 sm:py-4 disabled:opacity-60 disabled:cursor-wait gap-2 text-sm sm:text-base ${method === "whatsapp" ? "bg-[linear-gradient(135deg,#0d7a43,#064e2b)] hover:brightness-105" : "bg-gradient-brand"}`}
               onClick={checkout}
               disabled={submitting || overOrderLimit}
-              className={`w-full mt-6 rounded-full px-4 py-3.5 font-black text-white shadow-[0_16px_34px_-20px_rgba(11,59,38,0.75)] transition-all duration-300 active:scale-[0.98] sm:px-6 sm:py-4 disabled:opacity-60 disabled:cursor-wait flex items-center justify-center gap-2 text-sm sm:text-base ${method === "whatsapp" ? "bg-[linear-gradient(135deg,#0d7a43,#064e2b)] hover:brightness-105" : "bg-gradient-brand"}`}
             >
               {submitting ? (
                 <>
@@ -625,7 +628,7 @@ function CartPage() {
                   تأكيد الطلب المباشر
                 </>
               )}
-            </button>
+            </Button>
           </div>
         </aside>
       </div>
@@ -657,7 +660,7 @@ function Inp({
         placeholder={placeholder}
         maxLength={maxLength}
         onChange={(e) => onChange(e.target.value)}
-        className="box-border w-full rounded-xl border border-[#efe4c0] bg-white px-3 py-2.5 text-sm outline-none transition-all focus:border-[#e3ac21] focus:ring-4 focus:ring-[#e3ac21]/10"
+        className="box-border w-full rounded-xl border border-ivory-200 bg-white px-3 py-2.5 text-sm outline-none transition-all focus:border-gold focus:ring-4 focus:ring-gold/10"
       />
     </label>
   );

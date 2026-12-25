@@ -46,7 +46,7 @@ export function AnniversaryPromo() {
           <div className="flex items-center justify-center gap-2.5 md:justify-start">
             <span
               aria-hidden="true"
-              className="flex size-8 shrink-0 items-center justify-center rounded-full border border-[#d9bd7c] bg-white/80 text-[#8f6508]"
+              className="flex size-8 shrink-0 items-center justify-center rounded-full border border-[#d9bd7c] bg-white/80 text-gold-ink"
             >
               <BadgePercent className="size-4" />
             </span>
@@ -75,7 +75,7 @@ export function AnniversaryPromo() {
                 <span className="text-[16px] font-extrabold leading-none tabular-nums text-[#0b3320] md:text-[18px]">
                   {tier.label}
                 </span>
-                <span className="mt-1 text-[10px] font-bold leading-none tabular-nums text-[#8f6508] md:text-[10.5px]">
+                <span className="mt-1 text-[10px] font-bold leading-none tabular-nums text-gold-ink md:text-[10.5px]">
                   من {formatThreshold(tier.threshold)}
                 </span>
               </li>

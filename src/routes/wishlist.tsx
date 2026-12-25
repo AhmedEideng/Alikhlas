@@ -18,6 +18,7 @@ import { formatPrice } from "@/data/product-types";
 import { toast } from "sonner";
 import { useState, useMemo } from "react";
 import { thumbUrl, assetUrl } from "@/lib/cache";
+import { Button } from "@/components/ui/Button";
 
 export const Route = createFileRoute("/wishlist")({
   head: () => ({
@@ -132,7 +133,7 @@ function WishlistPage() {
 
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <div className="mb-2 inline-flex items-center gap-2 rounded-full border border-[#e8c473] bg-[#fff7e2] px-3 py-1 text-xs font-black text-[#8f6508]">
+            <div className="mb-2 inline-flex items-center gap-2 rounded-full border border-gold-soft bg-ivory-100 px-3 py-1 text-xs font-black text-gold-ink">
               <Heart className="h-3.5 w-3.5 fill-current" />
               قائمتك الشخصية
             </div>
@@ -148,16 +149,22 @@ function WishlistPage() {
 
           {count > 0 && (
             <div className="flex items-center gap-2">
-              <button
+              <Button
+                variant="bare"
+                size="none"
+                shape="none"
                 type="button"
                 onClick={handleShare}
-                className="inline-flex items-center gap-1.5 rounded-2xl border bg-card px-3 py-2 text-xs font-bold shadow-sm transition-all hover:bg-accent"
+                className="gap-1.5 rounded-2xl border bg-card px-3 py-2 text-xs font-bold shadow-sm transition-all hover:bg-accent"
                 aria-label="مشاركة المفضلة"
               >
                 <Share2 className="h-4 w-4" />
                 مشاركة
-              </button>
-              <button
+              </Button>
+              <Button
+                variant="bare"
+                size="none"
+                shape="none"
                 type="button"
                 onClick={() => {
                   if (confirm("متأكد من مسح كل المفضلة؟")) {
@@ -165,12 +172,12 @@ function WishlistPage() {
                     toast.success("تم مسح المفضلة");
                   }
                 }}
-                className="inline-flex items-center gap-1.5 rounded-2xl border bg-card px-3 py-2 text-xs font-bold text-muted-foreground shadow-sm transition-all hover:bg-destructive/10 hover:text-destructive"
+                className="gap-1.5 rounded-2xl border bg-card px-3 py-2 text-xs font-bold text-muted-foreground shadow-sm transition-all hover:bg-destructive/10 hover:text-destructive"
                 aria-label="مسح كل المفضلة"
               >
                 <Trash2 className="h-4 w-4" />
                 مسح الكل
-              </button>
+              </Button>
             </div>
           )}
         </div>
@@ -179,12 +186,12 @@ function WishlistPage() {
       {/* ── Empty state ───────────────────────────────────────── */}
       {count === 0 && (
         <div className="rounded-[2rem] border-2 border-dashed border-[#eecd8a] bg-[linear-gradient(135deg,#fffaef,#ffffff_55%,#f7f2e2)] px-6 py-10 text-center">
-          <div className="mx-auto mb-6 inline-flex h-24 w-24 items-center justify-center rounded-full border border-[#e8c473] bg-white text-[#e9b62c] shadow-inner">
+          <div className="mx-auto mb-6 inline-flex h-24 w-24 items-center justify-center rounded-full border border-gold-soft bg-white text-gold-glow shadow-inner">
             <Heart className="h-12 w-12" />
           </div>
           <h2 className="mb-3 text-2xl md:text-3xl font-black">قائمة المفضلة فارغة</h2>
           <p className="mx-auto mb-8 max-w-lg text-sm leading-7 text-muted-foreground">
-            اضغط على أيقونة <Heart className="inline h-4 w-4 text-[#e9b62c]" /> على أي بطاقة منتج
+            اضغط على أيقونة <Heart className="inline h-4 w-4 text-gold-glow" /> على أي بطاقة منتج
             لإضافته هنا. ستتمكن لاحقاً من مراجعة منتجاتك المفضلة وإكمال الطلب بنقرة واحدة.
           </p>
 
@@ -227,7 +234,7 @@ function WishlistPage() {
       {count > 0 && (
         <div className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border bg-card p-3 shadow-sm">
           <div className="flex items-center gap-3 text-sm">
-            <div className="inline-flex items-center gap-1.5 rounded-full border border-[#e8c473] bg-[#fff7e2] px-2.5 py-1 font-black text-[#8f6508]">
+            <div className="inline-flex items-center gap-1.5 rounded-full border border-gold-soft bg-ivory-100 px-2.5 py-1 font-black text-gold-ink">
               <Heart className="h-3.5 w-3.5 fill-current" />
               {count} منتج
             </div>
@@ -441,10 +448,10 @@ function RemoveFromWishlistButton({ id, name }: { id: string; name: string }) {
         e.stopPropagation();
         remove(id);
         toast.success(`أزيل ${name} من المفضلة`, {
-          icon: <Heart className="h-4 w-4 text-[#e9b62c]" />,
+          icon: <Heart className="h-4 w-4 text-gold-glow" />,
         });
       }}
-      className="group/remove absolute right-4 top-4 z-10 inline-flex h-10 w-10 items-center justify-center rounded-full bg-[linear-gradient(135deg,#f0c23a,#e9b62c)] text-[#04220f] shadow-lg shadow-[#e3ac21]/35 ring-2 ring-white/70 transition-all duration-200 hover:scale-110 hover:brightness-105 active:scale-90"
+      className="group/remove absolute right-4 top-4 z-10 inline-flex h-10 w-10 items-center justify-center rounded-full bg-[linear-gradient(135deg,#f0c23a,#e9b62c)] text-pine-950 shadow-lg shadow-gold/35 ring-2 ring-white/70 transition-all duration-200 hover:scale-110 hover:brightness-105 active:scale-90"
       aria-label={`إزالة ${name} من المفضلة`}
       title="إزالة من المفضلة"
     >

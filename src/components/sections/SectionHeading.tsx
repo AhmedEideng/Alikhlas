@@ -21,8 +21,8 @@ export function SectionHeading({
 
   return (
     <div className={`mb-6 ${centered ? "text-center" : ""}`}>
-      <span className="inline-flex items-center gap-1.5 rounded-full border border-[#e3ac21]/35 bg-[#e3ac21]/8 px-3 py-1 text-[11px] font-black tracking-wide text-[#8f6508]">
-        <span aria-hidden="true" className="size-1.5 rounded-full bg-[#e3ac21]" />
+      <span className="inline-flex items-center gap-1.5 rounded-full border border-gold/35 bg-gold/8 px-3 py-1 text-[11px] font-black tracking-wide text-gold-ink">
+        <span aria-hidden="true" className="size-1.5 rounded-full bg-gold" />
         {eyebrow}
       </span>
 
@@ -32,9 +32,7 @@ export function SectionHeading({
 
       <span
         aria-hidden="true"
-        className={`mt-2.5 block h-[3px] w-12 rounded-full bg-[linear-gradient(90deg,#e3ac21,#0b6b3a)] ${
-          centered ? "mx-auto" : ""
-        }`}
+        className={`mt-2.5 block h-[3px] w-12 rounded-full bg-cta-duo ${centered ? "mx-auto" : ""}`}
       />
 
       {description ? (
@@ -51,7 +49,7 @@ export function SectionHeading({
         <div className={`mt-3.5 flex ${centered ? "justify-center" : "justify-start"}`}>
           <a
             href={action.href}
-            className="inline-flex items-center gap-1 rounded-full border border-primary/15 bg-white px-3.5 py-1.5 text-xs font-black text-primary shadow-sm transition-colors hover:border-[#e3ac21]/45 hover:text-[#8f6508]"
+            className="inline-flex items-center gap-1 rounded-full border border-primary/15 bg-white px-3.5 py-1.5 text-xs font-black text-primary shadow-sm transition-colors hover:border-gold/45 hover:text-gold-ink"
           >
             {action.label}
             <span aria-hidden="true">←</span>

@@ -42,7 +42,7 @@ function EnHubPage() {
       <p className="mb-2">
         <Link
           to="/"
-          className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-white px-4 py-2 text-[12.5px] font-black text-primary transition-colors hover:border-[#e3ac21]/60 hover:bg-[#fffaef]"
+          className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-white px-4 py-2 text-[12.5px] font-black text-primary transition-colors hover:border-gold/60 hover:bg-ivory-cream"
         >
           <Languages className="h-3.5 w-3.5" aria-hidden />
           {enHome.switchLabel}

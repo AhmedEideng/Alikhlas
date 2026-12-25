@@ -155,7 +155,7 @@ export function TrustPageView({ page, whatsAppCta, wide = false }: TrustPageView
                       <div>
                         <h3 className="text-sm font-black text-foreground">{card.title}</h3>
                         {card.meta ? (
-                          <p className="text-[11px] font-bold text-[#8f6508]">{card.meta}</p>
+                          <p className="text-[11px] font-bold text-gold-ink">{card.meta}</p>
                         ) : null}
                         <p className="mt-1 text-sm leading-7 text-muted-foreground">
                           <RichText text={card.text} />

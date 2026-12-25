@@ -257,7 +257,7 @@ export function Header() {
         </div>
 
         {/* صف التنقّل — الشاشات الكبيرة فقط، في المنتصف */}
-        <div className="hidden border-t border-[#efe6cf]/80 bg-ivory-50/60 lg:block">
+        <div className="hidden border-t border-ivory-200/80 bg-ivory-50/60 lg:block">
           <div className="container mx-auto flex h-11 items-center px-4">
             <nav
               className="mx-auto flex items-center justify-center gap-0.5"

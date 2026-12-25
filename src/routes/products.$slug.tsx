@@ -52,6 +52,7 @@ import { ProductHeader } from "@/components/product/ProductHeader";
 import { buildOrderMessage, waLink } from "@/lib/whatsapp";
 import { ShareButton } from "@/components/ShareButton";
 import { TopicHub } from "@/components/TopicHub";
+import { Button } from "@/components/ui/Button";
 import { topicForProduct } from "@/data/topics";
 import { shareProductText, waShareUrl } from "@/lib/share";
 import { assetUrl } from "@/lib/cache";
@@ -449,7 +450,7 @@ function ProductPage() {
       />
 
       <section className="grid gap-6 lg:grid-cols-2 items-start">
-        <div className="rounded-[2rem] border border-[#e3ac21]/25 bg-card p-3 shadow-card ring-1 ring-primary/5">
+        <div className="rounded-[2rem] border border-gold/25 bg-card p-3 shadow-card ring-1 ring-primary/5">
           <ProductImage key={product.id} product={product} />
 
           <div className="mt-3 grid grid-cols-3 gap-2">
@@ -460,9 +461,9 @@ function ProductPage() {
         </div>
 
         <div className="space-y-5">
-          <div className="rounded-[2rem] border border-[#e8c473] bg-[linear-gradient(135deg,#fffaef,#ffffff_60%)] p-5 md:p-6">
-            <h2 className="mb-2 flex items-center gap-2 text-[13px] font-black text-[#0b3b26]">
-              <span aria-hidden className="h-3.5 w-[3px] rounded-full bg-[#e3ac21]" />
+          <div className="rounded-[2rem] border border-gold-soft bg-[linear-gradient(135deg,#fffaef,#ffffff_60%)] p-5 md:p-6">
+            <h2 className="mb-2 flex items-center gap-2 text-[13px] font-black text-emerald-ink">
+              <span aria-hidden className="h-3.5 w-[3px] rounded-full bg-gold" />
               عن المنتج
             </h2>
             <p
@@ -475,14 +476,14 @@ function ProductPage() {
 
           {topBenefits.length > 0 && (
             <div className="rounded-[2rem] border border-primary/10 bg-card p-5 md:p-6">
-              <h2 className="mb-3 text-[13px] font-black text-[#0b3b26]">أهم المزايا</h2>
+              <h2 className="mb-3 text-[13px] font-black text-emerald-ink">أهم المزايا</h2>
               <ul className="grid gap-2 sm:grid-cols-2">
                 {topBenefits.map((benefit, index) => (
                   <li
                     key={`${product.id}-benefit-${index}`}
                     className="flex items-start gap-2 text-[12.5px] font-semibold leading-6 text-foreground/85"
                   >
-                    <span className="mt-2 inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-[#e3ac21]" />
+                    <span className="mt-2 inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-gold" />
                     {benefit}
                   </li>
                 ))}
@@ -584,26 +585,30 @@ function ProductPage() {
                   متدرّج، والثانوي أبيض بحدود ذهبية — هرمية واضحة بدل زرّين
                   أخضرين متساويين كانا يتزاحمان مع زر المشاركة والكمية. */}
                     <div className="mt-2 grid gap-2 sm:grid-cols-2">
-                      <button
+                      <Button
+                        className="gap-2 px-5 py-3.5 text-[15px] font-black shadow-[0_16px_36px_-28px_rgba(11,59,38,0.8)] transition-smooth hover:brightness-110"
+                        variant="brand"
+                        size="none"
                         onClick={handleAddToCart}
-                        className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-brand px-5 py-3.5 text-[15px] font-black text-primary-foreground shadow-[0_16px_36px_-28px_rgba(11,59,38,0.8)] transition-smooth hover:brightness-110"
                       >
                         <ShoppingCart className="h-5 w-5" />
                         إضافة للسلة
-                      </button>
+                      </Button>
 
-                      <button
-                        onClick={handleWhatsAppOrder}
-                        disabled={isOrdering}
-                        className={`inline-flex items-center justify-center gap-2 rounded-full border px-5 py-3.5 text-[15px] font-black transition-smooth ${
+                      <Button
+                        className={`border gap-2 px-5 py-3.5 text-[15px] font-black transition-smooth ${
                           isOrdering
                             ? "cursor-wait border-border bg-muted text-muted-foreground"
-                            : "border-[#e3ac21]/45 bg-white text-[#0b3b26] hover:border-[#e3ac21] hover:bg-[#fffaef]"
+                            : "border-gold/45 bg-white text-emerald-ink hover:border-gold hover:bg-ivory-cream"
                         }`}
+                        variant="bare"
+                        size="none"
+                        onClick={handleWhatsAppOrder}
+                        disabled={isOrdering}
                       >
-                        <MessageCircle className="h-5 w-5 text-[#0b6b3a]" />
+                        <MessageCircle className="h-5 w-5 text-emerald-deep" />
                         {isOrdering ? "جاري التحويل..." : "اطلب عبر واتساب"}
-                      </button>
+                      </Button>
                     </div>
 
                     <p className="mt-3 rounded-2xl border border-[#eee3c6] bg-[#fdf9ee] px-4 py-3 text-center text-xs font-bold leading-6 text-[#6d6250]">
@@ -807,14 +812,16 @@ function ProductPage() {
               />
             </div>
 
-            <button
+            <Button
+              className="mt-5 w-full gap-2 px-6 py-3.5 text-sm font-black text-white shadow-lg transition-smooth hover:bg-[#096b3c] disabled:cursor-wait disabled:opacity-70 bg-[#0b7a45]"
+              variant="bare"
+              size="none"
               type="submit"
               disabled={isOrdering}
-              className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#0b7a45] px-6 py-3.5 text-sm font-black text-white shadow-lg transition-smooth hover:bg-[#096b3c] disabled:cursor-wait disabled:opacity-70"
             >
               <MessageCircle className="h-5 w-5" />
               {isOrdering ? "جاري تسجيل الطلب..." : "تسجيل وفتح واتساب"}
-            </button>
+            </Button>
             <p className="mt-2 text-center text-[11px] font-bold text-muted-foreground">
               بياناتك تستخدم لتأكيد الطلب والتوصيل فقط.
             </p>
@@ -918,7 +925,7 @@ function MiniFeature({ title, value }: { title: string; value: string }) {
 function InfoBox({ title, content }: { title: string; content: string }) {
   return (
     <div className="rounded-2xl border border-primary/10 bg-[linear-gradient(180deg,#fffdf8,#ffffff)] p-4 shadow-sm">
-      <h2 className="mb-2 text-sm font-black text-[#0b3b26]">{title}</h2>
+      <h2 className="mb-2 text-sm font-black text-emerald-ink">{title}</h2>
       <p className="text-xs leading-relaxed text-muted-foreground">{content}</p>
     </div>
   );

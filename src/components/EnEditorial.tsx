@@ -26,15 +26,12 @@ export function EnEditorial({
       id={id}
       dir="ltr"
       lang="en"
-      className="mt-10 rounded-[2rem] border border-[#e8c473]/70 bg-[linear-gradient(160deg,#ffffff,#fffaef_62%,#f7f2e2)] p-6 text-left shadow-[0_18px_40px_-34px_rgba(11,59,38,0.45)] md:p-9"
+      className="mt-10 rounded-[2rem] border border-gold-soft/70 bg-[linear-gradient(160deg,#ffffff,#fffaef_62%,#f7f2e2)] p-6 text-left shadow-[0_18px_40px_-34px_rgba(11,59,38,0.45)] md:p-9"
     >
-      <h2 className="text-start text-2xl font-black leading-tight text-[#0b3b26] md:text-[1.7rem]">
+      <h2 className="text-start text-2xl font-black leading-tight text-emerald-ink md:text-[1.7rem]">
         {title}
       </h2>
-      <span
-        aria-hidden
-        className="mt-2 mb-6 block h-[3px] w-14 rounded-full bg-[linear-gradient(90deg,#e3ac21,#0b6b3a)]"
-      />
+      <span aria-hidden className="mt-2 mb-6 block h-[3px] w-14 rounded-full bg-cta-duo" />
 
       <div className={columns === 2 ? "grid gap-5 md:grid-cols-2" : "space-y-4"}>
         {sections.map((section, index) => (
@@ -44,10 +41,10 @@ export function EnEditorial({
           >
             {section.title ? (
               <div className="mb-2.5 flex items-start gap-2.5">
-                <span className="mt-px inline-flex h-6 min-w-6 items-center justify-center rounded-lg border border-[#e8c473] bg-[#fffaef] px-1.5 text-[11px] font-black text-[#8f6508]">
+                <span className="mt-px inline-flex h-6 min-w-6 items-center justify-center rounded-lg border border-gold-soft bg-ivory-cream px-1.5 text-[11px] font-black text-gold-ink">
                   {String(index + 1).padStart(2, "0")}
                 </span>
-                <h3 className="m-0 text-start text-[15.5px] font-black leading-snug text-[#0b3b26]">
+                <h3 className="m-0 text-start text-[15.5px] font-black leading-snug text-emerald-ink">
                   {section.title}
                 </h3>
               </div>
@@ -69,7 +66,7 @@ export function EnEditorial({
                     key={bullet}
                     className="flex items-start gap-2 text-start text-[13px] leading-6 text-[#3c4a44]"
                   >
-                    <Check className="mt-1 h-3.5 w-3.5 shrink-0 text-[#0b6b3a]" aria-hidden />
+                    <Check className="mt-1 h-3.5 w-3.5 shrink-0 text-emerald-deep" aria-hidden />
                     <span>{bullet}</span>
                   </li>
                 ))}

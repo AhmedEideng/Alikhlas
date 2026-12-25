@@ -36,7 +36,7 @@ export function ProductHeader({
   return (
     <header
       data-product-header
-      className="relative mb-5 overflow-hidden rounded-[1.6rem] bg-[linear-gradient(115deg,#032a17_0%,#064e2b_52%,#0b6b3a_100%)] text-white shadow-[0_28px_70px_-42px_rgba(3,42,23,0.95)] ring-1 ring-[#e3ac21]/25 md:mb-6 md:rounded-[2rem]"
+      className="relative mb-5 overflow-hidden rounded-[1.6rem] bg-[linear-gradient(115deg,#032a17_0%,#064e2b_52%,#0b6b3a_100%)] text-white shadow-[0_28px_70px_-42px_rgba(3,42,23,0.95)] ring-1 ring-gold/25 md:mb-6 md:rounded-[2rem]"
     >
       {/* نصّال ذهبي علوي — التوقيع البصري للهوية */}
       <span
@@ -64,15 +64,15 @@ export function ProductHeader({
             white/80 (≈5.2:1) مع بقاء التمييز البصري بين مسار التنقل والعنوان. */}
           <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] font-bold text-white/80 sm:text-xs">
             <li>
-              <Link to="/" className="transition-colors hover:text-[#ffd977]">
+              <Link to="/" className="transition-colors hover:text-gold-bright">
                 الرئيسية
               </Link>
             </li>
-            <li aria-hidden="true" className="text-[#d4a017]/70">
+            <li aria-hidden="true" className="text-gold-deep/70">
               <ChevronLeft className="size-3.5" />
             </li>
             <li>
-              <Link to={categoryHref} className="transition-colors hover:text-[#ffd977]">
+              <Link to={categoryHref} className="transition-colors hover:text-gold-bright">
                 {categoryName}
               </Link>
             </li>
@@ -91,7 +91,7 @@ export function ProductHeader({
                 className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-black ${
                   inStock
                     ? "bg-emerald-400/15 text-emerald-200 ring-1 ring-emerald-300/30"
-                    : "bg-[#e3ac21]/15 text-[#ffd977] ring-1 ring-[#e3ac21]/35"
+                    : "bg-gold/15 text-gold-bright ring-1 ring-gold/35"
                 }`}
               >
                 {inStock ? <Check className="size-3" /> : null}
@@ -114,13 +114,13 @@ export function ProductHeader({
 
             <ul className="mt-4 flex flex-wrap items-center gap-2 text-[11px] font-bold text-white/75">
               <li className="inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-white/[0.06] px-3 py-1.5">
-                <Truck className="size-3.5 text-[#ffd977]" /> شحن سري لكل المحافظات
+                <Truck className="size-3.5 text-gold-bright" /> شحن سري لكل المحافظات
               </li>
               <li className="inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-white/[0.06] px-3 py-1.5">
-                <ShieldCheck className="size-3.5 text-[#ffd977]" /> إرشادات استخدام واضحة
+                <ShieldCheck className="size-3.5 text-gold-bright" /> إرشادات استخدام واضحة
               </li>
               <li className="hidden items-center gap-1.5 rounded-full border border-white/12 bg-white/[0.06] px-3 py-1.5 sm:inline-flex">
-                <CreditCard className="size-3.5 text-[#ffd977]" /> الدفع عند الاستلام
+                <CreditCard className="size-3.5 text-gold-bright" /> الدفع عند الاستلام
               </li>
               {reviewsLabel ? (
                 <li className="inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-white/[0.06] px-3 py-1.5">
@@ -131,11 +131,11 @@ export function ProductHeader({
           </div>
 
           {/* لوحة السعر — ذهبية على زمردي، أول ما تقع عليه العين */}
-          <div className="w-full shrink-0 rounded-2xl border border-[#e3ac21]/45 bg-[#04220f]/55 px-4 py-3 text-center backdrop-blur-sm md:w-auto md:min-w-[13rem] md:px-6 md:py-4">
+          <div className="w-full shrink-0 rounded-2xl border border-gold/45 bg-pine-950/55 px-4 py-3 text-center backdrop-blur-sm md:w-auto md:min-w-[13rem] md:px-6 md:py-4">
             <span className="block text-[10px] font-black tracking-[0.28em] text-[#e9c46a]/85">
               السعر
             </span>
-            <span className="mt-0.5 block text-3xl font-black tabular-nums tracking-tight text-[#ffd977] md:text-4xl">
+            <span className="mt-0.5 block text-3xl font-black tabular-nums tracking-tight text-gold-bright md:text-4xl">
               {formatPrice(price)}
             </span>
             <span className="mt-1 block text-[10px] font-bold text-white/55">
@@ -170,7 +170,7 @@ export function CatalogBand({
   return (
     <section
       data-page-hero
-      className="relative mb-5 overflow-hidden rounded-[1.6rem] bg-[linear-gradient(115deg,#032a17_0%,#064e2b_52%,#0b6b3a_100%)] text-white shadow-[0_26px_64px_-40px_rgba(3,42,23,0.9)] ring-1 ring-[#e3ac21]/25 md:mb-6 md:rounded-[2rem]"
+      className="relative mb-5 overflow-hidden rounded-[1.6rem] bg-[linear-gradient(115deg,#032a17_0%,#064e2b_52%,#0b6b3a_100%)] text-white shadow-[0_26px_64px_-40px_rgba(3,42,23,0.9)] ring-1 ring-gold/25 md:mb-6 md:rounded-[2rem]"
     >
       <span
         aria-hidden="true"
@@ -187,8 +187,8 @@ export function CatalogBand({
 
       <div className="relative z-10 px-5 py-6 sm:px-8 md:px-10 md:py-8">
         <div className="flex flex-col items-center text-center">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#e3ac21]/45 bg-[#e3ac21]/12 px-3.5 py-1 text-[11px] font-black tracking-wide text-[#ffd977]">
-            <span aria-hidden="true" className="size-1.5 rounded-full bg-[#ffd977]" />
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-gold/45 bg-gold/12 px-3.5 py-1 text-[11px] font-black tracking-wide text-gold-bright">
+            <span aria-hidden="true" className="size-1.5 rounded-full bg-gold-bright" />
             {eyebrow}
           </span>
           <h1 className="mt-3 text-[1.5rem] font-black leading-[1.3] tracking-tight sm:text-3xl md:text-[2.15rem]">
@@ -204,7 +204,7 @@ export function CatalogBand({
             </p>
           ) : null}
           {promise ? (
-            <p className="mx-auto mt-3 max-w-xl text-[11.5px] font-black leading-6 text-[#ffd977]/90 sm:text-[13px]">
+            <p className="mx-auto mt-3 max-w-xl text-[11.5px] font-black leading-6 text-gold-bright/90 sm:text-[13px]">
               {promise}
             </p>
           ) : null}

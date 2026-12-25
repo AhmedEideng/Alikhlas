@@ -26,9 +26,9 @@ function ReviewBoardPage() {
       <TrustPageView page={page} whatsAppCta="لدي ملاحظة على محتوى صفحة في الموقع" wide />
 
       <section className="container mx-auto mb-10 max-w-5xl px-4">
-        <div className="rounded-2xl border border-[#e3ac21]/35 bg-[linear-gradient(135deg,#fffaef,#ffffff)] p-5">
+        <div className="rounded-2xl border border-gold/35 bg-[linear-gradient(135deg,#fffaef,#ffffff)] p-5">
           <p className="flex items-start gap-2 text-sm leading-7 text-foreground/85">
-            <Info className="mt-1 h-4 w-4 shrink-0 text-[#8f6508]" />
+            <Info className="mt-1 h-4 w-4 shrink-0 text-gold-ink" />
             هذه الصفحة تخص المحتوى التحريري فقط. أي سؤال عن حالة صحية شخصية مكانه الطبيب المختص،
             وليس محادثة المتجر.
           </p>

@@ -60,14 +60,14 @@ export function EnCategoryPage({ page, items }: { page: EnCategoryCopy; items: P
       <p className="mb-6">
         <Link
           to={page.arPath}
-          className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-white px-4 py-2 text-[12.5px] font-black text-primary transition-colors hover:border-[#e3ac21]/60 hover:bg-[#fffaef]"
+          className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-white px-4 py-2 text-[12.5px] font-black text-primary transition-colors hover:border-gold/60 hover:bg-ivory-cream"
         >
           <Languages className="h-3.5 w-3.5" aria-hidden />
           View this page in Arabic: عرض هذه الصفحة بالعربية
         </Link>
       </p>
 
-      <h2 className="mb-1 text-2xl font-extrabold text-[#0b3b26]">{page.listLabel}</h2>
+      <h2 className="mb-1 text-2xl font-extrabold text-emerald-ink">{page.listLabel}</h2>
       <p className="mb-4 text-[13px] text-[#3c4a44]">
         {items.length} products · prices in Egyptian pounds · open a product page for ingredients,
         usage and warnings.
@@ -81,11 +81,11 @@ export function EnCategoryPage({ page, items }: { page: EnCategoryCopy; items: P
             <Link
               to="/products/$slug"
               params={{ slug: p.slug }}
-              className="text-[13.5px] font-semibold leading-6 text-[#0b3b26] transition-colors hover:text-primary hover:underline"
+              className="text-[13.5px] font-semibold leading-6 text-emerald-ink transition-colors hover:text-primary hover:underline"
             >
               {p.nameEn}
             </Link>
-            <span className="shrink-0 text-[12.5px] font-black text-[#8f6508]">EGP {p.price}</span>
+            <span className="shrink-0 text-[12.5px] font-black text-gold-ink">EGP {p.price}</span>
           </li>
         ))}
       </ul>

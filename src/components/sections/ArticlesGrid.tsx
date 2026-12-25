@@ -34,7 +34,7 @@ export function ArticlesGrid() {
               key={article.slug}
               to="/education/$slug"
               params={{ slug: article.slug }}
-              className="group flex flex-col overflow-hidden rounded-2xl border border-[#e8c473]/70 bg-white shadow-sm transition-all hover:-translate-y-0.5 hover:border-[#e3ac21]/50 hover:shadow-md"
+              className="group flex flex-col overflow-hidden rounded-2xl border border-gold-soft/70 bg-white shadow-sm transition-all hover:-translate-y-0.5 hover:border-gold/50 hover:shadow-md"
             >
               {article.image ? (
                 <div className="relative h-44 w-full shrink-0 overflow-hidden bg-muted">
@@ -54,11 +54,11 @@ export function ArticlesGrid() {
                   </div>
                 </div>
               ) : (
-                <div className="flex items-center justify-center gap-2 border-b border-[#e8c473]/70 bg-[linear-gradient(105deg,#fffaef,#fffdf8)] px-4 py-2.5">
-                  <span className="text-[10.5px] font-black tracking-wide text-[#8f6508]">
+                <div className="flex items-center justify-center gap-2 border-b border-gold-soft/70 bg-[linear-gradient(105deg,#fffaef,#fffdf8)] px-4 py-2.5">
+                  <span className="text-[10.5px] font-black tracking-wide text-gold-ink">
                     {article.category}
                   </span>
-                  <BookOpen className="h-3.5 w-3.5 text-[#0b6b3a]/70" aria-hidden />
+                  <BookOpen className="h-3.5 w-3.5 text-emerald-deep/70" aria-hidden />
                 </div>
               )}
 

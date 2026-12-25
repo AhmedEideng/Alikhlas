@@ -45,7 +45,7 @@ export function FeaturedProducts() {
         <div className="mt-6 flex justify-center">
           <Link
             to="/products/men"
-            className="inline-flex items-center gap-1 rounded-full border border-primary/15 bg-white px-4 py-2 text-xs font-black text-primary shadow-sm transition-colors hover:border-[#e3ac21]/45 hover:text-[#8f6508] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+            className="inline-flex items-center gap-1 rounded-full border border-primary/15 bg-white px-4 py-2 text-xs font-black text-primary shadow-sm transition-colors hover:border-gold/45 hover:text-gold-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
           >
             كل المنتجات
             <span aria-hidden="true">←</span>

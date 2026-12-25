@@ -92,7 +92,7 @@ export function FloatingActions() {
                   rel="noreferrer"
                   onClick={markOpened}
                   aria-label={`واتساب: ${request.label}`}
-                  className="inline-flex min-h-[30px] items-center rounded-full border border-[#d9bd7c] bg-[#fdf3d8] px-2.5 text-[11px] font-extrabold text-[#0b3320] transition-colors hover:bg-[#f6e6b8]"
+                  className="inline-flex min-h-[30px] items-center rounded-full border border-[#d9bd7c] bg-[#fdf3d8] px-2.5 text-[11px] font-extrabold text-[#0b3320] transition-colors hover:bg-gold-pale"
                 >
                   {request.label}
                 </a>

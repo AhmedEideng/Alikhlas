@@ -17,13 +17,15 @@ import type { ComponentPropsWithoutRef, ReactNode } from "react";
  */
 
 const BASE =
-  "inline-flex items-center justify-center transition-transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2";
+  "inline-flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2";
 
 const VARIANTS = {
   primary: "bg-primary text-primary-foreground",
   gold: "bg-cta-gold text-pine-950",
   duo: "bg-cta-duo text-white",
   outline: "border border-primary/30 bg-white/60 text-primary hover:border-primary/60",
+  brand: "bg-gradient-brand text-primary-foreground",
+  bare: "",
 } as const;
 
 const SIZES = {
@@ -36,6 +38,7 @@ const SIZES = {
 const SHAPES = {
   pill: "rounded-full",
   card: "rounded-2xl",
+  none: "",
 } as const;
 
 type ButtonBaseProps = {

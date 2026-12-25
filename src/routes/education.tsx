@@ -49,16 +49,16 @@ function ArticleCard({ a, priority = false }: { a: ArticleMeta; priority?: boole
           />
         </div>
       ) : (
-        <div className="flex items-center justify-between border-b border-[#e8c473]/70 bg-[linear-gradient(105deg,#fffaef,#fffdf8)] px-5 py-3">
-          <span className="text-[11px] font-black tracking-wide text-[#8f6508]">{a.category}</span>
-          <BookOpen className="h-4 w-4 text-[#0b6b3a]/70" aria-hidden />
+        <div className="flex items-center justify-between border-b border-gold-soft/70 bg-[linear-gradient(105deg,#fffaef,#fffdf8)] px-5 py-3">
+          <span className="text-[11px] font-black tracking-wide text-gold-ink">{a.category}</span>
+          <BookOpen className="h-4 w-4 text-emerald-deep/70" aria-hidden />
         </div>
       )}
       <div className="flex flex-1 flex-col p-5">
         {a.image && !isError ? (
           <span className="mb-2 text-xs font-bold text-primary">{a.category}</span>
         ) : null}
-        <h2 className="mb-2 text-[17px] font-black leading-snug text-[#0b3b26] transition-colors group-hover:text-[#8f6508]">
+        <h2 className="mb-2 text-[17px] font-black leading-snug text-emerald-ink transition-colors group-hover:text-gold-ink">
           {a.title}
         </h2>
         <span
@@ -92,10 +92,10 @@ function EducationIndex() {
       {/* (2026-11-16) مقدمة المكتبة من مصدرها الواحد `@/data/education-hub`
           — نفس النص الذي يراه الزاحف في HTML الثابت، بدل بطاقة «قيد الإعداد»
           التي كانت تناقض المقالات المنشورة تحتها. */}
-      <article className="mx-auto mb-8 max-w-3xl rounded-[1.75rem] border border-[#e8c473]/70 bg-[linear-gradient(135deg,#fffaef,#ffffff_60%,#f7f2e2)] px-6 py-7 md:px-9 md:py-9">
+      <article className="mx-auto mb-8 max-w-3xl rounded-[1.75rem] border border-gold-soft/70 bg-[linear-gradient(135deg,#fffaef,#ffffff_60%,#f7f2e2)] px-6 py-7 md:px-9 md:py-9">
         {intro.map((section) => (
           <section key={section.heading}>
-            <h2 className="mb-3 mt-6 text-xl font-black text-[#0b3b26] first:mt-0 md:text-2xl">
+            <h2 className="mb-3 mt-6 text-xl font-black text-emerald-ink first:mt-0 md:text-2xl">
               {section.heading}
             </h2>
             {section.paragraphs?.map((paragraph) => (
@@ -118,8 +118,8 @@ function EducationIndex() {
       </article>
 
       {articles.length === 0 ? (
-        <div className="mx-auto max-w-2xl rounded-[2rem] border border-[#e8c473] bg-[linear-gradient(135deg,#fffaef,#ffffff_55%,#f7f2e2)] p-8 text-center shadow-[0_18px_40px_-34px_rgba(11,59,38,0.55)] md:p-12">
-          <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl border border-[#e8c473] bg-white text-primary">
+        <div className="mx-auto max-w-2xl rounded-[2rem] border border-gold-soft bg-[linear-gradient(135deg,#fffaef,#ffffff_55%,#f7f2e2)] p-8 text-center shadow-[0_18px_40px_-34px_rgba(11,59,38,0.55)] md:p-12">
+          <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl border border-gold-soft bg-white text-primary">
             <BookOpen className="h-8 w-8" />
           </div>
           <h2 className="text-xl font-black md:text-2xl">مكتبة المقالات قيد الإعداد</h2>
@@ -136,7 +136,7 @@ function EducationIndex() {
             </Link>
             <Link
               to="/products/women"
-              className="inline-flex items-center gap-2 rounded-full border border-primary/25 bg-white px-6 py-3 text-sm font-black text-primary transition hover:border-[#e3ac21]/60"
+              className="inline-flex items-center gap-2 rounded-full border border-primary/25 bg-white px-6 py-3 text-sm font-black text-primary transition hover:border-gold/60"
             >
               تصفح منتجات النساء
             </Link>

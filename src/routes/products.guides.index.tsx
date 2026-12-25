@@ -82,8 +82,8 @@ function GuidesHub() {
         <span className="font-bold text-foreground">دليل الاختيار</span>
       </nav>
 
-      <section className="mb-8 rounded-[1.5rem] border border-[#e8c473]/70 bg-[linear-gradient(135deg,#fffaef,#ffffff_60%,#f7f2e2)] px-5 py-6 md:px-8">
-        <h2 className="mb-3 text-xl font-black text-[#0b3b26] md:text-2xl">
+      <section className="mb-8 rounded-[1.5rem] border border-gold-soft/70 bg-[linear-gradient(135deg,#fffaef,#ffffff_60%,#f7f2e2)] px-5 py-6 md:px-8">
+        <h2 className="mb-3 text-xl font-black text-emerald-ink md:text-2xl">
           لماذا نكتب أدلة قبل أن نبيع؟
         </h2>
         <p className="mb-3 text-sm leading-8 text-foreground/90 md:text-base">
@@ -124,7 +124,7 @@ function GuidesHub() {
             <span className="mb-2 inline-flex w-fit items-center gap-1.5 rounded-full bg-primary/10 px-3 py-1 text-[11px] font-black text-primary">
               {guide.primaryKeyword}
             </span>
-            <h3 className="mb-2 text-base font-black leading-7 text-[#0b3b26]">{guide.title}</h3>
+            <h3 className="mb-2 text-base font-black leading-7 text-emerald-ink">{guide.title}</h3>
             <p className="text-[13px] leading-7 text-muted-foreground">{guide.description}</p>
             {/* (2026-11-19) الزر يلتصق بأسفل البطاقة بـ mt-auto بدل تمديد الفقرة
                 بـ flex-1، فتختفي المسافة البيضاء داخل بطاقات الصف. */}

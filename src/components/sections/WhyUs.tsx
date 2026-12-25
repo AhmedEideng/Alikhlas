@@ -36,16 +36,16 @@ export function WhyUs() {
       <div className="container mx-auto px-4">
         {/* (2026-11-16) شريط واحد رفيع بفواصل ذهبية بدل ٤ كروت بيضاء متطابقة:
             الثقة تُقرأ كسطر واحد، وهي أقرب لهوية «شركة» لا «قالب متجر». */}
-        <div className="overflow-hidden rounded-2xl border border-[#e8c473] bg-[linear-gradient(105deg,#fffdf8,#fffaef_55%,#fff7e2)]">
-          <ul className="grid grid-cols-1 divide-y divide-[#e8c473]/70 sm:grid-cols-2 sm:divide-y-0 md:grid-cols-4 md:divide-x md:divide-x-reverse">
+        <div className="overflow-hidden rounded-2xl border border-gold-soft bg-[linear-gradient(105deg,#fffdf8,#fffaef_55%,#fff7e2)]">
+          <ul className="grid grid-cols-1 divide-y divide-gold-soft/70 sm:grid-cols-2 sm:divide-y-0 md:grid-cols-4 md:divide-x md:divide-x-reverse">
             {features.map((f) => (
               <li
                 key={f.title}
                 className="flex items-center justify-center gap-2.5 px-4 py-3 text-center sm:px-5 sm:py-4"
               >
-                <f.icon className="h-5 w-5 shrink-0 text-[#e9b62c]" aria-hidden strokeWidth={1.9} />
+                <f.icon className="h-5 w-5 shrink-0 text-gold-glow" aria-hidden strokeWidth={1.9} />
                 <div className="min-w-0 text-center">
-                  <div className="text-[12.5px] font-black leading-tight text-[#0b3b26]">
+                  <div className="text-[12.5px] font-black leading-tight text-emerald-ink">
                     {f.title}
                   </div>
                   <div className="mt-0.5 text-[11px] leading-snug text-[#6d6250]">{f.desc}</div>
@@ -70,7 +70,7 @@ export function WhyUs() {
             href={waLink("أريد الاستفسار")}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-full border border-primary/25 px-6 py-2.5 text-sm font-black text-primary transition hover:border-[#e3ac21]/60 hover:text-[#8f6508]"
+            className="inline-flex items-center gap-2 rounded-full border border-primary/25 px-6 py-2.5 text-sm font-black text-primary transition hover:border-gold/60 hover:text-gold-ink"
           >
             <svg className="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
               <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" />

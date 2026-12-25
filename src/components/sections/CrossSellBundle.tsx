@@ -8,6 +8,7 @@ import { toast } from "sonner";
 import { thumbUrl, assetUrl } from "@/lib/cache";
 import { BUNDLE_DISCOUNT_RATE, BUNDLE_DISCOUNT_PERCENT } from "@/lib/site-config";
 import { productPageCopy } from "@/data/product-page-copy";
+import { Button } from "@/components/ui/Button";
 
 export function CrossSellBundle({
   mainProduct,
@@ -64,7 +65,7 @@ export function CrossSellBundle({
   };
 
   return (
-    <div className="mt-8 mb-10 overflow-hidden rounded-[2rem] border border-[#e8c473] bg-[linear-gradient(180deg,#fffaef,#ffffff)] shadow-lg">
+    <div className="mt-8 mb-10 overflow-hidden rounded-[2rem] border border-gold-soft bg-[linear-gradient(180deg,#fffaef,#ffffff)] shadow-lg">
       <div className="bg-primary/5 px-5 py-4 border-b border-primary/10 flex items-center gap-3">
         <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary/10 text-primary">
           <PackagePlus className="h-5 w-5" />
@@ -137,13 +138,12 @@ export function CrossSellBundle({
             </div>
           </div>
 
-          <button
+          <Button
+            variant="bare"
+            size="none"
+            className={`relative gap-2 px-8 py-3.5 text-sm font-black text-white shadow-lg transition-all active:scale-95 w-full sm:w-auto ${alreadyAdded ? "bg-emerald-500 hover:bg-emerald-600" : "bg-gradient-brand hover:scale-[1.02]"}`}
             onClick={handleAddBundle}
             disabled={isAdding}
-            className={`
-              relative inline-flex items-center justify-center gap-2 rounded-full px-8 py-3.5 text-sm font-black text-white shadow-lg transition-all active:scale-95 w-full sm:w-auto
-              ${alreadyAdded ? "bg-emerald-500 hover:bg-emerald-600" : "bg-gradient-brand hover:scale-[1.02]"}
-            `}
           >
             {isAdding ? (
               <div className="h-5 w-5 animate-spin rounded-full border-2 border-white border-t-transparent" />
@@ -158,7 +158,7 @@ export function CrossSellBundle({
                 أضف الباقة للسلة
               </>
             )}
-          </button>
+          </Button>
         </div>
       </div>
     </div>

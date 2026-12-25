@@ -86,14 +86,14 @@ export function ShopByConcern() {
             <li
               key={concern.label}
               data-concern-label={concern.label}
-              className="group flex flex-col rounded-3xl bg-white p-3 sm:p-3.5 ring-1 ring-[#e8c473] shadow-[0_14px_30px_-24px_rgba(6,78,43,0.45)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_22px_40px_-26px_rgba(6,78,43,0.5)] hover:ring-[#e3ac21] sm:p-4"
+              className="group flex flex-col rounded-3xl bg-white p-3 sm:p-3.5 ring-1 ring-gold-soft shadow-[0_14px_30px_-24px_rgba(6,78,43,0.45)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_22px_40px_-26px_rgba(6,78,43,0.5)] hover:ring-gold sm:p-4"
             >
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">
-                  <h3 className="flex items-center gap-2 text-[16.5px] font-black leading-tight text-[#0b3b26] sm:text-[17.5px]">
+                  <h3 className="flex items-center gap-2 text-[16.5px] font-black leading-tight text-emerald-ink sm:text-[17.5px]">
                     <span
                       aria-hidden="true"
-                      className="inline-flex size-8 shrink-0 items-center justify-center rounded-xl bg-[#fff7e4] ring-1 ring-[#f0d59a]"
+                      className="inline-flex size-8 shrink-0 items-center justify-center rounded-xl bg-ivory-100 ring-1 ring-[#f0d59a]"
                     >
                       <concern.icon className="h-[17px] w-[17px] text-[#0c7a42]" strokeWidth={2} />
                     </span>
@@ -112,7 +112,7 @@ export function ShopByConcern() {
                     <Link
                       to="/products/$slug"
                       params={{ slug: prod.slug }}
-                      className="block overflow-hidden rounded-xl bg-white ring-1 ring-[#e8c473] transition-all duration-300 hover:-translate-y-0.5 hover:ring-[#e3ac21] hover:shadow-[0_12px_22px_-16px_rgba(6,78,43,0.6)]"
+                      className="block overflow-hidden rounded-xl bg-white ring-1 ring-gold-soft transition-all duration-300 hover:-translate-y-0.5 hover:ring-gold hover:shadow-[0_12px_22px_-16px_rgba(6,78,43,0.6)]"
                       aria-label={`عرض تفاصيل ${prod.name}`}
                       title={prod.name}
                     >
@@ -141,7 +141,7 @@ export function ShopByConcern() {
               <div className="mt-auto flex items-center justify-between border-t border-[#f0e2bd] pt-2.5">
                 <Link
                   to={concern.link}
-                  className="inline-flex items-center gap-1.5 text-[12.5px] font-black text-[#0c7a42] transition-colors hover:text-[#8f6508]"
+                  className="inline-flex items-center gap-1.5 text-[12.5px] font-black text-[#0c7a42] transition-colors hover:text-gold-ink"
                 >
                   كل منتجات {concern.label}
                   <ArrowLeft

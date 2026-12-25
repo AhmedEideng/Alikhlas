@@ -29,6 +29,8 @@
   --color-pine-950: var(--pine-950);
   --color-pine-900: var(--pine-900);
   --color-emerald-deep: var(--emerald-deep);
+  --color-emerald-ink: var(--emerald-ink);
+  --color-ivory-cream: var(--ivory-cream);
   --color-ivory-50: var(--ivory-50);
   --color-ivory-100: var(--ivory-100);
   --color-ivory-200: var(--ivory-200);
@@ -92,6 +94,8 @@
   --pine-950: #04220f;
   --pine-900: #062b1a;
   --emerald-deep: #0b6b3a;
+  --emerald-ink: #0b3b26;
+  --ivory-cream: #fffaef;
   --ivory-50: #fffdf8;
   --ivory-100: #fff7e2;
   --ivory-200: #efe4c0;
@@ -216,6 +220,9 @@
   }
   .bg-cta-duo {
     background-image: linear-gradient(90deg, var(--gold), var(--emerald-deep));
+  }
+  .bg-cta-deep {
+    background-image: linear-gradient(135deg, #0d7a43, #08522c);
   }
   .hairline-gold-nav {
     background-image: linear-gradient(

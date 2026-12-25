@@ -86,7 +86,7 @@ function SearchResultsPage() {
         />
         <div className="relative z-10 flex flex-wrap items-end justify-between gap-3">
           <div>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#e3ac21]/45 bg-[#e3ac21]/12 px-3 py-1 text-[10.5px] font-black text-[#ffd977]">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-gold/45 bg-gold/12 px-3 py-1 text-[10.5px] font-black text-gold-bright">
               <Search className="size-3.5" aria-hidden />
               {query ? `${items.length} من ${total} منتج` : "كل المنتجات"}
             </span>
@@ -102,7 +102,7 @@ function SearchResultsPage() {
           {query ? (
             <Link
               to="/search"
-              className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/[0.08] px-4 py-2 text-[11.5px] font-black text-white transition-colors hover:border-[#e3ac21]/60 hover:text-[#ffd977]"
+              className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/[0.08] px-4 py-2 text-[11.5px] font-black text-white transition-colors hover:border-gold/60 hover:text-gold-bright"
             >
               مسح البحث
             </Link>

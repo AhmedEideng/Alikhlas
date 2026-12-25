@@ -13,6 +13,7 @@ import {
   trackAddToWishlist,
   trackRemoveFromWishlist,
 } from "@/lib/analytics";
+import { Button } from "@/components/ui/Button";
 
 /**
  *
@@ -89,7 +90,7 @@ export function ProductCard({
       >
         <div className="relative transition-transform duration-500 ease-out group-hover:scale-[1.03]">
           {product.stock <= 5 && product.stock > 0 && (
-            <span className="absolute bottom-2.5 left-2.5 z-20 rounded-full bg-white/95 px-2.5 py-1 text-[9px] font-black text-[#8f6508] ring-1 ring-[#f0d59a] backdrop-blur">
+            <span className="absolute bottom-2.5 left-2.5 z-20 rounded-full bg-white/95 px-2.5 py-1 text-[9px] font-black text-gold-ink ring-1 ring-[#f0d59a] backdrop-blur">
               باقي {product.stock}
             </span>
           )}
@@ -117,7 +118,7 @@ export function ProductCard({
         {/* صف الهوية: شارة الاستخدام + المفضلة — خارج الصورة عشان شريط الهوية
             المطبوع جواها (اللوجو + شريحة التصنيف) يفضل واضح. */}
         <div className="mb-2 flex items-center justify-between gap-2">
-          <span className="inline-flex min-w-0 items-center gap-1.5 rounded-full bg-[#fff7e4] px-2 py-1 text-[10px] font-black text-[#8f6508] ring-1 ring-[#f0d59a]">
+          <span className="inline-flex min-w-0 items-center gap-1.5 rounded-full bg-ivory-100 px-2 py-1 text-[10px] font-black text-gold-ink ring-1 ring-[#f0d59a]">
             <span
               aria-hidden="true"
               className={`size-1.5 shrink-0 rounded-full ${useBadge.className.split(" ")[0] ?? "bg-primary"}`}
@@ -155,8 +156,8 @@ export function ProductCard({
             }}
             className={`group/heart inline-flex size-8 shrink-0 items-center justify-center rounded-full transition-all duration-300 ease-out hover:scale-110 active:scale-90 ${
               wishlisted
-                ? "bg-[linear-gradient(135deg,#f0c23a,#e9b62c)] text-[#04220f] shadow-sm shadow-[#e3ac21]/30 ring-1 ring-[#f6e6b8]"
-                : "bg-white text-foreground/30 ring-1 ring-[#e8cd8a] hover:text-[#e9b62c] hover:ring-[#e3ac21]/60"
+                ? "bg-[linear-gradient(135deg,#f0c23a,#e9b62c)] text-pine-950 shadow-sm shadow-gold/30 ring-1 ring-gold-pale"
+                : "bg-white text-foreground/30 ring-1 ring-[#e8cd8a] hover:text-gold-glow hover:ring-gold/60"
             }`}
             aria-label={wishlisted ? "إزالة من المفضلة" : "إضافة للمفضلة"}
             aria-pressed={wishlisted}
@@ -171,7 +172,7 @@ export function ProductCard({
         <Link
           to="/products/$slug"
           params={{ slug: product.slug }}
-          className="line-clamp-2 min-h-[2.6em] text-center text-[13px] font-extrabold leading-[1.45] text-[#0e2a1d] transition-colors duration-300 group-hover:text-[#0b6b3a] sm:text-sm"
+          className="line-clamp-2 min-h-[2.6em] text-center text-[13px] font-extrabold leading-[1.45] text-[#0e2a1d] transition-colors duration-300 group-hover:text-emerald-deep sm:text-sm"
           onClick={trackSelect}
         >
           {product.name}
@@ -179,8 +180,8 @@ export function ProductCard({
 
         {product.rating && product.reviews ? (
           <div className="mt-1.5 flex items-center gap-1 text-[11px]">
-            <div className="flex items-center rounded-full bg-[#fff7e4] px-2 py-0.5 font-black text-[#8f6508] ring-1 ring-[#f0d59a]">
-              <Star className="mr-1 h-3 w-3 fill-[#e3ac21] text-[#d4a017]" /> {product.rating}
+            <div className="flex items-center rounded-full bg-ivory-100 px-2 py-0.5 font-black text-gold-ink ring-1 ring-[#f0d59a]">
+              <Star className="mr-1 h-3 w-3 fill-gold text-gold-deep" /> {product.rating}
             </div>
             <span className="font-medium text-muted-foreground">
               ({product.reviews} تقييم سابق)
@@ -198,31 +199,33 @@ export function ProductCard({
               محتواهم، فزر «أضف» كان يُقص من حافة البطاقة. بقى الصف عموديًا
               تحت sm (زر بعرض كامل) وأفقي من sm وما فوق. */}
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-            <span className="whitespace-nowrap text-[16px] font-black tabular-nums tracking-tight text-[#0b6b3a] sm:text-[17px] lg:text-lg">
+            <span className="whitespace-nowrap text-[16px] font-black tabular-nums tracking-tight text-emerald-deep sm:text-[17px] lg:text-lg">
               {formatPrice(product.price)}
             </span>
-            <button
+            <Button
+              variant="bare"
+              size="none"
+              className={`h-9 w-full shrink-0 gap-1.5 px-3 text-[11px] font-black transition-all duration-300 active:scale-95 sm:w-auto sm:px-3.5 ${
+                outOfStock
+                  ? "cursor-not-allowed bg-muted text-muted-foreground"
+                  : "bg-cta-deep text-white shadow-[0_8px_18px_-12px_rgba(6,78,43,0.9)] ring-1 ring-inset ring-gold/45 hover:shadow-[0_10px_22px_-12px_rgba(6,78,43,0.95)] hover:brightness-[1.07]"
+              }`}
               onClick={() => {
                 if (outOfStock) return;
                 trackCtaClick("add_to_cart", effectiveListName, { product_id: product.id });
                 add(product);
                 toast.success("تمت الإضافة للسلة", {
                   duration: 1500,
-                  icon: <ShoppingCart className="h-4 w-4 text-primary" />,
+                  icon: <ShoppingCart />,
                   className: "rounded-2xl font-bold",
                 });
               }}
               disabled={outOfStock}
-              className={`inline-flex h-9 w-full shrink-0 items-center justify-center gap-1.5 rounded-full px-3 text-[11px] font-black transition-all duration-300 active:scale-95 sm:w-auto sm:px-3.5 ${
-                outOfStock
-                  ? "cursor-not-allowed bg-muted text-muted-foreground"
-                  : "bg-[linear-gradient(135deg,#0d7a43,#08522c)] text-white shadow-[0_8px_18px_-12px_rgba(6,78,43,0.9)] ring-1 ring-inset ring-[#e3ac21]/45 hover:shadow-[0_10px_22px_-12px_rgba(6,78,43,0.95)] hover:brightness-[1.07]"
-              }`}
               aria-label={outOfStock ? "غير متاح حاليًا" : `أضف ${product.name} للسلة`}
             >
               <ShoppingCart className="size-4" />
               أضف
-            </button>
+            </Button>
           </div>
         </div>
       </div>

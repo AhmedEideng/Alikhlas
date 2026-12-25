@@ -70,21 +70,21 @@ export function ProductsTabs() {
                   onClick={() => setActiveTab(tab.key)}
                   className={`inline-flex flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-2.5 text-[12px] font-black transition-all duration-300 sm:flex-none sm:gap-2 sm:px-4 sm:text-[12.5px] ${
                     active
-                      ? "bg-white text-[#0b6b3a] shadow-[0_10px_20px_-14px_rgba(6,78,43,0.8)] ring-1 ring-[#e3ac21]/50"
-                      : "text-[#7a6a4c] hover:text-[#8f6508]"
+                      ? "bg-white text-emerald-deep shadow-[0_10px_20px_-14px_rgba(6,78,43,0.8)] ring-1 ring-gold/50"
+                      : "text-[#7a6a4c] hover:text-gold-ink"
                   }`}
                 >
                   <tab.icon
                     aria-hidden="true"
-                    className={`size-4 shrink-0 ${active ? "text-[#e9b62c]" : "text-[#b9a675]"}`}
+                    className={`size-4 shrink-0 ${active ? "text-gold-glow" : "text-[#b9a675]"}`}
                     strokeWidth={2}
                   />
                   {tab.label}
                   <span
                     className={`hidden rounded-full px-1.5 py-0.5 text-[10px] font-black tabular-nums sm:inline-block ${
                       active
-                        ? "bg-[#0b6b3a]/10 text-[#0b6b3a]"
-                        : "bg-white/80 text-[#8f6508] ring-1 ring-[#e8cd8a]"
+                        ? "bg-emerald-deep/10 text-emerald-deep"
+                        : "bg-white/80 text-gold-ink ring-1 ring-[#e8cd8a]"
                     }`}
                   >
                     {tab.count}
@@ -106,7 +106,7 @@ export function ProductsTabs() {
         <div className="mt-7 flex justify-center">
           <Link
             to={`/products/${activeTab}`}
-            className="inline-flex items-center gap-2 rounded-full bg-[linear-gradient(135deg,#0d7a43,#08522c)] px-7 py-3 text-[13px] font-black text-white shadow-[0_18px_34px_-24px_rgba(6,78,43,0.95)] ring-1 ring-inset ring-[#e3ac21]/45 transition-all duration-300 hover:brightness-[1.06] sm:text-sm"
+            className="inline-flex items-center gap-2 rounded-full bg-cta-deep px-7 py-3 text-[13px] font-black text-white shadow-[0_18px_34px_-24px_rgba(6,78,43,0.95)] ring-1 ring-inset ring-gold/45 transition-all duration-300 hover:brightness-[1.06] sm:text-sm"
           >
             عرض كل منتجات القسم
             <ArrowLeft aria-hidden="true" className="size-4" />

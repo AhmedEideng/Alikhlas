@@ -90,21 +90,23 @@ function PricesPage() {
       </nav>
 
       <section className="mb-7 grid grid-cols-2 gap-3 sm:grid-cols-3">
-        <div className="rounded-2xl border border-[#e8c473]/70 bg-[linear-gradient(135deg,#fffaef,#ffffff)] p-4">
-          <p className="text-xs font-bold text-[#8f6508]">عدد المنتجات في الجدول</p>
-          <p className="mt-1 text-2xl font-black tabular-nums text-[#0b3b26]">{priceRange.count}</p>
+        <div className="rounded-2xl border border-gold-soft/70 bg-[linear-gradient(135deg,#fffaef,#ffffff)] p-4">
+          <p className="text-xs font-bold text-gold-ink">عدد المنتجات في الجدول</p>
+          <p className="mt-1 text-2xl font-black tabular-nums text-emerald-ink">
+            {priceRange.count}
+          </p>
         </div>
-        <div className="rounded-2xl border border-[#e8c473]/70 bg-[linear-gradient(135deg,#fffaef,#ffffff)] p-4">
-          <p className="text-xs font-bold text-[#8f6508]">نطاق الأسعار</p>
-          <p className="mt-1 text-xl font-black tabular-nums text-[#0b3b26]">
+        <div className="rounded-2xl border border-gold-soft/70 bg-[linear-gradient(135deg,#fffaef,#ffffff)] p-4">
+          <p className="text-xs font-bold text-gold-ink">نطاق الأسعار</p>
+          <p className="mt-1 text-xl font-black tabular-nums text-emerald-ink">
             من <span className="whitespace-nowrap">{priceRange.minLabel}</span>
-            <span className="mx-1 text-sm font-bold text-[#8f6508]">إلى</span>{" "}
+            <span className="mx-1 text-sm font-bold text-gold-ink">إلى</span>{" "}
             <span className="whitespace-nowrap">{priceRange.maxLabel}</span>
           </p>
         </div>
-        <div className="col-span-2 rounded-2xl border border-[#e8c473]/70 bg-[linear-gradient(135deg,#fffaef,#ffffff)] p-4 sm:col-span-1">
-          <p className="text-xs font-bold text-[#8f6508]">الشحن المجاني</p>
-          <p className="mt-1 text-2xl font-black tabular-nums text-[#0b3b26]">
+        <div className="col-span-2 rounded-2xl border border-gold-soft/70 bg-[linear-gradient(135deg,#fffaef,#ffffff)] p-4 sm:col-span-1">
+          <p className="text-xs font-bold text-gold-ink">الشحن المجاني</p>
+          <p className="mt-1 text-2xl font-black tabular-nums text-emerald-ink">
             من {formatPrice(FREE_SHIPPING_THRESHOLD)}
           </p>
         </div>
@@ -113,7 +115,7 @@ function PricesPage() {
       {priceGroups.map((group) => (
         <section key={group.key} className="mb-8">
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-            <h2 className="text-xl font-black text-[#0b3b26] md:text-2xl">
+            <h2 className="text-xl font-black text-emerald-ink md:text-2xl">
               {group.label}
               <span className="ms-2 text-sm font-bold text-muted-foreground tabular-nums">
                 ({group.rows.length})
@@ -151,13 +153,13 @@ function PricesPage() {
                 {group.rows.map((row, index) => (
                   <tr
                     key={row.id}
-                    className={`border-t border-[#f2ead2] ${index % 2 === 1 ? "bg-[#fffdf8]" : ""}`}
+                    className={`border-t border-[#f2ead2] ${index % 2 === 1 ? "bg-ivory-50" : ""}`}
                   >
                     <td className="px-3 py-2.5">
                       <Link
                         to="/products/$slug"
                         params={{ slug: row.slug }}
-                        className="font-bold text-[#0b3b26] hover:text-primary hover:underline"
+                        className="font-bold text-emerald-ink hover:text-primary hover:underline"
                       >
                         {row.name}
                       </Link>
@@ -165,7 +167,7 @@ function PricesPage() {
                     <td className="hidden px-3 py-2.5 text-[12px] text-muted-foreground sm:table-cell">
                       {row.family}
                     </td>
-                    <td className="whitespace-nowrap px-3 py-2.5 font-black tabular-nums text-[#8f6508]">
+                    <td className="whitespace-nowrap px-3 py-2.5 font-black tabular-nums text-gold-ink">
                       {row.priceLabel}
                     </td>
                   </tr>
@@ -200,8 +202,8 @@ function PricesPage() {
         <h2 className="mb-4 text-xl font-black md:text-2xl">أسئلة عن الأسعار والدفع</h2>
         <div className="grid gap-3 md:grid-cols-2">
           {priceFaqs.map((faq) => (
-            <div key={faq.question} className="rounded-xl border bg-[#fffdf8] p-4">
-              <h3 className="mb-1.5 text-sm font-black text-[#0b3b26]">{faq.question}</h3>
+            <div key={faq.question} className="rounded-xl border bg-ivory-50 p-4">
+              <h3 className="mb-1.5 text-sm font-black text-emerald-ink">{faq.question}</h3>
               <p className="text-[13px] leading-7 text-muted-foreground">{faq.answer}</p>
             </div>
           ))}

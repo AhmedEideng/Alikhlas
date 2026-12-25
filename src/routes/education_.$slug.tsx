@@ -154,7 +154,7 @@ function RelatedCard({ a }: { a: ArticleMeta }) {
           />
         </div>
       ) : (
-        <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-xl border border-[#e8c473] bg-[#fffaef] text-[#0b6b3a]">
+        <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-xl border border-gold-soft bg-ivory-cream text-emerald-deep">
           <BookOpen className="h-5 w-5" aria-hidden />
         </div>
       )}
@@ -229,7 +229,7 @@ function ArticlePage() {
       {/* (2026-11-16) صورة تحريرية 16:9 (1280×720) بنص بديل وصفي، وبعدها فهرس
           المحتويات دائمًا للمقالات الطويلة — الصورة لا تلغي الفهرس. */}
       {article.image && !isMainImageError ? (
-        <figure className="mb-6 overflow-hidden rounded-3xl border border-[#e8c473]/70 bg-gradient-soft shadow-card">
+        <figure className="mb-6 overflow-hidden rounded-3xl border border-gold-soft/70 bg-gradient-soft shadow-card">
           <img
             src={thumbUrl(article.image, "thumbs")}
             srcSet={`${thumbUrl(article.image, "thumbs-120")} 240w, ${thumbUrl(article.image, "thumbs-180")} 360w, ${thumbUrl(article.image, "thumbs")} 480w, ${assetUrl(article.image)} 1280w`}
@@ -254,7 +254,7 @@ function ArticlePage() {
           className="mb-8 rounded-3xl border border-primary/20 bg-primary/5 p-5 md:p-6"
         >
           <h2 className="mb-3 flex items-center gap-2 text-lg font-black">
-            <span aria-hidden className="h-3.5 w-[3px] rounded-full bg-[#e3ac21]" /> أهم النقاط
+            <span aria-hidden className="h-3.5 w-[3px] rounded-full bg-gold" /> أهم النقاط
           </h2>
           <ul className="grid gap-2 md:grid-cols-2">
             {article.keyTakeaways.map((point) => (
@@ -288,9 +288,9 @@ function ArticlePage() {
       {sections.length >= 3 ? (
         <nav
           aria-label="محتويات المقال"
-          className="mb-8 rounded-3xl border border-[#e8c473] bg-[linear-gradient(105deg,#fffaef,#ffffff)] p-5 md:p-6"
+          className="mb-8 rounded-3xl border border-gold-soft bg-[linear-gradient(105deg,#fffaef,#ffffff)] p-5 md:p-6"
         >
-          <h2 className="mb-3 flex items-center gap-2 text-[13px] font-black text-[#8f6508]">
+          <h2 className="mb-3 flex items-center gap-2 text-[13px] font-black text-gold-ink">
             <List className="h-4 w-4" aria-hidden />
             محتويات المقال
           </h2>
@@ -299,13 +299,13 @@ function ArticlePage() {
               <li key={section.id} className="flex items-start gap-2">
                 <span
                   aria-hidden
-                  className="mt-0.5 shrink-0 text-[11px] font-black tabular-nums text-[#8f6508]"
+                  className="mt-0.5 shrink-0 text-[11px] font-black tabular-nums text-gold-ink"
                 >
                   {String(index + 1).padStart(2, "0")}
                 </span>
                 <a
                   href={`#${section.id}`}
-                  className="text-[13px] font-bold leading-6 text-[#0b3b26] transition-colors hover:text-[#8f6508] hover:underline hover:decoration-[#e3ac21]/60 hover:underline-offset-4"
+                  className="text-[13px] font-bold leading-6 text-emerald-ink transition-colors hover:text-gold-ink hover:underline hover:decoration-gold/60 hover:underline-offset-4"
                 >
                   {section.text}
                 </a>
@@ -330,7 +330,7 @@ function ArticlePage() {
                 key={signal.text}
                 className="flex items-start gap-2.5 rounded-2xl border bg-background p-4 text-sm leading-7 text-muted-foreground"
               >
-                <Icon className="mt-1.5 h-4 w-4 shrink-0 text-[#e9b62c]" aria-hidden />
+                <Icon className="mt-1.5 h-4 w-4 shrink-0 text-gold-glow" aria-hidden />
                 <span>{signal.text}</span>
               </li>
             );
@@ -362,8 +362,8 @@ function ArticlePage() {
         </ul>
       </section>
 
-      <div className="mt-8 flex items-start justify-center gap-2.5 rounded-2xl border border-[#e8c473] bg-[#fdf9ee] p-6 text-center">
-        <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[#e9b62c]" aria-hidden />
+      <div className="mt-8 flex items-start justify-center gap-2.5 rounded-2xl border border-gold-soft bg-[#fdf9ee] p-6 text-center">
+        <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-gold-glow" aria-hidden />
         <p className="text-sm leading-6 text-[#6d6250]">
           اقرأها كمعلومة تُعينك على طرح السؤال الصحيح على طبيبك، لا كبديل عن زيارته.
         </p>
