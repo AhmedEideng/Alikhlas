@@ -256,6 +256,10 @@
   html {
     direction: rtl;
     overflow-x: hidden;
+    /* clip أقوى من hidden: يمنع أي انزلاق أفقي حتى البرمجي، ومتصفحات الموبايل
+       (خصوصًا iOS) تلتزم به حيث لا تلتزم بhidden — مع بقاء hidden بديلًا للقديم */
+    overflow-x: clip;
+    overscroll-behavior-x: none;
     max-width: 100%;
   }
 
@@ -540,6 +544,8 @@ html,
 body {
   max-width: 100% !important;
   overflow-x: hidden !important;
+  overflow-x: clip !important;
+  overscroll-behavior-x: none !important;
   width: 100% !important;
 }
 
