@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { resolve } from "node:path";
 import { createServer } from "vite";
 
@@ -1006,6 +1006,41 @@ try {
         `Unknown recommendation ${id}`,
       );
   }
+
+  // ── landing JSON parity: ملفات public/landing-pages/*.json مشتقة من
+  // seoLandingPages (يولّدها generate-sitemap.mjs في prebuild وpretest).
+  // الفحص يمسك أي انحراف بين المصدر المكتوب والنسخة المنشورة: عددًا
+  // وعناوين وأقسامًا وأسئلة — وأي ملف يتيم بلا صفحة تقابله.
+  const lpDir = resolve(ROOT, "public/landing-pages");
+  const lpFiles = readdirSync(lpDir).filter((f) => f.endsWith(".json"));
+  assert.equal(
+    lpFiles.length,
+    seoLandingPages.length,
+    `landing JSON count (${lpFiles.length}) != seoLandingPages count (${seoLandingPages.length})`,
+  );
+  const lpSlugSet = new Set(seoLandingPages.map((p) => p.slug));
+  for (const page of seoLandingPages) {
+    const file = resolve(lpDir, `${page.slug}.json`);
+    assert.ok(existsSync(file), `landing JSON missing for ${page.slug}`);
+    const json = JSON.parse(readFileSync(file, "utf-8"));
+    assert.equal(json.slug, page.slug, `landing JSON slug drift: ${page.slug}`);
+    assert.equal(json.title, page.title, `landing JSON title drift: ${page.slug}`);
+    assert.equal(json.metaTitle, page.metaTitle, `landing JSON metaTitle drift: ${page.slug}`);
+    assert.equal(
+      (json.sections ?? []).length,
+      (page.sections ?? []).length,
+      `landing JSON sections count drift: ${page.slug}`,
+    );
+    assert.equal(
+      (json.faqs ?? []).length,
+      (page.faqs ?? []).length,
+      `landing JSON faqs count drift: ${page.slug}`,
+    );
+  }
+  for (const f of lpFiles) {
+    assert.ok(lpSlugSet.has(f.replace(/\.json$/, "")), `orphan landing JSON بلا صفحة: ${f}`);
+  }
+  console.log(`✓ landing JSON parity: ${lpFiles.length} files match seoLandingPages exactly`);
 
   // ── vercel.json route sources must compile with the SAME engine Vercel
   // validates them with (path-to-regexp v6). A pattern this engine rejects

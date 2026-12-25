@@ -20,6 +20,10 @@
   3. ملف JSON لكل صفحة (`scripts/generate-sitemap.mjs` → `public/landing-pages/*.json`).
 - أي حقل جديد في `SeoLandingPage` يُضاف في **الثلاثة**، وإلا تظهر الصفحة ناقصة في
   النسخة الثابتة بينما تعمل في المتصفح.
+- **حارس التطابق:** `scripts/data-integrity.test.mjs` يفحص في كل `npm test` أن عدد
+  ملفات `public/landing-pages/*.json` يساوي عدد `seoLandingPages`، وأن slug
+  والعنوان وmetaTitle وعدد الأقسام والأسئلة متطابقة حرفيًا، ولا يوجد ملف يتيم.
+  أي انحراف بين المصدر والنسخة المنشورة يُفشل الاختبار فورًا.
 
 ## 3) قالب الصفحة (الترتيب إلزامي)
 

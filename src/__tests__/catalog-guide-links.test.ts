@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { CATEGORY_GUIDE_LINKS } from "@/components/ProductCatalog";
+import { CATEGORY_GUIDE_LINKS } from "@/data/category-guide-links";
 import { seoLandingPages } from "@/data/landing-pages";
 
 describe("category guide links under product catalogs", () => {

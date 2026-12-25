@@ -2,32 +2,10 @@ import { useEffect } from "react";
 import { ArrowLeft } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import type { Product } from "@/data/product-types";
+import { CATEGORY_GUIDE_LINKS } from "@/data/category-guide-links";
 import { ProductCard } from "@/components/ProductCard";
 import { trackViewItemList } from "@/lib/analytics";
 import { injectJsonLd, itemListSchema } from "@/lib/seo";
-
-/**
- * أدلة تظهر أسفل كل قسم — يجب أن تكون كلها slugs حقيقية في `seoLandingPages`.
- * (روابط قديمة مثل men-products-prices-egypt كانت تشير لصفحات 404 وظهرت
- * في تقرير «غير موجود» في Search Console — يحرسها اختبار catalog-guide-links.)
- */
-export const CATEGORY_GUIDE_LINKS: Record<
-  "men" | "women" | "devices",
-  ReadonlyArray<readonly [string, string]>
-> = {
-  men: [
-    ["men-capsules-guide", "دليل كبسولات الرجال"],
-    ["delay-product-forms-guide", "مقارنة منتجات التأخير"],
-  ],
-  women: [
-    ["women-arousal-drops-guide", "دليل قطرات النساء"],
-    ["women-honey-guide", "دليل عسل النساء للرغبة"],
-  ],
-  devices: [
-    ["vacuum-pump-buying-guide", "مقارنة اليدوية والكهربائية"],
-    ["traction-device-guide", "دليل أجهزة الشد والإطالة"],
-  ],
-};
 
 export function ProductCatalog({
   items,

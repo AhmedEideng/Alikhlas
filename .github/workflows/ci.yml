@@ -75,6 +75,10 @@ jobs:
       - name: Unit and API security tests
         run: npm run test:unit
 
+      - name: 🧹 Unused code report (knip — informational)
+        continue-on-error: true
+        run: npx knip --no-progress
+
   # ─────────────────────────────────────────────────────────
   # Security audit — يفشل الـ run على أي ثغرة high/critical
   # (يعتمد على الـ lockfile فقط: npm ci + npm audit)
