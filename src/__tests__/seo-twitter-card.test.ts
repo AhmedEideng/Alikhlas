@@ -13,6 +13,9 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
  *   2) النسبة تُقاس مرة واحدة لكل صورة في الجلسة (كاش) بدل تنزيلها في كل تنقّل.
  *   3) البطاقة تُختار من النسبة الفعلية (عريضة → large، مربعة → summary).
  *   4) لا قياس ولا خطأ لصور خارجية (تبقى قيمة الـ prerender كما هي).
+ *   5) 🚀 (2026-11-16) og-default لا تُقاس إطلاقًا — نسبتها (1200×630) مزروعة
+ *      في الكاش، فلا يُنزّل متصفح الزائر 87KB على كل صفحة تعلنها، وتُطبَّق
+ *      بطاقتها فورًا من الكاش (مطابقة لما يعلنه الـprerender).
  */
 
 type ImageInstance = {
@@ -64,29 +67,40 @@ describe("applySeo، OG image probe stays same-origin", () => {
 
   it("probes with a site-relative path (never the absolute production URL)", async () => {
     const { applySeo } = await import("@/lib/seo");
-    applySeo({ title: "اختبار", image: "/og-default.jpg" });
+    // صورة غير افتراضية (نسبتها مجهولة) — og-default نفسها بلا بروب (مزروعة).
+    applySeo({ title: "اختبار", image: "/images/article-hero-wide.webp" });
 
     expect(created).toHaveLength(1);
     const src = created[0].src;
-    expect(src).toBe("/og-default.jpg");
+    expect(src).toBe("/images/article-hero-wide.webp");
     expect(src.startsWith("http")).toBe(false);
     expect(src).not.toContain("alikhlasmedical.store");
   });
 
   it("sets the card from the measured ratio and caches it for the session", async () => {
     const { applySeo } = await import("@/lib/seo");
+    const IMAGE = "/images/article-hero-wide.webp";
 
     // صورة عريضة (1.9:1) → large
     nextRatio = 1200 / 630;
-    applySeo({ title: "أ", image: "/og-default.jpg" });
+    applySeo({ title: "أ", image: IMAGE });
     await new Promise((resolve) => setTimeout(resolve, 5));
     expect(twitterCard()).toBe("summary_large_image");
     expect(created).toHaveLength(1);
 
     // نفس الصورة في تنقّل آخر: لا تنزيل جديد، والنتيجة تُطبَّق فورًا.
     document.head.innerHTML = '<meta name="twitter:card" content="summary">';
-    applySeo({ title: "ب", image: "/og-default.jpg" });
+    applySeo({ title: "ب", image: IMAGE });
     expect(created).toHaveLength(1);
+    expect(twitterCard()).toBe("summary_large_image");
+  });
+
+  it("never probes the default OG image (ratio seeded — no 87KB download per page)", async () => {
+    const { applySeo } = await import("@/lib/seo");
+    applySeo({ title: "هـ", image: "/og-default.jpg" });
+
+    // صفر تنزيلات: النسبة من الكاش المزروع، والبطاقة تُطبَّق فورًا وبشكل متزامن.
+    expect(created).toHaveLength(0);
     expect(twitterCard()).toBe("summary_large_image");
   });
 

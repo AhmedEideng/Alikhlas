@@ -7,7 +7,7 @@
  * that the first paint does not depend on a separate stylesheet request or on
  * JavaScript. The trade-off is larger HTML and no cross-page CSS cache reuse.
  */
-import { readFileSync, writeFileSync, readdirSync } from "node:fs";
+import { readFileSync, writeFileSync, readdirSync, unlinkSync } from "node:fs";
 import { resolve, dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -59,3 +59,12 @@ if (pages === 0) throw new Error("No pages received the entry stylesheet");
 console.log(
   `✓ Full CSS inlined in ${pages} pages (${(Buffer.byteLength(css) / 1024).toFixed(1)} KB per page)`,
 );
+// 🧹 (2026-11-16) بعد التحقيق في كل صفحة لم يعد الملف يُطلب من أي متصفح:
+// كل صفحة تحمل الستايل inline ولا يوجد وسم stylesheet في أي HTML.
+// إبقاؤه يجعل القارئ يظن أن الصفحات تحمّله (وكلّف قياس الأداء وقتًا
+// للتأكد أنه ميت). يُحذف فقط بعد نجاح walk بالكامل — أي فشل سابق يتركه
+// للتصحيح. مرجع اختبار e2e للستايل صار الكتلة المُحقنة في dist/index.html
+// (انظر e2e/stylesheet-first-paint.spec.ts)، وقياس check:budget يقرأ
+// JS من HTML فقط فلا يتأثر.
+unlinkSync(resolve(DIST, "assets", cssName));
+console.log(`✓ Dead entry CSS removed from dist/assets (${cssName})`);

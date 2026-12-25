@@ -1316,13 +1316,30 @@ ${homeArticlesBody}
       // "مكتشفاً" وقابلاً للفهرسة، ويربط صفحات الأقسام بمنتجاتها.
       // ⚠️ العنوان هنا لازم يكون نصاً نظيفاً (r.h1) وليس عنوان السيو (r.title):
       // r.title يحمل لاحقة العلامة («… | الإخلاص ميديكال») فينتج عنوان مكرر.
+      // 🖼️ (2026-11-16) بطاقات مصوّرة في المحتوى الثابت لصفحات الأقسام.
+      // كانت القائمة الثابتة نصية بلا صور: preloads الأربعة في head تُنزَّل
+      // ثم تُلغى فائدتها، والشبكة المرئية الأولى نص فقط حتى يرسم React
+      // الشبكة بعد الهيدريشن. البطاقات الأربع الأولى eager + fetchpriority
+      // بنفس srcset/sizes الخاص بالـpreloads (نفس src المُختار = استهلاك
+      // فعلي للـpreload بدل إلغائه)، والبقية lazy. الترتيب والبيانات
+      // مطابقان للـroute (مصدر واحد)، وبعد الهيدريشن يستبدل React
+      // #root بالكامل فلا يتغير أي بكسل مُحقق بالفروق البصرية.
+      // ⚠️ srcset/sizes يجب أن يطابق حرفيًا قالب preload في buildHtml
+      // (سطر preloadProducts) وإلا انكسر تطابق الـpreload مع الـimg.
+      const cardSrcset = (img) => {
+        const thumb = (folder) => assetUrl(img.replace("/images/", `/images/${folder}/`));
+        return `${thumb("thumbs-120")} 240w, ${thumb("thumbs-180")} 360w, ${thumb("thumbs")} 480w, ${assetUrl(img)} 800w`;
+      };
+      const CARD_SIZES = "(max-width: 640px) 180px, (max-width: 1024px) 240px, 300px";
       const productLinksBody =
         catItems.length > 0
-          ? `<p><strong>${esc(r.h1 || r.title)}، ${catItems.length} ${arabicCountNoun(catItems.length)}</strong></p><ul>${catItems
-              .map(
-                (p) =>
-                  `<li><a href="${SITE_URL}/products/${p.slug}">${esc(p.name)}</a>، ${p.price} ج.م${p.stock <= 0 ? "، غير متاح حاليًا" : ""}${p.rating && p.reviews ? `، ${p.rating} (${p.reviews} تقييم سابق)` : ""}</li>`,
-              )
+          ? `<p><strong>${esc(r.h1 || r.title)}، ${catItems.length} ${arabicCountNoun(catItems.length)}</strong></p><ul style="list-style:none;margin:16px 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px">${catItems
+              .map((p, i) => {
+                const cardImg = p.image
+                  ? `<img src="${assetUrl(p.image.replace("/images/", "/images/thumbs/"))}" srcset="${esc(cardSrcset(p.image))}" sizes="${CARD_SIZES}" alt="${esc(p.name)}" width="480" height="480" loading="${i < 4 ? "eager" : "lazy"}"${i < 4 ? ' fetchpriority="high"' : ""} decoding="async" style="width:100%;height:auto;display:block;border-radius:12px;background:#f4f4f2" />`
+                  : "";
+                return `<li style="min-width:0"><a href="${SITE_URL}/products/${p.slug}" style="display:block;text-decoration:none;color:inherit">${cardImg}${esc(p.name)}</a>، ${p.price} ج.م${p.stock <= 0 ? "، غير متاح حاليًا" : ""}${p.rating && p.reviews ? `، ${p.rating} (${p.reviews} تقييم سابق)` : ""}</li>`;
+              })
               .join("")}</ul>`
           : "";
 
