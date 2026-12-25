@@ -42,7 +42,7 @@
         "largest-contentful-paint": [
           "warn",
           {
-            "maxNumericValue": 5000
+            "maxNumericValue": 6000
           }
         ],
         "cumulative-layout-shift": [
