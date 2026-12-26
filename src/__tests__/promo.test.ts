@@ -4,7 +4,7 @@
  * ============================================================
  * يختبر:
  *   - حساب الشرائح الصحيحة
- *   - انتهاء العرض الديناميكي المتجدد كل 3 أيام
+ *   - انتهاء العرض في لحظة ثابتة (بداية 1 يناير 2027 بتوقيت القاهرة)
  *   - حالات الحدود (edge cases)
  * ============================================================
  */
@@ -16,12 +16,11 @@ import {
   calcDiscount,
   applyPromoToSubtotal,
   isPromotionEnabled,
-  getTimeLeft,
   PROMO_TIERS,
   PROMO_MIN_THRESHOLD,
-  getPromoEndIso,
-  PROMO_CYCLE_DURATION_MS,
-  PROMO_PERMANENCE_NOTE,
+  PROMO_END_NOTE,
+  PROMO_ENDS_AT_ISO,
+  PROMO_END_LABEL,
 } from "@/lib/promo";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
@@ -32,23 +31,18 @@ const ACTIVE_DATE = new Date("2026-06-15T12:00:00Z");
 const EXPIRED_DATE = new Date("2027-01-02T00:00:00Z");
 
 describe("isPromotionEnabled", () => {
-  it("يرجع true دائماً لأن البرنامج يعمل على مدار الساعة", () => {
+  it("ساري قبل لحظة الانتهاء وينطفئ بعدها", () => {
     expect(isPromotionEnabled(ACTIVE_DATE)).toBe(true);
-    expect(isPromotionEnabled(EXPIRED_DATE)).toBe(true);
+    expect(isPromotionEnabled(EXPIRED_DATE)).toBe(false);
   });
-});
 
-describe("getPromoEndIso", () => {
-  it("يحسب تاريخ الانتهاء المستقبلي للدورة الحالية بدقة تامة ويضمن أن يكون بعد التاريخ الحالي وقبل 3 أيام", () => {
-    const testDate = new Date("2026-07-18T19:30:00Z");
-    const endIso = getPromoEndIso(testDate);
-    const endMs = new Date(endIso).getTime();
-
-    // يجب أن يكون تاريخ الانتهاء بعد تاريخ الفحص
-    expect(endMs).toBeGreaterThan(testDate.getTime());
-
-    // يجب ألا يزيد الفرق عن مدة الدورة الكاملة (3 أيام)
-    expect(endMs - testDate.getTime()).toBeLessThanOrEqual(PROMO_CYCLE_DURATION_MS);
+  it("لحظة الانتهاء هي بداية 1 يناير 2027 بتوقيت القاهرة (UTC+2 شتاءً)", () => {
+    expect(PROMO_ENDS_AT_ISO).toBe("2026-12-31T22:00:00.000Z");
+    expect(PROMO_END_LABEL).toBe("1 يناير 2027");
+    const justBefore = new Date(Date.parse(PROMO_ENDS_AT_ISO) - 1);
+    const atEnd = new Date(Date.parse(PROMO_ENDS_AT_ISO));
+    expect(isPromotionEnabled(justBefore)).toBe(true);
+    expect(isPromotionEnabled(atEnd)).toBe(false);
   });
 });
 
@@ -88,8 +82,9 @@ describe("getPromoTier", () => {
     expect(tier!.discount).toBe(0.2);
   });
 
-  it("الخصم نشط دائماً حتى في التواريخ المستقبلية بفضل التجديد التلقائي", () => {
-    expect(getPromoTier(5000, EXPIRED_DATE)).not.toBeNull();
+  it("بعد لحظة الانتهاء لا توجد شريحة ولا خصم", () => {
+    expect(getPromoTier(5000, EXPIRED_DATE)).toBeNull();
+    expect(calcDiscount(5000, EXPIRED_DATE)).toBe(0);
   });
 });
 
@@ -150,15 +145,6 @@ describe("applyPromoToSubtotal", () => {
   });
 });
 
-describe("getTimeLeft", () => {
-  it("يُرجع دائماً ended: false لأن العداد يتجدد تلقائياً كل 3 أيام", () => {
-    const tl = getTimeLeft(ACTIVE_DATE);
-    expect(tl.ended).toBe(false);
-    expect(tl.totalMs).toBeGreaterThan(0);
-    expect(tl.days).toBeLessThanOrEqual(3);
-  });
-});
-
 describe("PROMO_TIERS consistency", () => {
   it("الشرائح مرتبة من الأعلى للأدنى", () => {
     for (let i = 0; i < PROMO_TIERS.length - 1; i++) {
@@ -196,8 +182,12 @@ describe("NewYearPromo، بلا عدّاد زمني", () => {
     }
   });
 
-  it("يعرض نص السريان الدائم", () => {
-    expect(SOURCE).toContain("PROMO_PERMANENCE_NOTE");
-    expect(PROMO_PERMANENCE_NOTE).toContain("سارية دائمًا");
+  it("يعرض تاريخ انتهاء العرض الحقيقي", () => {
+    expect(SOURCE).toContain("PROMO_END_NOTE");
+    expect(PROMO_END_NOTE).toContain("1 يناير 2027");
+  });
+
+  it("يخفي الشريط كليًا بعد الانتهاء", () => {
+    expect(SOURCE).toContain("isPromotionEnabled()");
   });
 });

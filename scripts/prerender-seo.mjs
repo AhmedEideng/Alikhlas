@@ -623,7 +623,7 @@ async function prerender() {
     const { BUNDLE_DISCOUNT_RATE } = await vite.ssrLoadModule("/src/lib/bundle-discount.ts");
     // شريط «عرض رأس السنة 2027» يُبنى من نفس أرقام site-config، فلا تظهر نسبة في الـHTML
     // المسبق وأخرى في الصفحة بعد الترطيب.
-    const { PROMO_TITLE, PROMO_TIERS, PROMO_PERMANENCE_NOTE } =
+    const { PROMO_TITLE, PROMO_TIERS, PROMO_END_NOTE, isPromotionEnabled } =
       await vite.ssrLoadModule("/src/lib/promo.ts");
     const { getProductFAQs } = await vite.ssrLoadModule("/src/data/product-faqs.ts");
     // الثقة تُحقن من `src/lib/policy-format.ts` بواسطة `sectionsHtml` أدناه.
@@ -903,10 +903,14 @@ async function prerender() {
         bodyContent: `<h1>الصحة والسعادة الزوجية بخصوصية كاملة</h1>
 <p>${esc(desc)}</p>
 <h2>${PROMO_TITLE}</h2>
-<p>${PROMO_TIERS.slice()
-          .reverse()
-          .map((tier) => `خصم ${tier.label} عند الشراء من ${tier.threshold} ج.م`)
-          .join("، ")}. ${PROMO_PERMANENCE_NOTE}.</p>
+<p>${
+          isPromotionEnabled()
+            ? `${PROMO_TIERS.slice()
+                .reverse()
+                .map((tier) => `خصم ${tier.label} عند الشراء من ${tier.threshold} ج.م`)
+                .join("، ")}. ${PROMO_END_NOTE}.`
+            : "انتهى عرض رأس السنة 2027، وتبقى أسعار المنتجات كما هي."
+        }</p>
 <p>الكتالوج مقسّم ثلاثة أقسام للرجال والنساء والأجهزة، لكن الاختيار يبدأ من سؤال: ما الذي تحتاجه فعلًا؟ لهذا تُكتب صفحة كل منتج بما يفعله وما لا يفعله، وبتحذيره قبل فائدته، ومكوّناته كما هي على العبوة.</p>
 <p>الطلب يبدأ بمحادثة: نؤكد الاسم والعنوان والمحافظة ونوضح الشحن قبل الدفع، وتخرج الشحنة في كيس شحن مقفول يحمل بيانات التسليم، ولك أن تفحصها قبل الدفع.</p>
 <h2>الأقسام الثلاثة ومتى يتجه كل شخص لأيها</h2>

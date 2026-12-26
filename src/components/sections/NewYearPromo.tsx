@@ -3,8 +3,9 @@ import {
   PROMO_TITLE,
   PROMO_TAGLINE,
   PROMO_TIERS,
-  PROMO_PERMANENCE_NOTE,
+  PROMO_END_NOTE,
   PROMO_CAMPAIGN_BADGE,
+  isPromotionEnabled,
 } from "@/lib/promo";
 
 /**
@@ -16,7 +17,7 @@ import {
  *   1. ماذا يحدث: اسم العرض + البادج السنوي + جملة التدرّج.
  *   2. كم: النسبة أولًا بحجم كبير (10% / 15% / 20%) وحدّها المالي تحتها،
  *      فوق خط ذهبي يربط الثلاث كتدرّج واحد لا كثلاث حبّات.
- *   3. الاطمئنان: نص السريان الدائم (حارس R26 — بلا عدّاد ولا إلحاح).
+ *   3. الاطمئنان: تاريخ انتهاء العرض الحقيقي (حارس R26 — بلا عدّاد ولا إلحاح).
  *
  * لا زرّ ثالث هنا: زرّا الهيرو فوقه مباشرة، وتكرار الدعوة في نفس الشاشة
  * يشتّت بدل أن يحوّل. الشريط ثابت بلا state ولا مؤقّت ولا عدّاد زمني.
@@ -32,6 +33,8 @@ const STEP_SKIN = [
 const formatThreshold = (value: number): string => `${value.toLocaleString("en-US")} ج.م`;
 
 export function NewYearPromo() {
+  // بعد لحظة الانتهاء يختفي الشريط كليًا (نفس قاعدة السيرفر).
+  if (!isPromotionEnabled()) return null;
   const steps = [...PROMO_TIERS].reverse(); // 1000 ← 1500 ← 2000
 
   return (
@@ -101,7 +104,7 @@ export function NewYearPromo() {
           {/* 3. الاطمئنان */}
           <p className="flex items-start justify-center gap-1.5 text-center text-[10px] font-bold leading-4 text-ivory-soft/80 md:items-center md:justify-start md:text-start">
             <Check aria-hidden="true" className="mt-px size-3 shrink-0 text-gold-pale md:mt-0" />
-            <span className="max-w-[19rem]">{PROMO_PERMANENCE_NOTE}</span>
+            <span className="max-w-[19rem]">{PROMO_END_NOTE}</span>
           </p>
         </div>
       </div>

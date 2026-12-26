@@ -179,13 +179,14 @@ async function generateSitemap() {
     const { GOVERNORATE_SHIPPING, FREE_SHIPPING_THRESHOLD } = await vite.ssrLoadModule(
       "/src/lib/governorates.ts",
     );
-    const { PROMO_TIERS } = await vite.ssrLoadModule("/src/lib/promo.ts");
+    const { PROMO_TIERS, PROMO_ENDS_AT_ISO } = await vite.ssrLoadModule("/src/lib/promo.ts");
     const { BUNDLE_DISCOUNT_RATE } = await vite.ssrLoadModule("/src/lib/bundle-discount.ts");
     // حفظ إعدادات الشحن والعروض الترويجية المشتركة للسيرفر (Single Source of Truth).
     const configDb = {
       GOVERNORATE_SHIPPING,
       FREE_SHIPPING_THRESHOLD,
       PROMO_TIERS,
+      PROMO_ENDS_AT: PROMO_ENDS_AT_ISO,
       BUNDLE_DISCOUNT_RATE,
     };
     writeFileSync(resolve(apiLibDir, "config-db.json"), JSON.stringify(configDb, null, 2), "utf-8");

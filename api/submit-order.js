@@ -52,6 +52,7 @@ function getBundleDiscountRate() {
  *   GOVERNORATE_SHIPPING: Array<{ name: string, shipping: number }>,
  *   FREE_SHIPPING_THRESHOLD: number,
  *   PROMO_TIERS: Array<{ threshold: number, discount: number }>,
+ *   PROMO_ENDS_AT: string,
  *   BUNDLE_DISCOUNT_RATE?: number
  * }} ConfigDb
  */
@@ -107,6 +108,8 @@ function getConfigDb() {
       GOVERNORATE_SHIPPING: [],
       FREE_SHIPPING_THRESHOLD: 2000,
       PROMO_TIERS: [],
+      // فارغ = لا خصم عند فشل تحميل الإعدادات (Date.parse("") = NaN)
+      PROMO_ENDS_AT: "",
     };
   }
 }
@@ -141,8 +144,11 @@ export function getShippingCost(governorate, subtotal = 0) {
   return found ? found.shipping : 70;
 }
 
-function isPromotionEnabled() {
-  return true;
+/** نفس قاعدة الواجهة: الخصم قبل لحظة PROMO_ENDS_AT فقط. */
+function isPromotionEnabled(now = Date.now()) {
+  const config = getConfigDb();
+  const endsAt = Date.parse(config.PROMO_ENDS_AT);
+  return Number.isFinite(endsAt) && now < endsAt;
 }
 
 /** @param {number} subtotal */
