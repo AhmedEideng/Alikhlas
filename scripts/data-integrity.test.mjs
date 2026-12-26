@@ -1012,7 +1012,7 @@ try {
   assert.equal(promo.calcDiscount(1500, new Date("2026-06-01T12:00:00Z")), 225);
   assert.equal(promo.calcDiscount(2000, new Date("2026-06-01T12:00:00Z")), 400);
   assert.equal(promo.isPromotionEnabled(new Date("2026-06-26T00:00:00Z")), true);
-  assert.equal(promo.isPromotionEnabled(new Date("2027-01-02T00:00:00Z")), false);
+  assert.equal(promo.isPromotionEnabled(new Date("2027-02-02T00:00:00Z")), false);
 
   // Editorial relevance: never pad a list to six unrelated products.
   const { getProductsForArticle } = await vite.ssrLoadModule("/src/lib/internal-links.ts");

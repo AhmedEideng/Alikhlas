@@ -1,7 +1,7 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { Search, SearchX } from "lucide-react";
 import { ProductCard } from "@/components/ProductCard";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { suggestProductSearch } from "@/lib/product-search";
 import { trackSiteSearch, trackViewItemList } from "@/lib/analytics";
 
@@ -58,6 +58,8 @@ export const Route = createFileRoute("/search")({
 
 function SearchResultsPage() {
   const { items, query, total, suggestions } = Route.useLoaderData();
+  const navigate = useNavigate();
+  const [draft, setDraft] = useState(query);
 
   useEffect(() => {
     if (query && query.trim()) {
@@ -93,7 +95,7 @@ function SearchResultsPage() {
             <p className="mt-1.5 max-w-2xl text-[12px] leading-6 text-white/70 sm:text-sm">
               {query
                 ? "من كل الأقسام: رجالي، نساء، وأجهزة، الأسعار محدَّثة لحظيًا."
-                : "اكتب كلمة في صندوق البحث بالأعلى أو تصفح كل المنتجات، نبحث في الاسم العربي والإنجليزي والوصف والمكونات."}
+                : "اكتب كلمة في خانة البحث أو تصفح كل المنتجات، نبحث في الاسم العربي والإنجليزي والوصف والمكونات."}
             </p>
           </div>
           {query ? (
@@ -105,6 +107,33 @@ function SearchResultsPage() {
             </Link>
           ) : null}
         </div>
+        <form
+          role="search"
+          onSubmit={(e) => {
+            e.preventDefault();
+            const next = draft.trim();
+            navigate({ to: "/search", search: next ? { q: next } : {} });
+          }}
+          className="relative z-10 mt-4 flex gap-2"
+        >
+          <label htmlFor="search-page-input" className="sr-only">
+            ابحث في المنتجات
+          </label>
+          <input
+            id="search-page-input"
+            type="search"
+            value={draft}
+            onChange={(e) => setDraft(e.target.value)}
+            placeholder="مثال: تأخير، كريفا، عسل"
+            className="h-12 min-w-0 flex-1 rounded-xl bg-white px-4 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-gold"
+          />
+          <button
+            type="submit"
+            className="h-12 shrink-0 rounded-xl bg-gold px-5 text-sm font-black text-foreground"
+          >
+            بحث
+          </button>
+        </form>
       </section>
 
       {query && items.length === 0 ? (

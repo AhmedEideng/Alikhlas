@@ -176,12 +176,12 @@ export const PROMO_TIERS: PromoTier[] = [
 
 /** أدنى حد للخصم (أصغر شريحة). */
 /**
- * آخر لحظة يُطبَّق فيها خصم عرض رأس السنة: بداية 1 يناير 2027 بتوقيت القاهرة
+ * آخر لحظة يُطبَّق فيها خصم عرض رأس السنة: بداية 1 فبراير 2027 بتوقيت القاهرة (= نهاية 31 يناير)
  * (UTC+2 في الشتاء). بعدها يتوقف الخصم في الواجهة والسيرفر معًا.
  */
-export const PROMO_ENDS_AT_ISO = "2026-12-31T22:00:00.000Z";
+export const PROMO_ENDS_AT_ISO = "2027-01-31T22:00:00.000Z";
 /** التاريخ كما يظهر للزائر — تاريخ حقيقي بلا عدّاد زمني. */
-export const PROMO_END_LABEL = "1 يناير 2027";
+export const PROMO_END_LABEL = "31 يناير 2027";
 
 export const PROMO_MIN_THRESHOLD: number =
   PROMO_TIERS.length > 0 ? PROMO_TIERS[PROMO_TIERS.length - 1].threshold : 0;

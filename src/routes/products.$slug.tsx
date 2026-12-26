@@ -867,7 +867,7 @@ function ProductPage() {
             >
               <span className="inline-flex items-center justify-center gap-2">
                 <ShoppingCart className="h-5 w-5" />
-                أضف للسلة لطلب أكثر من منتج
+                أضف للسلة
               </span>
             </button>
           </div>

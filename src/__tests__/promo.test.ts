@@ -4,7 +4,7 @@
  * ============================================================
  * يختبر:
  *   - حساب الشرائح الصحيحة
- *   - انتهاء العرض في لحظة ثابتة (بداية 1 يناير 2027 بتوقيت القاهرة)
+ *   - انتهاء العرض في لحظة ثابتة (نهاية 31 يناير 2027 بتوقيت القاهرة)
  *   - حالات الحدود (edge cases)
  * ============================================================
  */
@@ -28,7 +28,7 @@ import { resolve } from "node:path";
 // تاريخ ثابت أثناء فترة العرض
 const ACTIVE_DATE = new Date("2026-06-15T12:00:00Z");
 // تاريخ بعد فترة طويلة
-const EXPIRED_DATE = new Date("2027-01-02T00:00:00Z");
+const EXPIRED_DATE = new Date("2027-02-02T00:00:00Z");
 
 describe("isPromotionEnabled", () => {
   it("ساري قبل لحظة الانتهاء وينطفئ بعدها", () => {
@@ -36,9 +36,9 @@ describe("isPromotionEnabled", () => {
     expect(isPromotionEnabled(EXPIRED_DATE)).toBe(false);
   });
 
-  it("لحظة الانتهاء هي بداية 1 يناير 2027 بتوقيت القاهرة (UTC+2 شتاءً)", () => {
-    expect(PROMO_ENDS_AT_ISO).toBe("2026-12-31T22:00:00.000Z");
-    expect(PROMO_END_LABEL).toBe("1 يناير 2027");
+  it("لحظة الانتهاء هي بداية 1 فبراير 2027 بتوقيت القاهرة، أي نهاية 31 يناير (UTC+2 شتاءً)", () => {
+    expect(PROMO_ENDS_AT_ISO).toBe("2027-01-31T22:00:00.000Z");
+    expect(PROMO_END_LABEL).toBe("31 يناير 2027");
     const justBefore = new Date(Date.parse(PROMO_ENDS_AT_ISO) - 1);
     const atEnd = new Date(Date.parse(PROMO_ENDS_AT_ISO));
     expect(isPromotionEnabled(justBefore)).toBe(true);
@@ -184,7 +184,7 @@ describe("NewYearPromo، بلا عدّاد زمني", () => {
 
   it("يعرض تاريخ انتهاء العرض الحقيقي", () => {
     expect(SOURCE).toContain("PROMO_END_NOTE");
-    expect(PROMO_END_NOTE).toContain("1 يناير 2027");
+    expect(PROMO_END_NOTE).toContain("31 يناير 2027");
   });
 
   it("يخفي الشريط كليًا بعد الانتهاء", () => {

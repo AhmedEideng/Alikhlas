@@ -255,6 +255,16 @@ test("header live search links to the full /search results page", async ({ page 
   await expect(page.getByRole("heading", { name: "نتائج البحث عن: «عسل»" })).toBeVisible();
 });
 
+test("search page has its own visible field that submits to /search?q=", async ({ page }) => {
+  await page.goto("/search");
+  const field = page.getByRole("searchbox", { name: "ابحث في المنتجات" });
+  await expect(field).toBeVisible();
+  await field.fill("عسل");
+  await page.getByRole("button", { name: "بحث", exact: true }).click();
+  await expect(page).toHaveURL(/\/search\?q=/);
+  await expect(page.getByRole("heading", { name: "نتائج البحث عن: «عسل»" })).toBeVisible();
+});
+
 test("bundle button works once: second click goes to cart (no duplicate add)", async ({ page }) => {
   await page.route("**/api/submit-order", async (route) => {
     await route.fulfill({
