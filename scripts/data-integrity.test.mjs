@@ -276,12 +276,30 @@ try {
   assert.equal(overtime.price, 379);
   assert.equal(overtime.stock, 5000);
   assert.equal(siteConfig.isMerchantFeedExcluded(overtime), true);
-  // 🔗 لكل منتج رابط واحد نهائي — لا مسارات بديلة ولا تحويلات لها.
-  assert.deepEqual(
-    vercel.redirects.filter((rule) => rule.source.startsWith("/products")),
-    [],
-    "لا يجوز وجود تحويل لأي مسار منتج",
-  );
+  // 🔗 لكل منتج رابط واحد نهائي — لا تحويل لرابط منتج حالي. التحويلات الوحيدة
+  // المسموحة هي الروابط القديمة المسجّلة في scripts/product-redirects.json.
+  {
+    const legacy = JSON.parse(
+      readFileSync(resolve(ROOT, "scripts/product-redirects.json"), "utf-8"),
+    );
+    const legacySources = new Set(legacy.map((r) => r.source));
+    const productRedirectRules = vercel.redirects.filter((rule) =>
+      rule.source.startsWith("/products"),
+    );
+    assert.deepEqual(
+      productRedirectRules.filter((rule) => !legacySources.has(rule.source)),
+      [],
+      "لا يجوز وجود تحويل لمسار منتج إلا إذا كان رابطًا قديمًا مسجلًا",
+    );
+    const currentSlugs = new Set(products.map((p) => p.slug));
+    for (const rule of legacy) {
+      assert.equal(
+        currentSlugs.has(rule.source.replace("/products/", "")),
+        false,
+        `${rule.source} is a live product`,
+      );
+    }
+  }
 
   // 🧭 Anti-drift: أرقام الكتالوج/المحتوى hardcoded في نصوص التسويق = درفت
   // حتمي مع أي تغيير في الكتالوج أو المقالات. الـ UI لازم يقرأ الـ counts
@@ -726,11 +744,19 @@ try {
   );
   // 🔗 لكل منتج رابط واحد نهائي: لا مسار بالكود الداخلي ولا تحويل له.
   const redirectBySource = new Map(vercel.redirects.map((r) => [r.source, r]));
-  assert.deepEqual(
-    vercel.redirects.filter((r) => r.source.startsWith("/products")),
-    [],
-    "No product path may be redirected",
-  );
+  {
+    const legacy = JSON.parse(
+      readFileSync(resolve(ROOT, "scripts/product-redirects.json"), "utf-8"),
+    );
+    const legacySources = new Set(legacy.map((r) => r.source));
+    assert.deepEqual(
+      vercel.redirects
+        .filter((r) => r.source.startsWith("/products"))
+        .filter((r) => !legacySources.has(r.source)),
+      [],
+      "No product path may be redirected unless it is a registered legacy slug",
+    );
+  }
   for (const product of products) {
     assert.equal(
       redirectBySource.has(`/products/${product.id}`),

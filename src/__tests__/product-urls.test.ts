@@ -33,14 +33,18 @@ describe("روابط المنتجات", () => {
     expect(new Set(slugs).size).toBe(slugs.length);
   });
 
-  it("لا يوجد أي توجيه (redirect) لمسارات المنتجات", () => {
+  it("لا توجد تحويلات لمسارات المنتجات إلا للروابط القديمة المسجّلة", () => {
     const vercel = JSON.parse(readFileSync(resolve(ROOT, "vercel.json"), "utf-8")) as {
       redirects?: Array<{ source: string }>;
     };
+    const legacy = JSON.parse(
+      readFileSync(resolve(ROOT, "scripts/product-redirects.json"), "utf-8"),
+    ) as Array<{ source: string }>;
+    const legacySources = new Set(legacy.map((rule) => rule.source));
     const productRedirects = (vercel.redirects ?? []).filter((rule) =>
       rule.source.startsWith("/products"),
     );
-    expect(productRedirects).toEqual([]);
+    expect(productRedirects.filter((rule) => !legacySources.has(rule.source))).toEqual([]);
   });
 
   it("خريطة الموقع تحتوي رابطًا واحدًا لكل منتج، بلا تكرار", () => {

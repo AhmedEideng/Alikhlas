@@ -237,6 +237,56 @@
       "source": "/index",
       "destination": "/",
       "permanent": true
+    },
+    {
+      "source": "/products/checoo-love-women-chocolate-for-women",
+      "destination": "/products/checoo-love-women-chocolate",
+      "permanent": true
+    },
+    {
+      "source": "/products/coffemix-caviar-women-coffee-for-women",
+      "destination": "/products/coffemix-caviar-women-coffee",
+      "permanent": true
+    },
+    {
+      "source": "/products/dmas-chocolate-for-men-9-pcs",
+      "destination": "/products/dmas-chocolate-9-pieces-men",
+      "permanent": true
+    },
+    {
+      "source": "/products/golden-turkish-chocolate-men-for-men",
+      "destination": "/products/golden-turkish-chocolate-men",
+      "permanent": true
+    },
+    {
+      "source": "/products/leech-miracle-men-cream-for-men",
+      "destination": "/products/leech-miracle-men-cream",
+      "permanent": true
+    },
+    {
+      "source": "/products/sotara-men-gel-50g-v2",
+      "destination": "/products/sotara-men-gel-50g",
+      "permanent": true
+    },
+    {
+      "source": "/products/stallion-delay-gel-men-for-men",
+      "destination": "/products/stallion-delay-gel-men",
+      "permanent": true
+    },
+    {
+      "source": "/products/titan-gold-men-gel-for-men",
+      "destination": "/products/titan-gold-men-gel",
+      "permanent": true
+    },
+    {
+      "source": "/products/viagra-for-women-20-tablets",
+      "destination": "/products/viagra-women-20-tablets",
+      "permanent": true
+    },
+    {
+      "source": "/products/royal-honey-women-for-women",
+      "destination": "/products/women",
+      "permanent": true
     }
   ]
 }

@@ -1,0 +1,41 @@
+name: IndexNow (manual, after deploy)
+
+# يُشغَّل يدويًا فقط بعد أن يصبح البناء الجديد منشورًا على النطاق الأساسي.
+# لا يعمل تلقائيًا لأن CI لا ينشر الموقع، ولإرسال روابط قبل النشر ضرر.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  submit:
+    name: 📣 Submit sitemap URLs to IndexNow
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci --no-audit --prefer-offline
+
+      - name: Build (sitemap source)
+        run: npm run build
+
+      - name: Confirm live key file is served
+        run: |
+          KEY=$(node -p "require('./config/indexnow.json').key")
+          STATUS=$(curl -s -o /tmp/key.txt -w "%{http_code}" "https://alikhlasmedical.store/${KEY}.txt")
+          echo "HTTP $STATUS"
+          test "$STATUS" = "200"
+          test "$(tr -d '\r\n' < /tmp/key.txt)" = "$KEY"
+
+      - name: Submit to IndexNow
+        run: npm run indexnow
