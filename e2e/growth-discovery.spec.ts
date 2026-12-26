@@ -116,6 +116,6 @@ test("form starts before submit, metrics exclude private fields, and order submi
   expect(recorded.find((e) => e.event === "order_request")).toMatchObject({
     request_outcome: "success",
   });
-  expect(recorded.find((e) => e.event === "purchase")).toMatchObject({ value: 430, shipping: 60 });
+  expect(recorded.find((e) => e.event === "purchase")).toMatchObject({ value: 409, shipping: 60 });
   expect(JSON.stringify(recorded)).not.toMatch(/01012345678|عميل اختبار خاص|عنوان اختبار خاص/);
 });

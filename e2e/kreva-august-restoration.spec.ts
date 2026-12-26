@@ -42,8 +42,8 @@ for (const width of [390, 1280]) {
         "https://alikhlasmedical.store/products/kreva-advanced-men-gel-50g",
       );
       const schema = JSON.parse((await page.locator("script#ldjson-product").textContent())!);
-      // (Round 42) سعر كريفا بقرار المالك: 280 → 380، ثم +50 في ديسمبر 2026 → 430 ج.م.
-      expect(Number(schema.offers.price)).toBe(430);
+      // (Round 42) سعر كريفا بقرار المالك: 280 → 380، ثم +50 في ديسمبر 2026 → 409 ج.م. (تعديل الأسعار في 2026-12-26)
+      expect(Number(schema.offers.price)).toBe(409);
       expect(schema.offers.availability).toBe("https://schema.org/InStock");
       expect(schema.aggregateRating).toBeUndefined();
       expect(schema.review).toBeUndefined();
