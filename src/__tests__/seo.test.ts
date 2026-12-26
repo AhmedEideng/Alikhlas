@@ -200,7 +200,7 @@ describe("product metadata templates", () => {
 describe("Kreva product search context", () => {
   it("restores August 17 content with current price and stock, without ratings", async () => {
     const kreva = products.find((item) => item.id === "m-60")!;
-    expect(kreva.price).toBe(405);
+    expect(kreva.price).toBe(409);
     expect(kreva.slug).toBe("kreva-advanced-men-gel-50g");
     expect(kreva.titleLatin).toBeUndefined();
     expect(kreva.rating).toBeUndefined();
@@ -250,7 +250,7 @@ describe("high-opportunity product pages", () => {
 
     const hammerFaqs = getProductFAQs(byId("m-01"));
     expect(hammerFaqs.some((f) => f.question.includes("طريقة استعمال هامر أوف ثور"))).toBe(true);
-    expect(hammerFaqs.some((f) => f.answer.includes("545 جنيه"))).toBe(true);
+    expect(hammerFaqs.some((f) => f.answer.includes("549 جنيه"))).toBe(true);
 
     const doozFaqs = getProductFAQs(byId("m-07"));
     expect(doozFaqs.some((f) => f.question.includes("Dooz Gel"))).toBe(true);

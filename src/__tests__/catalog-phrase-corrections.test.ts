@@ -10,9 +10,9 @@ describe("phrase-only catalog corrections", () => {
     // المالك +50 ثم −30)، والتحقق بقى مربوطاً بالسعر الفعلي حتى لا
     // يصبح الاختبار مصدر حقيقة موازياً.
     for (const id of ["m-38", "m-46"]) {
-      expect(byId(id).price).toBe(275);
+      expect(byId(id).price).toBe(279);
       expect(byId(id).price).toBe(byId(id === "m-38" ? "m-46" : "m-38").price);
-      expect(getProductFAQs(byId(id)).some((faq) => faq.answer.includes("275 جنيه"))).toBe(true);
+      expect(getProductFAQs(byId(id)).some((faq) => faq.answer.includes("279 جنيه"))).toBe(true);
     }
     const copyFields = new Set(["description", "benefits", "ingredients", "usage"]);
     const fields = products.map((p) =>
@@ -83,7 +83,7 @@ describe("phrase-only catalog corrections", () => {
     // أُزيلت من م-06 وم-48. حقول غير نصية فقط (الأسعار والأسماء والـslugs
     // والصور والشارات والباقات كما هي) — البصمة اتحدّثت عن قصد.
     expect(createHash("sha256").update(JSON.stringify(fields)).digest("hex")).toBe(
-      "af981b2f3c86c5e01538b5ec835db0f271b968cfdbc52b5723ff5c69e59bb9c4",
+      "3137c8a5930b671c6b94eb8e80ab1720d1b9ac7c86a83960632d5fe645966f21",
     );
   });
   it("corrects discrete ingredient and language errors without removing the original descriptions", () => {
