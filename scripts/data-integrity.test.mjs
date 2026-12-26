@@ -223,7 +223,8 @@ try {
         description,
         "جل كريفا للرجال (Kreva Gel 50GM) هو تركيبة جل كريمي متخصصة ثنائية المفعول (ساخن وبارد) لدعم الأداء والتحكم في وقت العلاقة. يجمع زيت Cayenne Oil الذي ينشط…",
       );
-      assert.equal(product.price, 430);
+      // Price reduced by 25 EGP per owner request 2026-12-26 (was 430).
+      assert.equal(product.price, 405);
       assert.equal(product.stock, 5000);
       assert.equal(product.rating, undefined);
       assert.equal(product.reviews, undefined);
@@ -267,12 +268,12 @@ try {
   assert.ok(articles.length >= 0, "Articles array must be valid");
   const cialisFour = products.find((p) => p.id === "m-64");
   assert.equal(cialisFour?.slug, "cialis-tadalafil-20mg-4-tabs");
-  assert.equal(cialisFour.price, 500);
+  assert.equal(cialisFour.price, 475);
   assert.equal(siteConfig.isMerchantFeedExcluded(cialisFour), true);
   assert.ok(products.some((p) => p.id === "m-37" && p.slug === "cialis-tadalafil-20mg-30-tabs"));
   const overtime = products.find((p) => p.id === "m-08");
   assert.equal(overtime?.slug, "over-time-erection-delay-cards");
-  assert.equal(overtime.price, 400);
+  assert.equal(overtime.price, 375);
   assert.equal(overtime.stock, 5000);
   assert.equal(siteConfig.isMerchantFeedExcluded(overtime), true);
   // 🔗 لكل منتج رابط واحد نهائي — لا مسارات بديلة ولا تحويلات لها.

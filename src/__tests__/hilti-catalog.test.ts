@@ -15,7 +15,7 @@ describe("owner-approved HILTI catalogue update", () => {
     expect(women).toMatchObject({
       slug: "hilti-dark-chocolate-women-50g",
       category: "women",
-      price: 250,
+      price: 225,
       stock: 300,
       image: "/images/hilti-dark-chocolate-women-50g-brand.webp",
     });
@@ -32,7 +32,7 @@ describe("owner-approved HILTI catalogue update", () => {
   it("changes the men's price without changing its URL or stock", () => {
     expect(getProductById("m-15")).toMatchObject({
       slug: "hilti-dark-chocolate-men",
-      price: 250,
+      price: 225,
       stock: 5000,
     });
   });
@@ -45,10 +45,10 @@ describe("owner-approved HILTI catalogue update", () => {
   it("keeps structured price and FAQs aligned without invented review or safety claims", () => {
     const p = getProductById("w-26")!;
     const schema = productSchema(p);
-    expect(schema.offers).toMatchObject({ price: 250, priceCurrency: "EGP" });
+    expect(schema.offers).toMatchObject({ price: 225, priceCurrency: "EGP" });
     expect(schema).not.toHaveProperty("aggregateRating");
     const faq = getProductFAQs(p);
-    expect(faq[0].answer).toContain("250 جنيه");
+    expect(faq[0].answer).toContain("225 جنيه");
     expect(faq[0].answer).toContain("50 جم");
     expect(faq.some((q) => q.question === "هل المنتجات أصلية؟")).toBe(false);
     expect(p.description).not.toMatch(/يعالج|مضمون|آمن تمام|آمنة تمام|72 ساعة|سيلدينافيل/);

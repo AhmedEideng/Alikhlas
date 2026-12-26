@@ -36,6 +36,7 @@ import { articleSections } from "@/lib/article-blocks";
 import { ProductCard } from "@/components/ProductCard";
 import { TopicHub } from "@/components/TopicHub";
 import { topicForArticle, isPillarPath } from "@/data/topics";
+import { formatPolicyDate } from "@/lib/policy-format";
 import { assetUrl, thumbUrl } from "@/lib/cache";
 
 export const Route = createFileRoute("/education_/$slug")({
@@ -62,7 +63,7 @@ export const Route = createFileRoute("/education_/$slug")({
     type Product = NonNullable<ReturnType<typeof getProductById>>;
     const linkedProducts = productIds
       .map((id) => getProductById(id))
-      .filter((p): p is Product => Boolean(p))
+      .filter((p): p is Product => Boolean(p && p.stock > 0))
       .slice(0, 6);
 
     return { article, related, linkedProducts };
@@ -214,7 +215,8 @@ function ArticlePage() {
             <Clock className="h-4 w-4 text-primary" /> {article.readMin} دقائق قراءة
           </div>
           <div className="inline-flex items-center gap-2 rounded-full bg-white/80 px-4 py-2 text-sm font-bold text-muted-foreground shadow-sm border border-primary/10">
-            <CalendarDays className="h-4 w-4 text-primary" /> آخر تحديث: {article.updatedAt}
+            <CalendarDays className="h-4 w-4 text-primary" /> آخر تحديث:{" "}
+            {formatPolicyDate(article.updatedAt)}
           </div>
           {/* (2026-09-16) حلقة الانتشار: المحتوى التوعوي هو اللي بيتشارك
               "لحد يعرفه" — رسالة جاهزة (عنوان + لينك) بدون بيع */}

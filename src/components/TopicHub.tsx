@@ -95,7 +95,7 @@ export function TopicHub({
   const productLinks = satellites.productIds
     .filter((id) => id !== selfProductId)
     .map((id) => PRODUCT_BY_ID.get(id))
-    .filter((p): p is NonNullable<typeof p> => Boolean(p))
+    .filter((p): p is NonNullable<typeof p> => Boolean(p && p.stock > 0))
     .map((p) => ({
       slug: p.slug,
       label: p.name,

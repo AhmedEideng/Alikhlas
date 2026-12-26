@@ -555,7 +555,10 @@ export function getRelatedProducts<T extends RelatedCandidate>(
 ): T[] {
   const limit = options.limit ?? 4;
   const exclude = new Set([product.id, ...(options.exclude ?? [])]);
-  const candidates = sameCategory.filter((candidate) => !exclude.has(candidate.id));
+  // غير المتاح (stock = 0) لا يُقترح أبدًا.
+  const candidates = sameCategory.filter(
+    (candidate) => !exclude.has(candidate.id) && candidate.stock > 0,
+  );
   if (candidates.length === 0) return [];
 
   const usages = buildRelatedUsage(sameCategory);

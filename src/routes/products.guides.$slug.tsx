@@ -21,6 +21,7 @@ import {
 } from "@/lib/seo";
 import { useScrollTracking } from "@/hooks/use-scroll-tracking";
 import { trackViewItemList } from "@/lib/analytics";
+import { formatPolicyDate } from "@/lib/policy-format";
 
 export const Route = createFileRoute("/products/guides/$slug")({
   loader: async ({ params }) => {
@@ -41,7 +42,7 @@ export const Route = createFileRoute("/products/guides/$slug")({
     type Product = NonNullable<ReturnType<typeof getProductById>>;
     const selectedProducts = page.productIds
       .map((id) => getProductById(id))
-      .filter((product): product is Product => Boolean(product));
+      .filter((product): product is Product => Boolean(product && product.stock > 0));
 
     // Linked articles
     const { getArticlesForLandingPage } = await import("@/lib/internal-links");
@@ -283,7 +284,8 @@ function SeoLandingPageComponent() {
             <h2 className="text-xl font-black">المصادر والمراجع</h2>
             {page.updatedAt && (
               <p className="text-sm text-muted-foreground">
-                آخر تحديث للمحتوى: <time dateTime={page.updatedAt}>{page.updatedAt}</time>
+                آخر تحديث للمحتوى:{" "}
+                <time dateTime={page.updatedAt}>{formatPolicyDate(page.updatedAt)}</time>
               </p>
             )}
             <ol className="mt-3 list-inside list-decimal space-y-2">

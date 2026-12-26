@@ -767,6 +767,7 @@ async function prerender() {
           .join("");
         const pLinks = topic.productIds
           .filter((id) => id !== selfSlug)
+          .filter((id) => products.some((p) => p.id === id && p.stock > 0))
           .map((id) => {
             const slug = productSlugOf(id);
             return slug
@@ -854,7 +855,7 @@ async function prerender() {
           .filter((id) => !featuredIds.has(id) && !HOMEPAGE_EXCLUDED_PRODUCT_IDS.has(id))
           .slice(0, 3)
           .map(getProductById)
-          .filter(Boolean),
+          .filter((p) => p && p.stock > 0),
       }));
       const homeConcernBody = `<h2>احتياجك هو نقطة البداية</h2>${homeConcerns
         .map(
@@ -1584,7 +1585,7 @@ ${homeArticlesBody}
           .filter(Boolean);
         const linkedProducts = getProductsForArticle(article.slug)
           .map((id) => products.find((product) => product.id === id))
-          .filter(Boolean)
+          .filter((product) => product && product.stock > 0)
           .slice(0, 6);
 
         const articleJsonLd = {
@@ -1695,7 +1696,7 @@ ${homeArticlesBody}
         const body = `
           <article>
             <h1>${esc(article.title)}</h1>
-            <p><em>${esc(article.category)}، ${article.readMin} دقائق قراءة، آخر تحديث: ${esc(article.updatedAt || "")}</em></p>
+            <p><em>${esc(article.category)}، ${article.readMin} دقائق قراءة، آخر تحديث: ${esc(article.updatedAt ? policyFormat.formatPolicyDate(article.updatedAt) : "")}</em></p>
             ${
               article.image
                 ? `<figure><img src="${article.image.startsWith("http") ? article.image : assetUrl(article.image)}" alt="${esc(article.imageAlt || article.title)}" width="1280" height="720" loading="eager" fetchpriority="high" decoding="async" style="width:100%;height:auto;border-radius:16px;margin:16px 0" /></figure>`
@@ -1767,7 +1768,7 @@ ${homeArticlesBody}
         const canonical = `${SITE_URL}/products/guides/${page.slug}`;
         const selectedProducts = (page.productIds || [])
           .map((id) => products.find((p) => p.id === id))
-          .filter(Boolean);
+          .filter((p) => p && p.stock > 0);
         const linkedArticleSlugs = getArticlesForLandingPage(page.slug, page.title);
         const linkedArticles = linkedArticleSlugs
           .map((slug) => articles.find((article) => article.slug === slug))
@@ -1941,7 +1942,7 @@ ${homeArticlesBody}
             <section><p><strong>علامات الاختيار الواعي</strong></p><ul><li>اختيار واعٍ</li><li>شحن سري داخل مصر</li><li>تنبيه طبي واضح</li></ul></section>
             ${sections}
             ${comparison}
-            ${page.sources?.length ? `<section aria-label="مصادر الدليل"><h2>المصادر والمراجع</h2>${page.updatedAt ? `<p>آخر تحديث للمحتوى: <time datetime="${esc(page.updatedAt)}">${esc(page.updatedAt)}</time></p>` : ""}<ol>${page.sources.map((source) => `<li><a href="${esc(source.url)}" target="_blank" rel="noopener noreferrer">${esc(source.title)}</a>، ${esc(source.publisher)}</li>`).join("")}</ol></section>` : ""}
+            ${page.sources?.length ? `<section aria-label="مصادر الدليل"><h2>المصادر والمراجع</h2>${page.updatedAt ? `<p>آخر تحديث للمحتوى: <time datetime="${esc(page.updatedAt)}">${esc(policyFormat.formatPolicyDate(page.updatedAt))}</time></p>` : ""}<ol>${page.sources.map((source) => `<li><a href="${esc(source.url)}" target="_blank" rel="noopener noreferrer">${esc(source.title)}</a>، ${esc(source.publisher)}</li>`).join("")}</ol></section>` : ""}
             <h2>ابدأ من الأقسام الحالية</h2>
             <ul>${links}</ul>
             ${selectedProducts.length > 0 ? `<h2>منتجات مختارة مرتبطة بالبحث</h2><ul>${productsBody}</ul>` : ""}
