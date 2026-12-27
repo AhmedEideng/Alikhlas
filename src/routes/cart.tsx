@@ -20,13 +20,7 @@ import { useCart } from "@/hooks/use-cart";
 import { formatPrice } from "@/data/product-types";
 import { waLink, buildOrderMessage } from "@/lib/whatsapp";
 import { isValidEgyptianPhone, sanitizeInput, normalizeEgyptianPhone } from "@/lib/utils";
-import {
-  EGYPT_GOVERNORATES,
-  getShippingCost,
-  getShippingLabel,
-  FREE_SHIPPING_THRESHOLD,
-  qualifiesForFreeShipping,
-} from "@/lib/governorates";
+import { EGYPT_GOVERNORATES, getShippingLabel, FREE_SHIPPING_THRESHOLD } from "@/lib/governorates";
 import { submitToGoogleSheets, beaconOrderToSheets } from "@/lib/order-submit";
 import {
   trackCtaClick,
@@ -37,7 +31,8 @@ import {
   trackWhatsAppClick,
 } from "@/lib/analytics";
 import { toast } from "sonner";
-import { getNextTier, PROMO_TAGLINE, isPromotionEnabled } from "@/lib/promo";
+import { PROMO_TAGLINE, isPromotionEnabled } from "@/lib/promo";
+import { computeCartSummary } from "@/lib/cart-summary";
 import { BUNDLE_DISCOUNT_PERCENT } from "@/lib/site-config";
 import { assetUrl } from "@/lib/cache";
 import { Button } from "@/components/ui/Button";
@@ -85,19 +80,21 @@ function CartPage() {
   const [method, setMethod] = useState<OrderMethod>("whatsapp");
   const [submitting, setSubmitting] = useState(false);
 
-  // 🚚 حساب مصاريف الشحن حسب المحافظة المختارة مع دعم الشحن المجاني
-  const freeShippingApplied = qualifiesForFreeShipping(subtotalBeforeDiscount);
-  const shipping = customer.governorate
-    ? getShippingCost(customer.governorate, subtotalBeforeDiscount)
-    : 0;
-  const grandTotal = total + shipping;
+  // 🚚 الشحن حسب المحافظة + الشريحة التالية + الشحن المجاني (دالة نقية في cart-summary)
+  const {
+    freeShippingApplied,
+    shipping,
+    grandTotal,
+    nextTier,
+    amountToNext,
+    amountToFreeShipping,
+  } = computeCartSummary({
+    subtotalBeforeDiscount,
+    total,
+    governorate: customer.governorate,
+    appliedBundle: Boolean(appliedBundle),
+  });
   const funnel = useCheckoutFunnel("cart", items, grandTotal, shipping, items.length > 0);
-
-  // ☀️ شريحة الخصم التالية لتحفيز العميل على زيادة المشتريات
-  // (يتوقف العرض عند اكتمال باقة — الخصم المطبق وقتها هو خصم الباقة فقط)
-  const nextTier = appliedBundle ? null : getNextTier(subtotalBeforeDiscount);
-  const amountToNext = nextTier ? nextTier.threshold - subtotalBeforeDiscount : 0;
-  const amountToFreeShipping = Math.max(FREE_SHIPPING_THRESHOLD - subtotalBeforeDiscount, 0);
   const promoLive = isPromotionEnabled();
 
   // مزامنة السلة بالكتالوج المعتمد (اسم/سعر/مخزون/صورة):
