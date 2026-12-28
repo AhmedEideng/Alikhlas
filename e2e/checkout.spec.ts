@@ -613,14 +613,14 @@ test("multi-product WhatsApp message keeps each quantity next to its explicit la
   }
 });
 
-test("Kreva 409 stays synchronized through page, schema, cart and checkout", async ({
+test("Kreva 400 stays synchronized through page, schema, cart and checkout", async ({
   page,
   request,
 }) => {
   // 🔄 (2026-12-13) بقرار المالك: سوتارا (m-31) «غير متاح حاليًا» — سعرها يبقى
   // 380 في الكتالوج وصفحتها حية (Out of Stock في السكيما، شراء مقفول)، ومسار
-  // الشراء الكامل يُختبر بكريفا (m-60) الذي يشاركها نفس قيمة 409 ج.م.
-  const sotara = { id: "m-31", slug: "sotara-men-gel-50g", price: 409 };
+  // الشراء الكامل يُختبر بكريفا (m-60) الذي يشاركها نفس قيمة 400 ج.م.
+  const sotara = { id: "m-31", slug: "sotara-men-gel-50g", price: 400 };
   expect(catalog.find((p) => p.id === sotara.id)?.price).toBe(sotara.price);
   expect(catalog.find((p) => p.id === sotara.id)?.stock).toBe(0);
   const sotaraResponse = await request.get(`/products/${sotara.slug}`);
@@ -631,7 +631,7 @@ test("Kreva 409 stays synchronized through page, schema, cart and checkout", asy
   await expect(page.getByText("غير متاح").first()).toBeVisible();
   await expect(page.getByRole("button", { name: "إضافة للسلة", exact: true })).toHaveCount(0);
 
-  const cases = [{ id: "m-60", slug: "kreva-advanced-men-gel-50g", price: 409 }];
+  const cases = [{ id: "m-60", slug: "kreva-advanced-men-gel-50g", price: 400 }];
   let payload: Record<string, unknown> | undefined;
   await page.route("**/api/submit-order", async (route) => {
     payload = route.request().postDataJSON();
@@ -661,7 +661,7 @@ test("Kreva 409 stays synchronized through page, schema, cart and checkout", asy
   await page.getByPlaceholder("المدينة، الشارع، رقم العمارة").fill("القاهرة، عنوان اختبار محلي");
   await page.getByRole("button", { name: /تأكيد الطلب المباشر/ }).click();
   await expect(page).toHaveURL(/\/order-confirmed$/);
-  // 409 (كريفا) — سوتارا خارج السلة بقرار المالك (غير متاح حاليًا).
-  expect(payload?.subtotalBeforeDiscount).toBe(409);
+  // 400 (كريفا) — سوتارا خارج السلة بقرار المالك (غير متاح حاليًا).
+  expect(payload?.subtotalBeforeDiscount).toBe(400);
   expect(payload?.items).toEqual([expect.objectContaining({ id: "m-60", qty: 1 })]);
 });
