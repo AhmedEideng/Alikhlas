@@ -21,7 +21,7 @@ export const productCards: ProductCardView[] = [
     badge: "رائج",
     featured: true,
     badgeLabel: "تضخيم",
-    badgeClass: "bg-[#0b6b3a] text-white",
+    badgeClass: "bg-[#0b286b] text-white",
   },
   {
     id: "m-02",
@@ -35,7 +35,7 @@ export const productCards: ProductCardView[] = [
     image: "/images/boost-up-man-ginseng-maca-brand.webp",
     featured: true,
     badgeLabel: "طاقة وحيوية",
-    badgeClass: "bg-[#0b6b3a] text-white",
+    badgeClass: "bg-[#0b286b] text-white",
   },
   {
     id: "m-03",
@@ -49,7 +49,7 @@ export const productCards: ProductCardView[] = [
     image: "/images/powerfully-up-male-formula-brand.webp",
     featured: true,
     badgeLabel: "طاقة وحيوية",
-    badgeClass: "bg-[#0b6b3a] text-white",
+    badgeClass: "bg-[#0b286b] text-white",
   },
   {
     id: "m-04",
@@ -63,7 +63,7 @@ export const productCards: ProductCardView[] = [
     image: "/images/ginseng-1650-vitality-capsules-brand.webp",
     featured: true,
     badgeLabel: "طاقة وحيوية",
-    badgeClass: "bg-[#0b6b3a] text-white",
+    badgeClass: "bg-[#0b286b] text-white",
   },
   {
     id: "m-05",
@@ -77,7 +77,7 @@ export const productCards: ProductCardView[] = [
     image: "/images/deadly-shark-48000-delay-cream-brand.webp",
     featured: true,
     badgeLabel: "تأخير",
-    badgeClass: "bg-[#0b6b3a] text-white",
+    badgeClass: "bg-[#0b286b] text-white",
   },
   {
     id: "m-06",
@@ -90,7 +90,7 @@ export const productCards: ProductCardView[] = [
     emoji: "🧴",
     image: "/images/treand-delay-gel-50g-brand.webp",
     badgeLabel: "تأخير",
-    badgeClass: "bg-[#0b6b3a] text-white",
+    badgeClass: "bg-[#0b286b] text-white",
   },
   {
     id: "m-07",
@@ -104,7 +104,7 @@ export const productCards: ProductCardView[] = [
     image: "/images/dooz-14000-delay-cream-20g-brand.webp",
     featured: true,
     badgeLabel: "تأخير",
-    badgeClass: "bg-[#0b6b3a] text-white",
+    badgeClass: "bg-[#0b286b] text-white",
   },
   {
     id: "m-08",
@@ -117,7 +117,7 @@ export const productCards: ProductCardView[] = [
     emoji: "💊",
     image: "/images/over-time-erection-delay-cards-brand.webp",
     badgeLabel: "تأخير",
-    badgeClass: "bg-[#0b6b3a] text-white",
+    badgeClass: "bg-[#0b286b] text-white",
   },
   {
     id: "m-11",
@@ -130,7 +130,7 @@ export const productCards: ProductCardView[] = [
     emoji: "🍯",
     image: "/images/vitamax-doubleshot-energy-honey-brand.webp",
     badgeLabel: "انتصاب",
-    badgeClass: "bg-[#0b6b3a] text-white",
+    badgeClass: "bg-[#0b286b] text-white",
   },
   {
     id: "m-12",
@@ -144,7 +144,7 @@ export const productCards: ProductCardView[] = [
     image: "/images/royal-honey-gold-vip-pack-brand.webp",
     badge: "جديد",
     badgeLabel: "انتصاب",
-    badgeClass: "bg-[#0b6b3a] text-white",
+    badgeClass: "bg-[#0b286b] text-white",
   },
   {
     id: "m-13",
@@ -157,7 +157,7 @@ export const productCards: ProductCardView[] = [
     emoji: "🍯",
     image: "/images/king-royal-honey-plus-royal-jelly-brand.webp",
     badgeLabel: "انتصاب",
-    badgeClass: "bg-[#0b6b3a] text-white",
+    badgeClass: "bg-[#0b286b] text-white",
   },
   {
     id: "m-14",
@@ -170,7 +170,7 @@ export const productCards: ProductCardView[] = [
     emoji: "🍫",
     image: "/images/royal-chocolate-him-brand.webp",
     badgeLabel: "طاقة وحيوية",
-    badgeClass: "bg-[#0b6b3a] text-white",
+    badgeClass: "bg-[#0b286b] text-white",
   },
   {
     id: "m-15",
@@ -183,7 +183,7 @@ export const productCards: ProductCardView[] = [
     emoji: "🍫",
     image: "/images/hilti-dark-chocolate-men-brand.webp",
     badgeLabel: "طاقة وحيوية",
-    badgeClass: "bg-[#0b6b3a] text-white",
+    badgeClass: "bg-[#0b286b] text-white",
   },
   {
     id: "m-16",
@@ -196,7 +196,7 @@ export const productCards: ProductCardView[] = [
     emoji: "🍯",
     image: "/images/hard-leopard-royal-honey-brand.webp",
     badgeLabel: "انتصاب",
-    badgeClass: "bg-[#0b6b3a] text-white",
+    badgeClass: "bg-[#0b286b] text-white",
   },
   {
     id: "m-17",
@@ -209,7 +209,7 @@ export const productCards: ProductCardView[] = [
     emoji: "🧴",
     image: "/images/procomil-delay-cream-20g-brand.webp",
     badgeLabel: "تأخير",
-    badgeClass: "bg-[#0b6b3a] text-white",
+    badgeClass: "bg-[#0b286b] text-white",
   },
   {
     id: "m-18",
@@ -222,7 +222,7 @@ export const productCards: ProductCardView[] = [
     emoji: "🍯",
     image: "/images/golden-horse-royal-honey-natural-brand.webp",
     badgeLabel: "انتصاب",
-    badgeClass: "bg-[#0b6b3a] text-white",
+    badgeClass: "bg-[#0b286b] text-white",
   },
   {
     id: "m-19",
@@ -235,7 +235,7 @@ export const productCards: ProductCardView[] = [
     emoji: "🍯",
     image: "/images/australian-manuka-honey-75-brand.webp",
     badgeLabel: "انتصاب",
-    badgeClass: "bg-[#0b6b3a] text-white",
+    badgeClass: "bg-[#0b286b] text-white",
   },
   {
     id: "m-20",
@@ -250,7 +250,7 @@ export const productCards: ProductCardView[] = [
     badge: "رائج",
     featured: true,
     badgeLabel: "انتصاب",
-    badgeClass: "bg-[#0b6b3a] text-white",
+    badgeClass: "bg-[#0b286b] text-white",
   },
   {
     id: "m-21",
@@ -264,7 +264,7 @@ export const productCards: ProductCardView[] = [
     image: "/images/black-horse-caviar-honey-brand.webp",
     featured: true,
     badgeLabel: "انتصاب",
-    badgeClass: "bg-[#0b6b3a] text-white",
+    badgeClass: "bg-[#0b286b] text-white",
   },
   {
     id: "m-22",
@@ -279,7 +279,7 @@ export const productCards: ProductCardView[] = [
     badge: "جديد",
     featured: true,
     badgeLabel: "انتصاب",
-    badgeClass: "bg-[#0b6b3a] text-white",
+    badgeClass: "bg-[#0b286b] text-white",
   },
   {
     id: "m-23",
@@ -292,7 +292,7 @@ export const productCards: ProductCardView[] = [
     emoji: "🌙",
     image: "/images/honeymoon-herbal-honey-brand.webp",
     badgeLabel: "انتصاب",
-    badgeClass: "bg-[#0b6b3a] text-white",
+    badgeClass: "bg-[#0b286b] text-white",
   },
   {
     id: "m-24",
@@ -305,7 +305,7 @@ export const productCards: ProductCardView[] = [
     emoji: "🍯",
     image: "/images/super-royal-honey-top-pharma-brand.webp",
     badgeLabel: "انتصاب",
-    badgeClass: "bg-[#0b6b3a] text-white",
+    badgeClass: "bg-[#0b286b] text-white",
   },
   {
     id: "m-25",
@@ -318,7 +318,7 @@ export const productCards: ProductCardView[] = [
     emoji: "🦌",
     image: "/images/ghazala-rayqa-delay-tablets-brand.webp",
     badgeLabel: "تأخير",
-    badgeClass: "bg-[#0b6b3a] text-white",
+    badgeClass: "bg-[#0b286b] text-white",
   },
   {
     id: "m-26",
@@ -332,7 +332,7 @@ export const productCards: ProductCardView[] = [
     image: "/images/majestic-black-stallion-tablets-brand.webp",
     badge: "انتصاب وتأخير",
     badgeLabel: "تأخير",
-    badgeClass: "bg-[#0b6b3a] text-white",
+    badgeClass: "bg-[#0b286b] text-white",
   },
   {
     id: "m-27",
@@ -345,7 +345,7 @@ export const productCards: ProductCardView[] = [
     emoji: "🍯",
     image: "/images/xsteel-original-black-horse-honey-brand.webp",
     badgeLabel: "انتصاب",
-    badgeClass: "bg-[#0b6b3a] text-white",
+    badgeClass: "bg-[#0b286b] text-white",
   },
   {
     id: "m-28",
@@ -358,7 +358,7 @@ export const productCards: ProductCardView[] = [
     emoji: "🧴",
     image: "/images/stallion-delay-gel-men-brand.webp",
     badgeLabel: "تأخير",
-    badgeClass: "bg-[#0b6b3a] text-white",
+    badgeClass: "bg-[#0b286b] text-white",
   },
   {
     id: "m-29",
@@ -371,7 +371,7 @@ export const productCards: ProductCardView[] = [
     emoji: "🐂",
     image: "/images/toro-duro-delay-wipes-men-brand.webp",
     badgeLabel: "تأخير",
-    badgeClass: "bg-[#0b6b3a] text-white",
+    badgeClass: "bg-[#0b286b] text-white",
   },
   {
     id: "m-30",
@@ -385,7 +385,7 @@ export const productCards: ProductCardView[] = [
     image: "/images/emla-7-5-numbing-cream-brand.webp",
     badge: "طبي",
     badgeLabel: "تأخير",
-    badgeClass: "bg-[#0b6b3a] text-white",
+    badgeClass: "bg-[#0b286b] text-white",
   },
   {
     id: "m-31",
@@ -398,7 +398,7 @@ export const productCards: ProductCardView[] = [
     emoji: "🐯",
     image: "/images/sotara-men-gel-50g-brand.webp",
     badgeLabel: "تأخير",
-    badgeClass: "bg-[#0b6b3a] text-white",
+    badgeClass: "bg-[#0b286b] text-white",
   },
   {
     id: "m-32",
@@ -411,7 +411,7 @@ export const productCards: ProductCardView[] = [
     emoji: "✨",
     image: "/images/titan-gold-men-gel-brand.webp",
     badgeLabel: "تكبير",
-    badgeClass: "bg-[#e9b62c] text-[#04220f]",
+    badgeClass: "bg-[#e9b62c] text-[#040d22]",
   },
   {
     id: "m-34",
@@ -424,7 +424,7 @@ export const productCards: ProductCardView[] = [
     emoji: "💊",
     image: "/images/hard-on-190-sildenafil-dapoxetine-brand.webp",
     badgeLabel: "انتصاب + تأخير",
-    badgeClass: "bg-[#0b6b3a] text-white",
+    badgeClass: "bg-[#0b286b] text-white",
   },
   {
     id: "m-35",
@@ -437,7 +437,7 @@ export const productCards: ProductCardView[] = [
     emoji: "⏱️",
     image: "/images/uni-smart-90-delay-cream-brand.webp",
     badgeLabel: "تأخير",
-    badgeClass: "bg-[#0b6b3a] text-white",
+    badgeClass: "bg-[#0b286b] text-white",
   },
   {
     id: "m-36",
@@ -450,7 +450,7 @@ export const productCards: ProductCardView[] = [
     emoji: "🐍",
     image: "/images/vegal-extra-130-sildenafil-brand.webp",
     badgeLabel: "انتصاب",
-    badgeClass: "bg-[#0b6b3a] text-white",
+    badgeClass: "bg-[#0b286b] text-white",
   },
   {
     id: "m-37",
@@ -463,7 +463,7 @@ export const productCards: ProductCardView[] = [
     emoji: "💛",
     image: "/images/cialis-tadalafil-20mg-30-tabs-brand.webp",
     badgeLabel: "انتصاب",
-    badgeClass: "bg-[#0b6b3a] text-white",
+    badgeClass: "bg-[#0b286b] text-white",
   },
   {
     id: "m-38",
@@ -476,7 +476,7 @@ export const productCards: ProductCardView[] = [
     emoji: "🦂",
     image: "/images/power-36-golden-tablets-brand.webp",
     badgeLabel: "تأخير",
-    badgeClass: "bg-[#0b6b3a] text-white",
+    badgeClass: "bg-[#0b286b] text-white",
   },
   {
     id: "m-39",
@@ -489,7 +489,7 @@ export const productCards: ProductCardView[] = [
     emoji: "🌿",
     image: "/images/leech-miracle-men-cream-brand.webp",
     badgeLabel: "تكبير",
-    badgeClass: "bg-[#e9b62c] text-[#04220f]",
+    badgeClass: "bg-[#e9b62c] text-[#040d22]",
   },
   {
     id: "m-40",
@@ -502,7 +502,7 @@ export const productCards: ProductCardView[] = [
     emoji: "💎",
     image: "/images/dmas-chocolate-9-pieces-men-brand.webp",
     badgeLabel: "طاقة وحيوية",
-    badgeClass: "bg-[#0b6b3a] text-white",
+    badgeClass: "bg-[#0b286b] text-white",
   },
   {
     id: "m-42",
@@ -515,7 +515,7 @@ export const productCards: ProductCardView[] = [
     emoji: "🍯",
     image: "/images/red-bull-herbal-honey-12-sachets-brand.webp",
     badgeLabel: "انتصاب",
-    badgeClass: "bg-[#0b6b3a] text-white",
+    badgeClass: "bg-[#0b286b] text-white",
   },
   {
     id: "m-44",
@@ -528,7 +528,7 @@ export const productCards: ProductCardView[] = [
     emoji: "🧴",
     image: "/images/remans-dooz-14000-spray-vitamin-e-brand.webp",
     badgeLabel: "تأخير",
-    badgeClass: "bg-[#0b6b3a] text-white",
+    badgeClass: "bg-[#0b286b] text-white",
   },
   {
     id: "m-45",
@@ -541,7 +541,7 @@ export const productCards: ProductCardView[] = [
     emoji: "💊",
     image: "/images/viagra-pfizer-100mg-original-brand.webp",
     badgeLabel: "انتصاب",
-    badgeClass: "bg-[#0b6b3a] text-white",
+    badgeClass: "bg-[#0b286b] text-white",
   },
   {
     id: "m-46",
@@ -554,7 +554,7 @@ export const productCards: ProductCardView[] = [
     emoji: "💪",
     image: "/images/big-penis-usa-capsules-brand.webp",
     badgeLabel: "تكبير",
-    badgeClass: "bg-[#e9b62c] text-[#04220f]",
+    badgeClass: "bg-[#e9b62c] text-[#040d22]",
   },
   {
     id: "m-47",
@@ -567,7 +567,7 @@ export const productCards: ProductCardView[] = [
     emoji: "💊",
     image: "/images/levitra-100mg-vardenafil-brand.webp",
     badgeLabel: "انتصاب",
-    badgeClass: "bg-[#0b6b3a] text-white",
+    badgeClass: "bg-[#0b286b] text-white",
   },
   {
     id: "m-48",
@@ -581,7 +581,7 @@ export const productCards: ProductCardView[] = [
     image: "/images/titan-men-gel-special-brand.webp",
     badge: "جديد",
     badgeLabel: "تكبير",
-    badgeClass: "bg-[#e9b62c] text-[#04220f]",
+    badgeClass: "bg-[#e9b62c] text-[#040d22]",
   },
   {
     id: "m-49",
@@ -594,7 +594,7 @@ export const productCards: ProductCardView[] = [
     emoji: "💊",
     image: "/images/power-fully-up-advanced-tablets-brand.webp",
     badgeLabel: "طاقة وحيوية",
-    badgeClass: "bg-[#0b6b3a] text-white",
+    badgeClass: "bg-[#0b286b] text-white",
   },
   {
     id: "m-52",
@@ -609,7 +609,7 @@ export const productCards: ProductCardView[] = [
     badge: "انتصاب",
     featured: true,
     badgeLabel: "انتصاب",
-    badgeClass: "bg-[#0b6b3a] text-white",
+    badgeClass: "bg-[#0b286b] text-white",
   },
   {
     id: "m-54",
@@ -622,7 +622,7 @@ export const productCards: ProductCardView[] = [
     emoji: "🍫",
     image: "/images/ferrari-herbal-chocolate-men-brand.webp",
     badgeLabel: "طاقة وحيوية",
-    badgeClass: "bg-[#0b6b3a] text-white",
+    badgeClass: "bg-[#0b286b] text-white",
   },
   {
     id: "m-55",
@@ -635,7 +635,7 @@ export const productCards: ProductCardView[] = [
     emoji: "⏱️",
     image: "/images/procomil-delay-spray-indian-brand.webp",
     badgeLabel: "تأخير",
-    badgeClass: "bg-[#0b6b3a] text-white",
+    badgeClass: "bg-[#0b286b] text-white",
   },
   {
     id: "m-56",
@@ -649,7 +649,7 @@ export const productCards: ProductCardView[] = [
     image: "/images/dal-el-khair-cherry-honey-brand.webp",
     featured: true,
     badgeLabel: "انتصاب",
-    badgeClass: "bg-[#0b6b3a] text-white",
+    badgeClass: "bg-[#0b286b] text-white",
   },
   {
     id: "m-59",
@@ -662,7 +662,7 @@ export const productCards: ProductCardView[] = [
     emoji: "💜",
     image: "/images/lovezone-men-400mg-tablets-brand.webp",
     badgeLabel: "طاقة وحيوية",
-    badgeClass: "bg-[#0b6b3a] text-white",
+    badgeClass: "bg-[#0b286b] text-white",
   },
   {
     id: "m-60",
@@ -675,7 +675,7 @@ export const productCards: ProductCardView[] = [
     emoji: "🛡️",
     image: "/images/kreva-advanced-men-gel-50g-brand.webp",
     badgeLabel: "تأخير",
-    badgeClass: "bg-[#0b6b3a] text-white",
+    badgeClass: "bg-[#0b286b] text-white",
   },
   {
     id: "m-61",
@@ -688,7 +688,7 @@ export const productCards: ProductCardView[] = [
     emoji: "🍫",
     image: "/images/golden-turkish-chocolate-men-brand.webp",
     badgeLabel: "طاقة وحيوية",
-    badgeClass: "bg-[#0b6b3a] text-white",
+    badgeClass: "bg-[#0b286b] text-white",
   },
   {
     id: "m-62",
@@ -703,7 +703,7 @@ export const productCards: ProductCardView[] = [
     badge: "جديد",
     featured: true,
     badgeLabel: "تأخير",
-    badgeClass: "bg-[#0b6b3a] text-white",
+    badgeClass: "bg-[#0b286b] text-white",
   },
   {
     id: "m-63",
@@ -717,7 +717,7 @@ export const productCards: ProductCardView[] = [
     image: "/images/tri-force-30-capsules-brand.webp",
     badge: "جديد",
     badgeLabel: "طاقة وحيوية",
-    badgeClass: "bg-[#0b6b3a] text-white",
+    badgeClass: "bg-[#0b286b] text-white",
   },
   {
     id: "m-64",
@@ -730,7 +730,7 @@ export const productCards: ProductCardView[] = [
     emoji: "💊",
     image: "/images/cialis-tadalafil-20mg-4-tabs-brand.webp",
     badgeLabel: "انتصاب",
-    badgeClass: "bg-[#0b6b3a] text-white",
+    badgeClass: "bg-[#0b286b] text-white",
   },
   {
     id: "w-01",
@@ -745,7 +745,7 @@ export const productCards: ProductCardView[] = [
     badge: "رائج",
     featured: true,
     badgeLabel: "رغبة وإثارة",
-    badgeClass: "bg-[#e9b62c] text-[#04220f]",
+    badgeClass: "bg-[#e9b62c] text-[#040d22]",
   },
   {
     id: "w-02",
@@ -759,7 +759,7 @@ export const productCards: ProductCardView[] = [
     image: "/images/lady-era-women-drops-30ml-brand.webp",
     featured: true,
     badgeLabel: "رغبة وإثارة",
-    badgeClass: "bg-[#e9b62c] text-[#04220f]",
+    badgeClass: "bg-[#e9b62c] text-[#040d22]",
   },
   {
     id: "w-03",
@@ -773,7 +773,7 @@ export const productCards: ProductCardView[] = [
     image: "/images/spanish-fly-women-drops-15ml-brand.webp",
     featured: true,
     badgeLabel: "رغبة وإثارة",
-    badgeClass: "bg-[#e9b62c] text-[#04220f]",
+    badgeClass: "bg-[#e9b62c] text-[#040d22]",
   },
   {
     id: "w-04",
@@ -787,7 +787,7 @@ export const productCards: ProductCardView[] = [
     image: "/images/checoo-love-women-chocolate-brand.webp",
     featured: true,
     badgeLabel: "رغبة وإثارة",
-    badgeClass: "bg-[#e9b62c] text-[#04220f]",
+    badgeClass: "bg-[#e9b62c] text-[#040d22]",
   },
   {
     id: "w-05",
@@ -801,7 +801,7 @@ export const productCards: ProductCardView[] = [
     image: "/images/royal-honey-women-brand.webp",
     featured: true,
     badgeLabel: "رغبة وإثارة",
-    badgeClass: "bg-[#e9b62c] text-[#04220f]",
+    badgeClass: "bg-[#e9b62c] text-[#040d22]",
   },
   {
     id: "w-06",
@@ -814,7 +814,7 @@ export const productCards: ProductCardView[] = [
     emoji: "🍓",
     image: "/images/sexlove-women-gum-brand.webp",
     badgeLabel: "رغبة وإثارة",
-    badgeClass: "bg-[#e9b62c] text-[#04220f]",
+    badgeClass: "bg-[#e9b62c] text-[#040d22]",
   },
   {
     id: "w-07",
@@ -829,7 +829,7 @@ export const productCards: ProductCardView[] = [
     badge: "رغبة وإثارة",
     featured: true,
     badgeLabel: "رغبة وإثارة",
-    badgeClass: "bg-[#e9b62c] text-[#04220f]",
+    badgeClass: "bg-[#e9b62c] text-[#040d22]",
   },
   {
     id: "w-08",
@@ -842,7 +842,7 @@ export const productCards: ProductCardView[] = [
     emoji: "☕",
     image: "/images/coffemix-caviar-women-coffee-brand.webp",
     badgeLabel: "رغبة وإثارة",
-    badgeClass: "bg-[#e9b62c] text-[#04220f]",
+    badgeClass: "bg-[#e9b62c] text-[#040d22]",
   },
   {
     id: "w-09",
@@ -855,7 +855,7 @@ export const productCards: ProductCardView[] = [
     emoji: "💧",
     image: "/images/lipo-6-women-honey-10ml-brand.webp",
     badgeLabel: "رغبة وإثارة",
-    badgeClass: "bg-[#e9b62c] text-[#04220f]",
+    badgeClass: "bg-[#e9b62c] text-[#040d22]",
   },
   {
     id: "w-10",
@@ -868,7 +868,7 @@ export const productCards: ProductCardView[] = [
     emoji: "💖",
     image: "/images/beauty-love-women-gum-brand.webp",
     badgeLabel: "رغبة وإثارة",
-    badgeClass: "bg-[#e9b62c] text-[#04220f]",
+    badgeClass: "bg-[#e9b62c] text-[#040d22]",
   },
   {
     id: "w-11",
@@ -881,7 +881,7 @@ export const productCards: ProductCardView[] = [
     emoji: "🍬",
     image: "/images/spanish-fly-forte-women-gum-brand.webp",
     badgeLabel: "رغبة وإثارة",
-    badgeClass: "bg-[#e9b62c] text-[#04220f]",
+    badgeClass: "bg-[#e9b62c] text-[#040d22]",
   },
   {
     id: "w-12",
@@ -894,7 +894,7 @@ export const productCards: ProductCardView[] = [
     emoji: "🍫",
     image: "/images/royal-chocolate-her-brand.webp",
     badgeLabel: "رغبة وإثارة",
-    badgeClass: "bg-[#e9b62c] text-[#04220f]",
+    badgeClass: "bg-[#e9b62c] text-[#040d22]",
   },
   {
     id: "w-13",
@@ -907,7 +907,7 @@ export const productCards: ProductCardView[] = [
     emoji: "🍬",
     image: "/images/golden-women-gum-30-pieces-brand.webp",
     badgeLabel: "رغبة وإثارة",
-    badgeClass: "bg-[#e9b62c] text-[#04220f]",
+    badgeClass: "bg-[#e9b62c] text-[#040d22]",
   },
   {
     id: "w-14",
@@ -920,7 +920,7 @@ export const productCards: ProductCardView[] = [
     emoji: "💗",
     image: "/images/aromal-women-emollient-gel-brand.webp",
     badgeLabel: "ترطيب",
-    badgeClass: "bg-[#e9b62c] text-[#04220f]",
+    badgeClass: "bg-[#e9b62c] text-[#040d22]",
   },
   {
     id: "w-15",
@@ -935,7 +935,7 @@ export const productCards: ProductCardView[] = [
     badge: "رائج",
     featured: true,
     badgeLabel: "رغبة وإثارة",
-    badgeClass: "bg-[#e9b62c] text-[#04220f]",
+    badgeClass: "bg-[#e9b62c] text-[#040d22]",
   },
   {
     id: "w-16",
@@ -948,7 +948,7 @@ export const productCards: ProductCardView[] = [
     emoji: "🧴",
     image: "/images/argi-fem-women-gel-50g-brand.webp",
     badgeLabel: "ترطيب",
-    badgeClass: "bg-[#e9b62c] text-[#04220f]",
+    badgeClass: "bg-[#e9b62c] text-[#040d22]",
   },
   {
     id: "w-17",
@@ -961,7 +961,7 @@ export const productCards: ProductCardView[] = [
     emoji: "💊",
     image: "/images/viagra-women-20-tablets-brand.webp",
     badgeLabel: "دعم الرغبة",
-    badgeClass: "bg-[#e9b62c] text-[#04220f]",
+    badgeClass: "bg-[#e9b62c] text-[#040d22]",
   },
   {
     id: "w-18",
@@ -974,7 +974,7 @@ export const productCards: ProductCardView[] = [
     emoji: "🌸",
     image: "/images/lovezone-women-drops-brand.webp",
     badgeLabel: "رغبة وإثارة",
-    badgeClass: "bg-[#e9b62c] text-[#04220f]",
+    badgeClass: "bg-[#e9b62c] text-[#040d22]",
   },
   {
     id: "w-19",
@@ -987,7 +987,7 @@ export const productCards: ProductCardView[] = [
     emoji: "🍫",
     image: "/images/ferrari-women-chocolate-brand.webp",
     badgeLabel: "رغبة وإثارة",
-    badgeClass: "bg-[#e9b62c] text-[#04220f]",
+    badgeClass: "bg-[#e9b62c] text-[#040d22]",
   },
   {
     id: "w-20",
@@ -1000,7 +1000,7 @@ export const productCards: ProductCardView[] = [
     emoji: "💧",
     image: "/images/paxtone-max-filler-cream-brand.webp",
     badgeLabel: "تكبير وشد",
-    badgeClass: "bg-[#e9b62c] text-[#04220f]",
+    badgeClass: "bg-[#e9b62c] text-[#040d22]",
   },
   {
     id: "w-21",
@@ -1013,7 +1013,7 @@ export const productCards: ProductCardView[] = [
     emoji: "🍒",
     image: "/images/marcin-cherry-women-gum-brand.webp",
     badgeLabel: "رغبة وإثارة",
-    badgeClass: "bg-[#e9b62c] text-[#04220f]",
+    badgeClass: "bg-[#e9b62c] text-[#040d22]",
   },
   {
     id: "w-22",
@@ -1026,7 +1026,7 @@ export const productCards: ProductCardView[] = [
     emoji: "💙",
     image: "/images/lovezone-women-380mg-tablets-brand.webp",
     badgeLabel: "رغبة وإثارة",
-    badgeClass: "bg-[#e9b62c] text-[#04220f]",
+    badgeClass: "bg-[#e9b62c] text-[#040d22]",
   },
   {
     id: "w-23",
@@ -1039,7 +1039,7 @@ export const productCards: ProductCardView[] = [
     emoji: "❤️",
     image: "/images/toro-duro-delay-wipes-women-brand.webp",
     badgeLabel: "رغبة وإثارة",
-    badgeClass: "bg-[#e9b62c] text-[#04220f]",
+    badgeClass: "bg-[#e9b62c] text-[#040d22]",
   },
   {
     id: "w-25",
@@ -1053,7 +1053,7 @@ export const productCards: ProductCardView[] = [
     image: "/images/pink-shot-women-drops-30ml-brand.webp",
     badge: "جديد",
     badgeLabel: "رغبة وإثارة",
-    badgeClass: "bg-[#e9b62c] text-[#04220f]",
+    badgeClass: "bg-[#e9b62c] text-[#040d22]",
   },
   {
     id: "w-26",
@@ -1067,7 +1067,7 @@ export const productCards: ProductCardView[] = [
     image: "/images/hilti-dark-chocolate-women-50g-brand.webp",
     badge: "جديد",
     badgeLabel: "رغبة وإثارة",
-    badgeClass: "bg-[#e9b62c] text-[#04220f]",
+    badgeClass: "bg-[#e9b62c] text-[#040d22]",
   },
   {
     id: "d-01",
@@ -1082,7 +1082,7 @@ export const productCards: ProductCardView[] = [
     badge: "جهاز معتمد",
     featured: true,
     badgeLabel: "VED للانتصاب",
-    badgeClass: "bg-[#e9b62c] text-[#04220f]",
+    badgeClass: "bg-[#e9b62c] text-[#040d22]",
   },
   {
     id: "d-02",
@@ -1097,7 +1097,7 @@ export const productCards: ProductCardView[] = [
     badge: "رائج",
     featured: true,
     badgeLabel: "VED للانتصاب",
-    badgeClass: "bg-[#e9b62c] text-[#04220f]",
+    badgeClass: "bg-[#e9b62c] text-[#040d22]",
   },
   {
     id: "d-05",
@@ -1110,7 +1110,7 @@ export const productCards: ProductCardView[] = [
     emoji: "⚙️",
     image: "/images/sawft-manual-ved-pump-brand.webp",
     badgeLabel: "VED للانتصاب",
-    badgeClass: "bg-[#e9b62c] text-[#04220f]",
+    badgeClass: "bg-[#e9b62c] text-[#040d22]",
   },
   {
     id: "d-06",
@@ -1123,7 +1123,7 @@ export const productCards: ProductCardView[] = [
     emoji: "📏",
     image: "/images/proextender-traction-device-brand.webp",
     badgeLabel: "VED للانتصاب",
-    badgeClass: "bg-[#e9b62c] text-[#04220f]",
+    badgeClass: "bg-[#e9b62c] text-[#040d22]",
   },
   {
     id: "d-07",
@@ -1136,7 +1136,7 @@ export const productCards: ProductCardView[] = [
     emoji: "🔋",
     image: "/images/konsa-electric-ved-pump-brand.webp",
     badgeLabel: "VED للانتصاب",
-    badgeClass: "bg-[#e9b62c] text-[#04220f]",
+    badgeClass: "bg-[#e9b62c] text-[#040d22]",
   },
   {
     id: "d-08",
@@ -1151,6 +1151,6 @@ export const productCards: ProductCardView[] = [
     badge: "٩ سرعات",
     featured: true,
     badgeLabel: "VED للانتصاب",
-    badgeClass: "bg-[#e9b62c] text-[#04220f]",
+    badgeClass: "bg-[#e9b62c] text-[#040d22]",
   },
 ];

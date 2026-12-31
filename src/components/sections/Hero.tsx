@@ -104,7 +104,7 @@ export function Hero() {
         <div className="mx-auto mt-6 flex w-full max-w-[22rem] flex-col items-stretch gap-2.5 sm:mt-7 sm:w-auto sm:max-w-none sm:flex-row sm:items-center sm:justify-center sm:gap-4">
           <Link
             to="/products/men"
-            className="inline-flex items-center justify-center gap-2 rounded-[2px] bg-[linear-gradient(180deg,#12543a_0%,#0b3b26_100%)] px-7 py-3 text-[13.5px] font-extrabold text-[#f7f1e3] shadow-[0_18px_34px_-22px_rgba(11,59,38,0.85)] transition-[filter,transform] duration-200 hover:brightness-[1.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pine-800 focus-visible:ring-offset-2 focus-visible:ring-offset-[#f7f1e3] sm:py-3.5 sm:text-[14.5px]"
+            className="inline-flex items-center justify-center gap-2 rounded-[2px] bg-[linear-gradient(180deg,#122654_0%,#0b193b_100%)] px-7 py-3 text-[13.5px] font-extrabold text-[#f7f1e3] shadow-[0_18px_34px_-22px_rgba(11,25,59,0.85)] transition-[filter,transform] duration-200 hover:brightness-[1.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pine-800 focus-visible:ring-offset-2 focus-visible:ring-offset-[#f7f1e3] sm:py-3.5 sm:text-[14.5px]"
           >
             اختار من الأقسام
             <ArrowLeft aria-hidden="true" className="size-4" />

@@ -586,7 +586,7 @@ function ProductPage() {
                   أخضرين متساويين كانا يتزاحمان مع زر المشاركة والكمية. */}
                     <div className="mt-2 grid gap-2 sm:grid-cols-2">
                       <Button
-                        className="gap-2 px-5 py-3.5 text-[15px] font-black shadow-[0_16px_36px_-28px_rgba(11,59,38,0.8)] transition-smooth hover:brightness-110"
+                        className="gap-2 px-5 py-3.5 text-[15px] font-black shadow-[0_16px_36px_-28px_rgba(11,25,59,0.8)] transition-smooth hover:brightness-110"
                         variant="brand"
                         size="none"
                         onClick={handleAddToCart}

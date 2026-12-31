@@ -36,7 +36,7 @@ export function ProductHeader({
   return (
     <header
       data-product-header
-      className="relative mb-5 overflow-hidden rounded-[1.6rem] bg-emerald-royal-115 text-white shadow-[0_28px_70px_-42px_rgba(3,42,23,0.95)] ring-1 ring-gold/25 md:mb-6 md:rounded-[2rem]"
+      className="relative mb-5 overflow-hidden rounded-[1.6rem] bg-emerald-royal-115 text-white shadow-[0_28px_70px_-42px_rgba(3,15,42,0.95)] ring-1 ring-gold/25 md:mb-6 md:rounded-[2rem]"
     >
       {/* نصّال ذهبي علوي — التوقيع البصري للهوية */}
       <span aria-hidden="true" className="absolute inset-x-0 top-0 h-px hairline-gold-product" />
@@ -167,7 +167,7 @@ export function CatalogBand({
   return (
     <section
       data-page-hero
-      className="relative mb-5 overflow-hidden rounded-[1.6rem] bg-emerald-royal-115 text-white shadow-[0_26px_64px_-40px_rgba(3,42,23,0.9)] ring-1 ring-gold/25 md:mb-6 md:rounded-[2rem]"
+      className="relative mb-5 overflow-hidden rounded-[1.6rem] bg-emerald-royal-115 text-white shadow-[0_26px_64px_-40px_rgba(3,15,42,0.9)] ring-1 ring-gold/25 md:mb-6 md:rounded-[2rem]"
     >
       <span aria-hidden="true" className="absolute inset-x-0 top-0 h-px hairline-gold-product" />
       <span

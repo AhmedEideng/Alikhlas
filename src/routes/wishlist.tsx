@@ -416,7 +416,7 @@ function WishlistPage() {
                   type="button"
                   onClick={handleAddAllToCart}
                   disabled={totalAvailable === 0}
-                  className="inline-flex items-center gap-2 rounded-full bg-gradient-brand px-6 py-3 text-sm font-black text-primary-foreground shadow-[0_18px_40px_-34px_rgba(11,59,38,0.55)] transition-all hover:scale-105 disabled:cursor-not-allowed disabled:opacity-50"
+                  className="inline-flex items-center gap-2 rounded-full bg-gradient-brand px-6 py-3 text-sm font-black text-primary-foreground shadow-[0_18px_40px_-34px_rgba(11,25,59,0.55)] transition-all hover:scale-105 disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   <ShoppingCart className="h-4 w-4" />
                   أضف الكل للسلة

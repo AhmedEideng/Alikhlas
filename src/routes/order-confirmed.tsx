@@ -64,7 +64,7 @@ function OrderConfirmedPage() {
         <div className="grid grid-cols-2 gap-3 pt-2">
           <Link
             to="/"
-            className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-brand px-5 py-3 text-sm font-bold text-primary-foreground shadow-[0_18px_40px_-34px_rgba(11,59,38,0.55)] hover:scale-[1.02] transition-smooth"
+            className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-brand px-5 py-3 text-sm font-bold text-primary-foreground shadow-[0_18px_40px_-34px_rgba(11,25,59,0.55)] hover:scale-[1.02] transition-smooth"
           >
             <Home className="h-4 w-4" /> الصفحة الرئيسية
           </Link>

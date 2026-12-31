@@ -306,7 +306,7 @@ export function CustomerReviews({
             <button
               type="submit"
               disabled={submitting || rating < 1 || !textValid}
-              className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-full bg-gradient-brand px-6 py-3.5 text-sm font-bold text-primary-foreground shadow-[0_18px_40px_-34px_rgba(11,59,38,0.55)] transition-smooth hover:scale-[1.01] disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:scale-100"
+              className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-full bg-gradient-brand px-6 py-3.5 text-sm font-bold text-primary-foreground shadow-[0_18px_40px_-34px_rgba(11,25,59,0.55)] transition-smooth hover:scale-[1.01] disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:scale-100"
             >
               {submitting ? (
                 <>

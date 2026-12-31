@@ -30,7 +30,7 @@ function ArticleCard({ a, priority = false }: { a: ArticleMeta; priority?: boole
     <Link
       to="/education/$slug"
       params={{ slug: a.slug }}
-      className="group flex flex-col rounded-2xl border bg-card overflow-hidden transition-smooth hover:-translate-y-1 hover:shadow-[0_18px_40px_-34px_rgba(11,59,38,0.55)]"
+      className="group flex flex-col rounded-2xl border bg-card overflow-hidden transition-smooth hover:-translate-y-1 hover:shadow-[0_18px_40px_-34px_rgba(11,25,59,0.55)]"
     >
       {a.image && !isError ? (
         <div className="aspect-video bg-gradient-soft overflow-hidden">
@@ -115,7 +115,7 @@ function EducationIndex() {
       </article>
 
       {articles.length === 0 ? (
-        <div className="mx-auto max-w-2xl rounded-[2rem] border border-gold-soft bg-cream-soft-55 p-8 text-center shadow-[0_18px_40px_-34px_rgba(11,59,38,0.55)] md:p-12">
+        <div className="mx-auto max-w-2xl rounded-[2rem] border border-gold-soft bg-cream-soft-55 p-8 text-center shadow-[0_18px_40px_-34px_rgba(11,25,59,0.55)] md:p-12">
           <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl border border-gold-soft bg-white text-primary">
             <BookOpen className="h-8 w-8" />
           </div>

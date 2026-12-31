@@ -432,7 +432,7 @@ function CartPage() {
           </div>
         </div>
 
-        <aside className="flex h-fit w-full max-w-full flex-col space-y-5 rounded-3xl border border-ivory-200 bg-ivory-fade p-4 shadow-[0_18px_40px_-34px_rgba(11,59,38,0.55)] sm:p-6 lg:sticky lg:top-24 lg:w-1/3">
+        <aside className="flex h-fit w-full max-w-full flex-col space-y-5 rounded-3xl border border-ivory-200 bg-ivory-fade p-4 shadow-[0_18px_40px_-34px_rgba(11,25,59,0.55)] sm:p-6 lg:sticky lg:top-24 lg:w-1/3">
           {/* Order Summary (Moved to top as requested for better UX) */}
           <div className="order-1 space-y-2 border-b pb-5 mb-1">
             <h2 className="mb-4 flex items-center gap-2 text-lg font-black sm:text-xl">
@@ -605,7 +605,7 @@ function CartPage() {
             <Button
               variant="bare"
               size="none"
-              className={`w-full mt-6 px-4 py-3.5 font-black text-white shadow-[0_16px_34px_-20px_rgba(11,59,38,0.75)] transition-all duration-300 active:scale-[0.98] sm:px-6 sm:py-4 disabled:opacity-60 disabled:cursor-wait gap-2 text-sm sm:text-base ${method === "whatsapp" ? "bg-wa-grad hover:brightness-105" : "bg-gradient-brand"}`}
+              className={`w-full mt-6 px-4 py-3.5 font-black text-white shadow-[0_16px_34px_-20px_rgba(11,25,59,0.75)] transition-all duration-300 active:scale-[0.98] sm:px-6 sm:py-4 disabled:opacity-60 disabled:cursor-wait gap-2 text-sm sm:text-base ${method === "whatsapp" ? "bg-wa-grad hover:brightness-105" : "bg-gradient-brand"}`}
               onClick={checkout}
               disabled={submitting || overOrderLimit}
             >

@@ -57,7 +57,7 @@ export function ProductsTabs() {
           <div
             role="tablist"
             aria-label="أقسام المنتجات"
-            className="flex w-full max-w-xl items-center gap-1 rounded-full border border-gold-sand bg-ivory-warm p-1.5 shadow-[0_12px_26px_-24px_rgba(6,78,43,0.9)] sm:w-auto"
+            className="flex w-full max-w-xl items-center gap-1 rounded-full border border-gold-sand bg-ivory-warm p-1.5 shadow-[0_12px_26px_-24px_rgba(6,28,78,0.9)] sm:w-auto"
           >
             {TABS.map((tab) => {
               const active = activeTab === tab.key;
@@ -70,7 +70,7 @@ export function ProductsTabs() {
                   onClick={() => setActiveTab(tab.key)}
                   className={`inline-flex flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-2.5 text-[12px] font-black transition-all duration-300 sm:flex-none sm:gap-2 sm:px-4 sm:text-[12.5px] ${
                     active
-                      ? "bg-white text-emerald-deep shadow-[0_10px_20px_-14px_rgba(6,78,43,0.8)] ring-1 ring-gold/50"
+                      ? "bg-white text-emerald-deep shadow-[0_10px_20px_-14px_rgba(6,28,78,0.8)] ring-1 ring-gold/50"
                       : "text-bronze-ink hover:text-gold-ink"
                   }`}
                 >
@@ -106,7 +106,7 @@ export function ProductsTabs() {
         <div className="mt-7 flex justify-center">
           <Link
             to={`/products/${activeTab}`}
-            className="inline-flex items-center gap-2 rounded-full bg-cta-deep px-7 py-3 text-[13px] font-black text-white shadow-[0_18px_34px_-24px_rgba(6,78,43,0.95)] ring-1 ring-inset ring-gold/45 transition-all duration-300 hover:brightness-[1.06] sm:text-sm"
+            className="inline-flex items-center gap-2 rounded-full bg-cta-deep px-7 py-3 text-[13px] font-black text-white shadow-[0_18px_34px_-24px_rgba(6,28,78,0.95)] ring-1 ring-inset ring-gold/45 transition-all duration-300 hover:brightness-[1.06] sm:text-sm"
           >
             عرض كل منتجات القسم
             <ArrowLeft aria-hidden="true" className="size-4" />

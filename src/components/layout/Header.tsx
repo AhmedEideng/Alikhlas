@@ -169,7 +169,7 @@ export function Header() {
     <>
       <header
         className={`fixed inset-x-0 top-0 z-40 w-full border-b border-ivory-200 bg-ivory-50/95 backdrop-blur-md transition-transform duration-300 ease-in-out ${isVisible ? "translate-y-0" : "-translate-y-full"} ${
-          isVisible ? "shadow-[0_10px_30px_-26px_rgba(11,59,38,0.6)]" : ""
+          isVisible ? "shadow-[0_10px_30px_-26px_rgba(11,25,59,0.6)]" : ""
         }`}
       >
         {/* خيط ذهبي رقيق — نفس توقيع الرأس والفوتر */}

@@ -86,7 +86,7 @@ export function ShopByConcern() {
             <li
               key={concern.label}
               data-concern-label={concern.label}
-              className="group flex flex-col rounded-3xl bg-white p-3 sm:p-3.5 ring-1 ring-gold-soft shadow-[0_14px_30px_-24px_rgba(6,78,43,0.45)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_22px_40px_-26px_rgba(6,78,43,0.5)] hover:ring-gold sm:p-4"
+              className="group flex flex-col rounded-3xl bg-white p-3 sm:p-3.5 ring-1 ring-gold-soft shadow-[0_14px_30px_-24px_rgba(6,28,78,0.45)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_22px_40px_-26px_rgba(6,28,78,0.5)] hover:ring-gold sm:p-4"
             >
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">
@@ -112,7 +112,7 @@ export function ShopByConcern() {
                     <Link
                       to="/products/$slug"
                       params={{ slug: prod.slug }}
-                      className="block overflow-hidden rounded-xl bg-white ring-1 ring-gold-soft transition-all duration-300 hover:-translate-y-0.5 hover:ring-gold hover:shadow-[0_12px_22px_-16px_rgba(6,78,43,0.6)]"
+                      className="block overflow-hidden rounded-xl bg-white ring-1 ring-gold-soft transition-all duration-300 hover:-translate-y-0.5 hover:ring-gold hover:shadow-[0_12px_22px_-16px_rgba(6,28,78,0.6)]"
                       aria-label={`عرض تفاصيل ${prod.name}`}
                       title={prod.name}
                     >

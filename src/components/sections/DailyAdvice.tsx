@@ -15,7 +15,7 @@ export function DailyAdvice() {
   return (
     <section className="py-6 md:py-8">
       <div className="container mx-auto px-4">
-        <div className="relative overflow-hidden rounded-[2.5rem] border border-gold-soft bg-cream-mid p-7 shadow-[0_20px_50px_-40px_rgba(11,59,38,0.6)] md:p-10">
+        <div className="relative overflow-hidden rounded-[2.5rem] border border-gold-soft bg-cream-mid p-7 shadow-[0_20px_50px_-40px_rgba(11,25,59,0.6)] md:p-10">
           {/* ✨ خيط ذهبي رقيق أعلى البطاقة */}
           <div
             aria-hidden

@@ -162,7 +162,7 @@ export const PROMO_TIERS: PromoTier[] = [
     label: "15%",
     icon: "🎁",
     name: "هدية رأس السنة",
-    color: "from-[#0d7a43] to-[#064e2b]",
+    color: "from-[#0d2e7a] to-[#061c4e]",
   },
   {
     threshold: 1000,
@@ -170,7 +170,7 @@ export const PROMO_TIERS: PromoTier[] = [
     label: "10%",
     icon: "🎁",
     name: "بادئ السنة الجديدة",
-    color: "from-[#0b6b3a] to-[#095930]",
+    color: "from-[#0b286b] to-[#092159]",
   },
 ];
 

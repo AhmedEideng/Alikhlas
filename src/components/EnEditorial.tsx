@@ -26,7 +26,7 @@ export function EnEditorial({
       id={id}
       dir="ltr"
       lang="en"
-      className="mt-10 rounded-[2rem] border border-gold-soft/70 bg-cream-fade-160 p-6 text-left shadow-[0_18px_40px_-34px_rgba(11,59,38,0.45)] md:p-9"
+      className="mt-10 rounded-[2rem] border border-gold-soft/70 bg-cream-fade-160 p-6 text-left shadow-[0_18px_40px_-34px_rgba(11,25,59,0.45)] md:p-9"
     >
       <h2 className="text-start text-2xl font-black leading-tight text-emerald-ink md:text-[1.7rem]">
         {title}
@@ -37,7 +37,7 @@ export function EnEditorial({
         {sections.map((section, index) => (
           <article
             key={section.title ?? `section-${index}`}
-            className="rounded-2xl border border-primary/12 bg-white/85 p-5 shadow-[0_16px_36px_-32px_rgba(11,59,38,0.5)]"
+            className="rounded-2xl border border-primary/12 bg-white/85 p-5 shadow-[0_16px_36px_-32px_rgba(11,25,59,0.5)]"
           >
             {section.title ? (
               <div className="mb-2.5 flex items-start gap-2.5">

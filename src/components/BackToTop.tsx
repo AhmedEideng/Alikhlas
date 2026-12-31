@@ -33,7 +33,7 @@ export function BackToTop() {
     <button
       onClick={scrollToTop}
       aria-label="العودة للأعلى"
-      className={`fixed bottom-20 right-5 z-40 flex h-10 w-10 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-[0_18px_40px_-34px_rgba(11,59,38,0.55)] transition-all duration-300 hover:scale-110 hover:bg-primary/90 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 ${
+      className={`fixed bottom-20 right-5 z-40 flex h-10 w-10 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-[0_18px_40px_-34px_rgba(11,25,59,0.55)] transition-all duration-300 hover:scale-110 hover:bg-primary/90 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 ${
         isVisible ? "translate-y-0 opacity-100" : "translate-y-16 opacity-0 pointer-events-none"
       }`}
     >

@@ -119,7 +119,7 @@ function GuidesHub() {
             key={guide.slug}
             to="/products/guides/$slug"
             params={{ slug: guide.slug }}
-            className="group flex flex-col rounded-2xl border bg-card p-5 transition-smooth hover:-translate-y-1 hover:shadow-[0_18px_40px_-34px_rgba(11,59,38,0.55)]"
+            className="group flex flex-col rounded-2xl border bg-card p-5 transition-smooth hover:-translate-y-1 hover:shadow-[0_18px_40px_-34px_rgba(11,25,59,0.55)]"
           >
             <span className="mb-2 inline-flex w-fit items-center gap-1.5 rounded-full bg-primary/10 px-3 py-1 text-[11px] font-black text-primary">
               {guide.primaryKeyword}
