@@ -64,7 +64,7 @@ export function ProductCard({
 
   return (
     <article
-      className="product-card-deferred group relative flex h-full flex-col overflow-hidden rounded-[1.5rem] bg-card shadow-[0_1px_2px_rgba(6,78,43,0.05),0_12px_30px_-26px_rgba(6,78,43,0.5)] ring-1 ring-gold-chip transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_30px_52px_-32px_rgba(6,78,43,0.5)] hover:ring-gold/70"
+      className="product-card-deferred group relative flex h-full flex-col overflow-hidden rounded-[1.5rem] bg-card shadow-[0_1px_2px_rgba(6,78,43,0.05),0_12px_30px_-26px_rgba(6,78,43,0.5)] ring-1 ring-gold-chip transition-all duration-300 motion-safe:hover:-translate-y-1 hover:shadow-[0_30px_52px_-32px_rgba(6,78,43,0.5)] hover:ring-gold/70"
       data-product-card={product.id}
     >
       {/* خط ذهبي رفيع يظهر عند التحويم — توقيع الهوية على البطاقة */}
@@ -202,7 +202,7 @@ export function ProductCard({
             <Button
               variant="bare"
               size="none"
-              className={`h-9 w-full shrink-0 gap-1.5 px-3 text-[11px] font-black transition-all duration-300 active:scale-95 sm:w-auto sm:px-3.5 ${
+              className={`h-11 w-full shrink-0 gap-1.5 px-3 text-[11px] font-black transition-all duration-300 active:scale-95 sm:h-9 sm:w-auto sm:px-3.5 ${
                 outOfStock
                   ? "cursor-not-allowed bg-muted text-muted-foreground"
                   : "bg-cta-deep text-white shadow-[0_8px_18px_-12px_rgba(6,78,43,0.9)] ring-1 ring-inset ring-gold/45 hover:shadow-[0_10px_22px_-12px_rgba(6,78,43,0.95)] hover:brightness-[1.07]"

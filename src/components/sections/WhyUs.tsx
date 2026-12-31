@@ -7,26 +7,35 @@ import { waLink } from "@/lib/whatsapp";
  * برتقالي) لا علاقة لها بالهوية. الآن كل شيء بزمردي + ذهبي فقط، والنصوص
  * قصيرة ومحفّزة (فعل + نتيجة) بدل أوصاف عامة.
  */
+/**
+ * كل بند يربط بصفحة حقيقية تشرح ما يقوله (لا وعود بلا مصدر):
+ * - المراجعة الطبية: صفحة لجنة المراجعة.
+ * - الشحن والسعر والدفع: صفحة الشحن (تذكر التوصيل ودفع الاستلام والرسوم).
+ */
 const features = [
   {
     icon: ShieldCheck,
     title: "منتجات مختارة",
     desc: "كل منتج يُراجع قبل نشره",
+    to: "/medical-review-board" as const,
   },
   {
     icon: Truck,
     title: "توصيل ٢٤-٧٢ ساعة",
     desc: "لباب البيت في كل المحافظات",
+    to: "/shipping" as const,
   },
   {
     icon: Tag,
     title: "أسعار معلنة",
     desc: "بالجنيه قبل الطلب، بلا مفاجآت",
+    to: "/shipping" as const,
   },
   {
     icon: CreditCard,
     title: "دفع عند الاستلام",
     desc: "استلم الأول.. وادفع بعدها",
+    to: "/shipping" as const,
   },
 ];
 
@@ -39,17 +48,23 @@ export function WhyUs() {
         <div className="overflow-hidden rounded-2xl border border-gold-soft bg-ivory-warm-fade">
           <ul className="grid grid-cols-1 divide-y divide-gold-soft/70 sm:grid-cols-2 sm:divide-y-0 md:grid-cols-4 md:divide-x md:divide-x-reverse">
             {features.map((f) => (
-              <li
-                key={f.title}
-                className="flex items-center justify-center gap-2.5 px-4 py-3 text-center sm:px-5 sm:py-4"
-              >
-                <f.icon className="h-5 w-5 shrink-0 text-gold-glow" aria-hidden strokeWidth={1.9} />
-                <div className="min-w-0 text-center">
-                  <div className="text-[12.5px] font-black leading-tight text-emerald-ink">
-                    {f.title}
+              <li key={f.title}>
+                <Link
+                  to={f.to}
+                  className="flex items-center justify-center gap-2.5 px-4 py-3 text-center transition-colors hover:bg-gold-soft/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold sm:px-5 sm:py-4"
+                >
+                  <f.icon
+                    className="h-5 w-5 shrink-0 text-gold-glow"
+                    aria-hidden
+                    strokeWidth={1.9}
+                  />
+                  <div className="min-w-0 text-center">
+                    <div className="text-[12.5px] font-black leading-tight text-emerald-ink">
+                      {f.title}
+                    </div>
+                    <div className="mt-0.5 text-[11px] leading-snug text-stone-warm">{f.desc}</div>
                   </div>
-                  <div className="mt-0.5 text-[11px] leading-snug text-stone-warm">{f.desc}</div>
-                </div>
+                </Link>
               </li>
             ))}
           </ul>
