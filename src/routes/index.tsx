@@ -9,6 +9,8 @@ import { ArticlesGrid } from "@/components/sections/ArticlesGrid";
 import { ProductsTabs } from "@/components/sections/ProductsTabs";
 import { RecentlyViewed } from "@/components/sections/RecentlyViewed";
 import { SectionErrorBoundary } from "@/components/SectionErrorBoundary";
+import { CategoryTiles } from "@/components/sections/CategoryTiles";
+import { HomeTopBar } from "@/components/sections/HomeTopBar";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -38,58 +40,68 @@ export const Route = createFileRoute("/")({
 function Index() {
   return (
     <>
+      {/* 0. شريط إعلان رفيع (نص حقيقي، بلا عدّاد) */}
+      <SectionErrorBoundary name="HomeTopBar">
+        <HomeTopBar />
+      </SectionErrorBoundary>
+
       {/* 1. Hero — لفت الانتباه */}
       <SectionErrorBoundary name="Hero">
         <Hero />
       </SectionErrorBoundary>
 
-      {/* 2. التوفير التلقائي — توفير متدرّج واضح */}
-      <SectionErrorBoundary name="NewYearPromo">
-        <NewYearPromo />
+      {/* 2. الأقسام الرئيسية الثلاثة */}
+      <SectionErrorBoundary name="CategoryTiles">
+        <CategoryTiles />
       </SectionErrorBoundary>
 
       <div className="home-below-fold">
-        {/* 3. شاهدتها مؤخراً — يظهر للعملاء العائدين لسرعة الشراء */}
-        <SectionErrorBoundary name="RecentlyViewed">
-          <div className="bg-muted/30">
-            <RecentlyViewed />
-          </div>
-        </SectionErrorBoundary>
-
-        {/* 4. المنتجات المختارة — 8 منتجات فقط بدلاً من 20 لسرعة التحميل وتخفيف الخيارات */}
+        {/* 3. الأكثر طلباً (منتجات مختارة بزر تفاصيل وزر سلة) */}
         <SectionErrorBoundary name="FeaturedProducts">
           <div className="home-band-mint">
             <FeaturedProducts />
           </div>
         </SectionErrorBoundary>
 
-        {/* 5. تسوق حسب الاحتياج — العميل يبحث عن حل لمشكلة */}
-        <SectionErrorBoundary name="ShopByConcern">
-          <ShopByConcern />
+        {/* 4. شاهدتها مؤخراً */}
+        <SectionErrorBoundary name="RecentlyViewed">
+          <div className="bg-muted/30">
+            <RecentlyViewed />
+          </div>
         </SectionErrorBoundary>
 
-        {/* 6. ليه الإخلاص — الثقة قبل الشراء */}
+        {/* 5. الثقة (شريط الشحن والدفع والمراجعة) */}
         <SectionErrorBoundary name="WhyUs">
           <WhyUs />
         </SectionErrorBoundary>
 
-        {/* 7. أقسام المنتجات (تبويبات) — لتخفيف التمرير الطويل على الموبايل */}
+        {/* 6. تسوق حسب الاحتياج */}
+        <SectionErrorBoundary name="ShopByConcern">
+          <ShopByConcern />
+        </SectionErrorBoundary>
+
+        {/* 7. مكتبة التوعية (مقالات) */}
+        <SectionErrorBoundary name="ArticlesGrid">
+          <div className="home-band-cream">
+            <ArticlesGrid />
+          </div>
+        </SectionErrorBoundary>
+
+        {/* 8. عرض رأس السنة بالنسب الحقيقية وتاريخ ثابت */}
+        <SectionErrorBoundary name="NewYearPromo">
+          <NewYearPromo />
+        </SectionErrorBoundary>
+
+        {/* 9. أقسام المنتجات (تبويبات) */}
         <SectionErrorBoundary name="ProductsTabs">
           <div className="home-band-mint">
             <ProductsTabs />
           </div>
         </SectionErrorBoundary>
 
-        {/* 8. نصيحة يومية — بناء سلطة الثقة */}
+        {/* 10. نصيحة يومية */}
         <SectionErrorBoundary name="DailyAdvice">
           <DailyAdvice />
-        </SectionErrorBoundary>
-
-        {/* 9. مقالات — SEO ووعي */}
-        <SectionErrorBoundary name="ArticlesGrid">
-          <div className="home-band-cream">
-            <ArticlesGrid />
-          </div>
         </SectionErrorBoundary>
       </div>
     </>
